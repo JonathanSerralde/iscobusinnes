@@ -6,7 +6,9 @@ import Image from 'next/image';
 const institucionCol = [
   { label: 'Inicio', href: '/' },
   { label: 'Nosotros e Institución', href: '/nosotros' },
-  { label: 'Transparencia y ARCO', href: '/transparencia' },
+  { label: 'Portal de Transparencia', href: '/transparencia' },
+  { label: 'Aviso de Privacidad Integral', href: '/aviso-de-privacidad' },
+  { label: 'Procedimiento Derechos ARCO', href: '/aviso-de-privacidad#arco' },
 ];
 
 const educacionCol = [
@@ -121,10 +123,10 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Col 2 — Institución */}
+          {/* Col 2 — Institución & Transparencia */}
           <div>
             <h3 className="text-xs font-extrabold tracking-[0.14em] uppercase text-white/40 mb-4">
-              Institución
+              Institución y Transparencia
             </h3>
             <ul className="space-y-2.5">
               {institucionCol.map((item) => (
@@ -221,9 +223,9 @@ export function Footer() {
           <div className="flex items-center gap-4 text-xs text-white/40">
             <Link href="/transparencia" className="hover:text-white/70 transition">Transparencia</Link>
             <span>•</span>
-            <Link href="/transparencia#arco" className="hover:text-white/70 transition">Privacidad</Link>
+            <Link href="/aviso-de-privacidad" className="hover:text-white/70 transition">Aviso de Privacidad</Link>
             <span>•</span>
-            <Link href="/transparencia#arco" className="hover:text-white/70 transition">Procedimiento ARCO</Link>
+            <Link href="/aviso-de-privacidad#arco" className="hover:text-white/70 transition">Procedimiento ARCO</Link>
           </div>
         </div>
       </div>

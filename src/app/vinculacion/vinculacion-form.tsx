@@ -76,7 +76,7 @@ export function VinculacionForm() {
 
   return (
     <div className="bg-white rounded-2xl p-6 md:p-10 border border-slate-200/90 shadow-xl max-w-2xl mx-auto">
-      <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#d97706] mb-2">
+      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#d97706] mb-2">
         <Building2 className="w-4 h-4 text-[#d97706]" />
         Mesa de Vinculación Institucional
       </div>
@@ -238,7 +238,7 @@ export function VinculacionForm() {
             />
             <span className="text-xs text-slate-600 leading-relaxed">
               He leído y acepto el{' '}
-              <a href="/transparencia#arco" className="text-[#d97706] underline hover:text-amber-800">
+              <a href="/aviso-de-privacidad" className="text-[#d97706] underline hover:text-amber-800" target="_blank">
                 Aviso de Privacidad
               </a>{' '}
               institucional para el tratamiento responsable y confidencial de datos corporativos y personales.

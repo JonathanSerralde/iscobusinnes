@@ -191,7 +191,7 @@ export function ProgramCatalog() {
               type="button"
               onClick={() => setActiveCategory(cat)}
               className={cn(
-                'px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer',
+                'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer',
                 activeCategory === cat
                   ? 'bg-[#083665] text-white shadow-2xs'
                   : 'bg-white text-slate-600 border border-slate-200/90 hover:border-teal-300 hover:text-teal-900'
@@ -235,16 +235,17 @@ export function ProgramCatalog() {
                 {/* Header: Categoria y Estado */}
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 bg-slate-100/90 px-2 py-0.5 rounded border border-slate-200/70">
+                    <span className="text-xs font-bold text-teal-800">
                       {prog.category}
                     </span>
-                    <span className="text-[11px] font-mono font-semibold text-slate-500">
+                    <span className="text-xs text-slate-400">·</span>
+                    <span className="text-xs font-medium text-slate-600">
                       {prog.type}
                     </span>
                   </div>
                   <span
                     className={cn(
-                      'px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase border shadow-2xs',
+                      'px-2.5 py-0.5 rounded-md text-xs font-bold border shadow-2xs',
                       prog.status === 'Inscripciones abiertas'
                         ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                         : 'bg-amber-50 text-amber-900 border-amber-300'
@@ -258,7 +259,7 @@ export function ProgramCatalog() {
                 {prog.badge && (
                   <div
                     className={cn(
-                      'inline-flex items-center gap-1.5 text-[11px] font-mono font-bold px-2.5 py-1 rounded-md mb-3 self-start border',
+                      'inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-md mb-3 self-start border',
                       prog.badge.includes('SECTEI')
                         ? 'bg-amber-50 text-amber-950 border-amber-300 shadow-2xs'
                         : 'bg-teal-50 text-teal-900 border-teal-200/90'
@@ -290,7 +291,7 @@ export function ProgramCatalog() {
                 </div>
 
                 {/* Metadata tags */}
-                <div className="grid grid-cols-2 gap-2 pt-4 border-t border-slate-100 text-[11px] font-mono text-slate-500 mb-5">
+                <div className="grid grid-cols-2 gap-2 pt-4 border-t border-slate-100 text-xs text-slate-500 mb-5">
                   <div className="flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                     <span className="truncate">{prog.duration}</span>

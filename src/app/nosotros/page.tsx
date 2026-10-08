@@ -125,7 +125,23 @@ const seisEjes = [
 ];
 
 // ── 5 UNIDADES DEL ECOSISTEMA INSTITUCIONAL (PATRÓN 1: FEATURE BLOCKS) ──
-const unidadesEcosistema = [
+interface UnidadEcosistema {
+  id: string;
+  image: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  points: { title: string; desc: string }[];
+  cta: string;
+  href: string;
+  externalCta?: boolean;
+  secondaryCta: string;
+  secondaryHref: string;
+  externalSecondary?: boolean;
+}
+
+const unidadesEcosistema: UnidadEcosistema[] = [
   {
     id: 'centro-de-asesoria',
     image: '/img/fcs-educacion-prepa.jpg',
@@ -537,13 +553,8 @@ export default function NosotrosPage() {
             {/* Misión */}
             <div className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200/90 border-t-4 border-t-[#075fba] shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between group">
               <div className="flex flex-col flex-grow">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:scale-105 transition-transform">
-                    <Target className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
-                  </div>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/70">
-                    PILAR 01
-                  </span>
+                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:scale-105 transition-transform mb-4">
+                  <Target className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
                 </div>
                 <h3 className="text-xl font-extrabold text-slate-900 mb-3 group-hover:text-[#075fba] transition-colors">
                   Nuestra Misión
@@ -557,13 +568,8 @@ export default function NosotrosPage() {
             {/* Visión */}
             <div className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200/90 border-t-4 border-t-[#0284c7] shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between group">
               <div className="flex flex-col flex-grow">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:scale-105 transition-transform">
-                    <Globe className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
-                  </div>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/70">
-                    PILAR 02
-                  </span>
+                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:scale-105 transition-transform mb-4">
+                  <Globe className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
                 </div>
                 <h3 className="text-xl font-extrabold text-slate-900 mb-3 group-hover:text-[#0284c7] transition-colors">
                   Nuestra Visión
@@ -577,13 +583,8 @@ export default function NosotrosPage() {
             {/* Propósito */}
             <div className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200/90 border-t-4 border-t-[#d97706] shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between group">
               <div className="flex flex-col flex-grow">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:scale-105 transition-transform">
-                    <Lightbulb className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
-                  </div>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/70">
-                    PILAR 03
-                  </span>
+                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:scale-105 transition-transform mb-4">
+                  <Lightbulb className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
                 </div>
                 <h3 className="text-xl font-extrabold text-slate-900 mb-3 group-hover:text-[#d97706] transition-colors">
                   Nuestro Propósito
@@ -748,13 +749,8 @@ export default function NosotrosPage() {
                   className={`bg-white rounded-2xl p-6 md:p-7 border border-slate-200/90 ${eje.borderColor} border-t-4 shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between group`}
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-3 mb-4">
-                      <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:scale-105 transition-transform">
-                        <IconComp className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
-                      </div>
-                      <span className="text-[11px] font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/70">
-                        {eje.num}
-                      </span>
+                    <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:scale-105 transition-transform mb-4">
+                      <IconComp className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
                     </div>
 
                     <h3 className="text-xl font-extrabold text-slate-900 mb-2.5 group-hover:text-[var(--primary)] transition-colors">
@@ -840,7 +836,7 @@ export default function NosotrosPage() {
 
                 {/* Contenido Editorial Progresivo */}
                 <div className="relative z-10 p-7 sm:p-10 lg:p-12 text-white flex flex-col justify-end">
-                  <span className="text-xs sm:text-sm font-mono font-bold tracking-wider text-[var(--isco-cyan)] uppercase block mb-1">
+                  <span className="text-xs sm:text-sm font-bold tracking-wider text-[var(--isco-cyan)] uppercase block mb-1">
                     {u.subtitle}
                   </span>
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight drop-shadow-sm max-w-4xl">
@@ -935,7 +931,7 @@ export default function NosotrosPage() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/80">
+                    <span className="text-xs font-extrabold text-[var(--primary)]">
                       {p.num}
                     </span>
                     <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]/60" />
@@ -1084,8 +1080,8 @@ export default function NosotrosPage() {
                 </p>
               </div>
               <div className="text-xs text-slate-500 pt-3 border-t border-slate-100 font-medium">
-                <Link href="/transparencia#arco" className="text-[var(--isco-blue)] hover:underline font-bold">
-                  Procedimiento ARCO →
+                <Link href="/aviso-de-privacidad" className="text-[var(--isco-blue)] hover:underline font-bold">
+                  Aviso y Derechos ARCO →
                 </Link>
               </div>
             </div>

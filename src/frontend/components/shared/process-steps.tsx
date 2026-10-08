@@ -41,13 +41,10 @@ export function ProcessSteps({
           )}
         >
           <div>
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-[11px] font-mono font-semibold text-slate-600 bg-slate-100/90 px-2.5 py-1 rounded-md border border-slate-200/70">
-                PASO {step.number}
-              </span>
-              <span className="font-mono text-2xl font-extrabold text-slate-300 group-hover:text-slate-400 transition-colors">
+            <div className="mb-4">
+              <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 font-extrabold text-sm shadow-2xs group-hover:scale-105 transition-transform">
                 {step.number}
-              </span>
+              </div>
             </div>
             <h3 className="text-lg font-extrabold text-slate-900 mb-2 group-hover:text-[var(--primary)] transition-colors">
               {step.title}

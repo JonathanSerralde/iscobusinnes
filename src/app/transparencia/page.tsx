@@ -351,13 +351,8 @@ export default function TransparenciaPage() {
             {/* Card 1: Naturaleza Jurídica */}
             <div className="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-2xs hover:shadow-xs transition-all border-t-4 border-t-[var(--isco-navy)] flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-xl bg-slate-100/90 border border-slate-200/90 flex items-center justify-center text-slate-800 shadow-2xs">
-                    <Building2 className="w-5 h-5 text-slate-800" />
-                  </div>
-                  <span className="font-mono text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200/80">
-                    ESTRUCTURA 01
-                  </span>
+                <div className="w-11 h-11 rounded-xl bg-slate-100/90 border border-slate-200/90 flex items-center justify-center text-slate-800 shadow-2xs mb-4">
+                  <Building2 className="w-5 h-5 text-slate-800" />
                 </div>
                 <h3 className="text-lg font-extrabold text-slate-900 mb-2">
                   Naturaleza Jurídica
@@ -366,7 +361,7 @@ export default function TransparenciaPage() {
                   Asociación Civil mexicana sin fines de lucro, constituida legalmente conforme al Código Civil, cuyo patrimonio y excedentes se reinvierten exclusivamente en el cumplimiento de su objeto social.
                 </p>
               </div>
-              <div className="font-mono text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+              <div className="text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
                 <strong>Denominación:</strong> ISCOBusiness A.C.
               </div>
             </div>
@@ -374,13 +369,8 @@ export default function TransparenciaPage() {
             {/* Card 2: Acreditación Oficial CONOCER */}
             <div id="acreditaciones" className="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-2xs hover:shadow-xs transition-all border-t-4 border-t-[var(--isco-cyan)] flex flex-col justify-between scroll-mt-28">
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-xl bg-slate-100/90 border border-slate-200/90 flex items-center justify-center text-slate-800 shadow-2xs">
-                    <Award className="w-5 h-5 text-slate-800" />
-                  </div>
-                  <span className="font-mono text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200/80">
-                    ESTRUCTURA 02
-                  </span>
+                <div className="w-11 h-11 rounded-xl bg-slate-100/90 border border-slate-200/90 flex items-center justify-center text-slate-800 shadow-2xs mb-4">
+                  <Award className="w-5 h-5 text-slate-800" />
                 </div>
                 <h3 className="text-lg font-extrabold text-slate-900 mb-2">
                   Acreditación SEP-CONOCER
@@ -389,7 +379,7 @@ export default function TransparenciaPage() {
                   Acreditada formalmente como Entidad de Certificación y Evaluación (ECE760-26) dentro del Sistema Nacional de Competencias de la Secretaría de Educación Pública.
                 </p>
               </div>
-              <div className="font-mono text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+              <div className="text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
                 <strong>Acreditación:</strong> ECE760-26 (Información Pública CONOCER)
               </div>
             </div>
@@ -397,13 +387,8 @@ export default function TransparenciaPage() {
             {/* Card 3: Gobierno Institucional */}
             <div className="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-2xs hover:shadow-xs transition-all border-t-4 border-t-[var(--isco-gold)] flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-xl bg-slate-100/90 border border-slate-200/90 flex items-center justify-center text-slate-800 shadow-2xs">
-                    <Scale className="w-5 h-5 text-slate-800" />
-                  </div>
-                  <span className="font-mono text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200/80">
-                    ESTRUCTURA 03
-                  </span>
+                <div className="w-11 h-11 rounded-xl bg-slate-100/90 border border-slate-200/90 flex items-center justify-center text-slate-800 shadow-2xs mb-4">
+                  <Scale className="w-5 h-5 text-slate-800" />
                 </div>
                 <h3 className="text-lg font-extrabold text-slate-900 mb-2">
                   Gobierno Institucional
@@ -412,7 +397,7 @@ export default function TransparenciaPage() {
                   La dirección suprema reside en la Asamblea General y el Consejo Directivo. Cuenta con órganos de apoyo técnico, comité de ética y control interno para garantizar imparcialidad y apego estatutario.
                 </p>
               </div>
-              <div className="font-mono text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+              <div className="text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
                 <strong>Régimen:</strong> Gobernanza colegiada y participativa
               </div>
             </div>
@@ -425,9 +410,6 @@ export default function TransparenciaPage() {
         <div className="shell">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
             <div className="lg:col-span-1">
-              <span className="font-mono text-[11px] font-semibold uppercase text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200/80 inline-block mb-3">
-                PROTECCIÓN DE DATOS PERSONALES
-              </span>
               <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 mb-4">
                 Procedimiento para el ejercicio de Derechos ARCO
               </h2>
@@ -437,18 +419,39 @@ export default function TransparenciaPage() {
 
               <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/90 text-xs space-y-3 shadow-2xs">
                 <div>
-                  <span className="font-mono text-[10px] uppercase font-bold tracking-wider text-slate-500 block mb-1">
+                  <span className="text-xs uppercase font-bold tracking-wider text-slate-500 block mb-1">
                     Canal exclusivo ARCO
                   </span>
                   <a
-                    href="mailto:privacidad@iscobusiness.edu.mx"
+                    href="mailto:ece_arco@iberica.iscobissnes.edu.mx"
                     className="text-[var(--isco-blue)] font-bold hover:underline text-sm block"
                   >
-                    privacidad@iscobusiness.edu.mx
+                    ece_arco@iberica.iscobissnes.edu.mx
+                  </a>
+                  <a
+                    href="mailto:avisoprivacidad@iscobusiness.edu.mx"
+                    className="text-slate-600 hover:underline text-xs block mt-0.5"
+                  >
+                    avisoprivacidad@iscobusiness.edu.mx
                   </a>
                 </div>
+
+                <div className="pt-2 border-t border-slate-200/70 text-slate-600 leading-relaxed">
+                  <strong>Atención Jurídica:</strong> 55 9768 2758 (Lun a Vie 10:00 - 18:00 hrs)
+                </div>
+
                 <div className="text-slate-600 pt-2 border-t border-slate-200/70 leading-relaxed">
                   <strong>Plazo legal de resolución:</strong> Máximo 20 días hábiles conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).
+                </div>
+
+                <div className="pt-3 border-t border-slate-200/70">
+                  <Link
+                    href="/aviso-de-privacidad"
+                    className="inline-flex items-center gap-1.5 w-full justify-center px-4 py-2.5 rounded-xl bg-[var(--isco-blue)] hover:bg-[#0788dc] text-white font-bold text-xs transition shadow-2xs"
+                  >
+                    <span>Ver Aviso de Privacidad Integral</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               </div>
             </div>
@@ -460,14 +463,11 @@ export default function TransparenciaPage() {
                   className="p-6 rounded-2xl border border-slate-200/90 bg-slate-50/70 shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-3">
+                    <div className="mb-3">
                       <span
-                        className={`w-9 h-9 rounded-xl font-mono text-base font-black flex items-center justify-center border shadow-2xs ${item.color}`}
+                        className={`w-9 h-9 rounded-xl text-base font-extrabold flex items-center justify-center border shadow-2xs ${item.color}`}
                       >
                         {item.letter}
-                      </span>
-                      <span className="font-mono text-[11px] font-semibold text-slate-500">
-                        DERECHO 0{idx + 1}
                       </span>
                     </div>
                     <h3 className="font-bold text-slate-900 text-base mb-2">
@@ -502,15 +502,10 @@ export default function TransparenciaPage() {
                 className={`bg-white rounded-2xl border border-slate-200/90 p-6 md:p-8 shadow-2xs ${cat.accentBorder} border-t-4 scroll-mt-28`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-slate-100">
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200/80">
-                      {cat.codigoCat}
-                    </span>
-                    <h3 className="text-lg md:text-xl font-extrabold text-slate-900">
-                      {cat.categoria}
-                    </h3>
-                  </div>
-                  <span className="font-mono text-xs text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200/70 self-start sm:self-auto">
+                  <h3 className="text-lg md:text-xl font-extrabold text-slate-900">
+                    {cat.categoria}
+                  </h3>
+                  <span className="text-xs text-slate-500 font-medium self-start sm:self-auto">
                     {cat.docs.length} registros oficiales
                   </span>
                 </div>
@@ -522,10 +517,7 @@ export default function TransparenciaPage() {
                       className="py-5 first:pt-0 last:pb-0 flex flex-col md:flex-row md:items-center justify-between gap-5"
                     >
                       <div className="max-w-2xl">
-                        <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                          <span className="font-mono text-[10px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/80">
-                            {doc.codigo}
-                          </span>
+                        <div className="mb-1.5">
                           <h4 className="text-base font-bold text-slate-900">
                             {doc.titulo}
                           </h4>
@@ -533,7 +525,7 @@ export default function TransparenciaPage() {
                         <p className="text-xs text-slate-600 leading-relaxed mb-3">
                           {doc.descripcion}
                         </p>
-                        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-slate-500">
+                        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
                           <span>Área emisora: {doc.area}</span>
                           <span>•</span>
                           <span>Fecha: {doc.fecha}</span>
@@ -545,15 +537,44 @@ export default function TransparenciaPage() {
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                           {doc.estatus}
                         </span>
-                        <Link
-                          href={`/contacto?motivo=Transparencia&doc=${encodeURIComponent(
-                            doc.titulo
-                          )}`}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition border border-slate-200/80 shadow-2xs"
-                        >
-                          <Download className="w-3.5 h-3.5 text-slate-600" />
-                          <span>Solicitar copia</span>
-                        </Link>
+                        {doc.codigo === 'PRI-01' ? (
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Link
+                              href="/aviso-de-privacidad"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--isco-blue)] hover:bg-[#0788dc] text-white font-semibold text-xs transition shadow-2xs"
+                            >
+                              <span>Ver Aviso Integral</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </Link>
+                            <a
+                              href="/docs/aviso-de-privacidad.docx"
+                              download
+                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition border border-slate-200/80 shadow-2xs"
+                              title="Descargar documento oficial .docx"
+                            >
+                              <Download className="w-3.5 h-3.5 text-slate-600" />
+                              <span>Descargar (.docx)</span>
+                            </a>
+                          </div>
+                        ) : doc.codigo === 'PRI-02' ? (
+                          <Link
+                            href="/aviso-de-privacidad#arco"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--isco-blue)] hover:bg-[#0788dc] text-white font-semibold text-xs transition shadow-2xs"
+                          >
+                            <span>Ver Procedimiento ARCO</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </Link>
+                        ) : (
+                          <Link
+                            href={`/contacto?motivo=Transparencia&doc=${encodeURIComponent(
+                              doc.titulo
+                            )}`}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition border border-slate-200/80 shadow-2xs"
+                          >
+                            <Download className="w-3.5 h-3.5 text-slate-600" />
+                            <span>Solicitar copia</span>
+                          </Link>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -573,9 +594,6 @@ export default function TransparenciaPage() {
                 <ShieldAlert className="w-6 h-6 text-amber-700" />
               </div>
               <div>
-                <span className="font-mono text-[11px] font-semibold uppercase text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200 inline-block mb-1.5">
-                  CUMPLIMIENTO ÉTICO Y SALVAGUARDAS
-                </span>
                 <h3 className="text-xl font-extrabold text-slate-900 mb-2">
                   Canal de quejas, sugerencias y cumplimiento institucional
                 </h3>

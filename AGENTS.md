@@ -13,6 +13,30 @@ El frontend de **ISCOBusiness** (`iscobusiness.edu.mx`) no es un sitio web comer
 
 Cualquier desviación visual (colores fuera de paleta, bordes incoherentes, lenguaje corporativo frío o tarjetas sin estilo institucional) constituye una falta grave al sistema de diseño.
 
+### 1.1. Ecosistema Profesional de Agentes (Las 3 Capas de Gobernanza)
+Todo agente de IA o desarrollador opera bajo un marco estricto de tres capas:
+1. **Capa 1: Gobierno Global**
+   * **`AGENTS.md` (Este documento):** Constitución técnica, diseño visual, convenciones inmutables y reglas frontend.
+   * **[`PRD.md`](./PRD.md):** Requerimientos globales de producto, perfiles de usuario y visión del negocio institucional.
+   * **[`MEMORY.md`](./MEMORY.md):** Memoria persistente, historial de decisiones de arquitectura (ADRs 001-007) y lecciones aprendidas.
+2. **Capa 2: Orquestación Multiagente & Bucles Autónomos (`.agent/`)**
+   * **`.agent/COORDINATOR.md`:** Reglas del despachador de tareas y criterios de intervención humana obligatoria.
+   * **`.agent/LOOP.md`:** Contrato del motor de bucles (`Plan` -> `Execute` -> `Verify`), límite anti-loop (máx. 3 intentos).
+   * **`.agent/STATE.md`:** Pizarra volátil del estado en tiempo real.
+   * **`.agent/roles/`:** Especialización estricta (`architect.md`, `coder.md`, `qa.md`, `reviewer.md`).
+   * **`.agent/workflows/`:** Pipelines deterministas (`feature-loop.md`, `bugfix-loop.md`).
+   * **`.agent/skills/`:** Procedimientos ejecutables deterministas para Antigravity IDE (`run-tests`, `lint-check`, etc.).
+3. **Capa 3: Spec-Driven Development (SDD) (`specs/`)**
+   * Ningún agente programa código nuevo sin una especificación previa aprobada en `specs/[feature-name]/` que contenga: `requirements.md`, `design.md`, `tasks.md` y `tests.md`.
+
+### 1.2. Prohibiciones Inmutables
+1. **PROHIBIDO el color `#000000` puro:** Utilizar siempre `slate-900` (`#0f172a`), `--isco-ink` (`#10243f`) o tonos navy profundos.
+2. **PROHIBIDO más de un `<h1>` por ruta:** La jerarquía tipográfica es estricta (1 solo H1 por página, reservado al Hero).
+3. **PROHIBIDO alterar la lógica cromática de las 5 unidades:** Cian (Bachillerato), Violeta (Certificación CONOCER), Esmeralda (Educación Continua), Dorado (Vinculación) y Navy (Gobernanza).
+4. **PROHIBIDO el Ribbon Nav en móviles/tablets:** En resoluciones menores a `1024px`, debe ocultarse estrictamente (`hidden lg:block`).
+5. **PROHIBIDO el uso de imágenes genéricas de stock o placeholders:** Usar exclusivamente fotografía institucional auténtica (`/public/img/`).
+6. **PROHIBIDO omitir la verificación:** Toda tarea debe pasar `npm run typecheck` y `npm run lint` antes de marcarse como completada.
+
 ---
 
 ## 2. ARQUITECTURA DE MARCA Y LÓGICA CROMÁTICA

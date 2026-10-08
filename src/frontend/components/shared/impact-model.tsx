@@ -70,11 +70,11 @@ export function ImpactModel({ variant = 'horizontal', className }: ImpactModelPr
             </div>
             <div className="pt-1 pb-6">
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                   {step.phase}
                 </span>
                 <span className="text-slate-300">·</span>
-                <span className="text-[10px] font-mono font-bold text-slate-700 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                   {step.category}
                 </span>
               </div>
@@ -107,17 +107,12 @@ export function ImpactModel({ variant = 'horizontal', className }: ImpactModelPr
           )}
         >
           <div>
-            <div className="flex items-start justify-between gap-3 mb-4">
-              {/* Option A Plate */}
-              <div className="w-11 h-11 rounded-xl bg-white/95 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:border-slate-400 group-hover:bg-slate-50 transition-all flex-shrink-0">
-                <step.icon className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
-              </div>
-              <span className="text-[11px] font-mono font-semibold text-slate-600 bg-slate-100/90 px-2 py-0.5 rounded-md border border-slate-200/70">
-                {step.phase}
-              </span>
+            {/* Option A Plate */}
+            <div className="w-11 h-11 rounded-xl bg-white/95 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:border-slate-400 group-hover:bg-slate-50 transition-all mb-4">
+              <step.icon className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
             </div>
 
-            <span className="text-[10px] font-mono font-bold tracking-wider text-slate-900 uppercase mb-1.5 block">
+            <span className="text-xs font-bold tracking-wider text-slate-700 uppercase mb-1.5 block">
               {step.category}
             </span>
 

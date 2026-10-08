@@ -37,8 +37,8 @@ export function ContactForm() {
         <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-2xl border border-emerald-200 flex items-center justify-center mx-auto mb-4 shadow-2xs">
           <CheckCircle2 className="w-8 h-8 text-emerald-600" />
         </div>
-        <span className="font-mono text-[11px] font-semibold uppercase text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 inline-block mb-2">
-          SOLICITUD REGISTRADA CON ÉXITO
+        <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 inline-block mb-2">
+          Solicitud registrada con éxito
         </span>
         <h3 className="text-xl md:text-2xl font-extrabold text-slate-900 mb-2 tracking-tight">
           ¡Gracias por comunicarte con nosotros!
@@ -191,7 +191,7 @@ export function ContactForm() {
           />
           <span className="text-xs text-slate-600 leading-relaxed">
             He leído y acepto el{' '}
-            <Link href="/transparencia#arco" className="text-[#075fba] underline hover:text-blue-800">
+            <Link href="/aviso-de-privacidad" className="text-[#075fba] underline hover:text-blue-800" target="_blank">
               Aviso de Privacidad Integral
             </Link>{' '}
             de ISCOBusiness para la protección confidencial de mis datos personales.

@@ -432,9 +432,6 @@ export default function ConocimientoPage() {
         <div className="shell">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-                Pensamiento y Acción Social
-              </span>
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-4">
                 Generamos conocimiento útil para la dignidad humana y el desarrollo comunitario
               </h2>
@@ -476,11 +473,10 @@ export default function ConocimientoPage() {
                   key={idx}
                   className="p-5 bg-white rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200/90 text-slate-900 font-mono font-bold text-xs flex items-center justify-center group-hover:bg-sky-50 group-hover:text-[#0284c7] group-hover:border-sky-200 transition-colors">
+                  <div className="mb-3">
+                    <span className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200/90 text-slate-900 font-bold text-xs flex items-center justify-center group-hover:bg-sky-50 group-hover:text-[#0284c7] group-hover:border-sky-200 transition-colors">
                       {item.num}
                     </span>
-                    <span className="text-[10px] font-mono text-slate-400 font-semibold uppercase">ISCOBusiness</span>
                   </div>
                   <div>
                     <h4 className="text-sm font-extrabold text-slate-900 mb-1.5 group-hover:text-[#0284c7] transition-colors">
@@ -504,9 +500,9 @@ export default function ConocimientoPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#38bdf8] tracking-tight mb-2 font-sans">
                 100%
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 Acceso Abierto (Open Access)
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 Publicaciones y manuales técnicos para libre descarga
               </div>
@@ -517,9 +513,9 @@ export default function ConocimientoPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#34d399] tracking-tight mb-2 font-sans">
                 4
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 Líneas de Investigación
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 Educación abierta, competencias, resiliencia y ODS
               </div>
@@ -530,9 +526,9 @@ export default function ConocimientoPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#fbbf24] tracking-tight mb-2 font-sans">
                 10+
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 Metas de Impacto Social
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 Evidencias medibles en territorio y comunidades
               </div>
@@ -543,9 +539,9 @@ export default function ConocimientoPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#c084fc] tracking-tight mb-2 font-sans">
                 24/7
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 Biblioteca Digital Disponible
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 Guías pedagógicas, memorias y protocolos en PDF
               </div>
@@ -559,9 +555,6 @@ export default function ConocimientoPage() {
         <div className="shell">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div className="max-w-2xl">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-                Publicaciones Editoriales
-              </span>
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
                 Artículos de Fondo, Análisis Técnico y Perspectiva Social
               </h2>
@@ -569,7 +562,7 @@ export default function ConocimientoPage() {
                 Reflexiones interdisciplinarias elaboradas por especialistas, docentes y comités técnicos del ecosistema para aportar soluciones a los retos del país.
               </p>
             </div>
-            <div className="text-xs font-mono text-slate-700 bg-white border border-slate-200/90 px-4 py-2.5 rounded-xl shadow-2xs self-start md:self-end">
+            <div className="text-xs text-slate-700 bg-white border border-slate-200/90 px-4 py-2.5 rounded-xl shadow-2xs self-start md:self-end">
               3 artículos de fondo publicados
             </div>
           </div>
@@ -589,13 +582,13 @@ export default function ConocimientoPage() {
                       <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:scale-105 transition-transform flex-shrink-0">
                         <IconComp className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
                       </div>
-                      <div className="flex items-center gap-1.5 text-xs text-slate-500 font-mono">
+                      <div className="flex items-center gap-1.5 text-xs text-slate-500">
                         <Clock className="w-3.5 h-3.5 text-slate-400" />
                         <span>{art.tiempoLectura}</span>
                       </div>
                     </div>
 
-                    <span className="font-mono text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200/80 inline-block mb-3">
+                    <span className="text-xs font-bold text-[#075fba] block mb-2">
                       {art.categoria}
                     </span>
 
@@ -608,7 +601,7 @@ export default function ConocimientoPage() {
                   </div>
 
                   <div className="pt-4 border-t border-slate-100">
-                    <div className="flex flex-col gap-1 text-xs text-slate-500 mb-3 font-mono">
+                    <div className="flex flex-col gap-1 text-xs text-slate-500 mb-3">
                       <span className="font-semibold text-slate-700">{art.autor}</span>
                       <span>{art.fecha}</span>
                     </div>
@@ -616,7 +609,7 @@ export default function ConocimientoPage() {
                       {art.ods.map((o, idx) => (
                         <span
                           key={idx}
-                          className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200"
+                          className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200"
                         >
                           {o}
                         </span>
@@ -634,9 +627,6 @@ export default function ConocimientoPage() {
       <section id="historias" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
           <div className="max-w-3xl mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-              Transformación Humana Real
-            </span>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
               Historias de Impacto Verificable en Comunidades y Centros de Trabajo
             </h2>
@@ -653,10 +643,10 @@ export default function ConocimientoPage() {
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
-                    <span className="font-mono text-[11px] font-semibold uppercase text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/80">
+                    <span className="text-xs font-bold text-slate-900">
                       {hist.eje}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-xs text-slate-500">
+                    <span className="inline-flex items-center gap-1 text-xs text-slate-500">
                       <MapPin className="w-3.5 h-3.5 text-slate-400" />
                       {hist.ubicacion}
                     </span>
@@ -668,7 +658,7 @@ export default function ConocimientoPage() {
 
                   <div className="space-y-3 text-xs mb-6">
                     <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
-                      <strong className="font-mono text-[10px] uppercase font-bold tracking-wider text-slate-500 block mb-1">
+                      <strong className="text-xs uppercase font-bold tracking-wider text-slate-500 block mb-1">
                         Situación de origen:
                       </strong>
                       <span className="text-slate-700 leading-relaxed text-xs">
@@ -676,7 +666,7 @@ export default function ConocimientoPage() {
                       </span>
                     </div>
                     <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
-                      <strong className="font-mono text-[10px] uppercase font-bold tracking-wider text-[#075fba] block mb-1">
+                      <strong className="text-xs uppercase font-bold tracking-wider text-[#075fba] block mb-1">
                         Intervención institucional:
                       </strong>
                       <span className="text-slate-700 leading-relaxed text-xs">
@@ -704,9 +694,6 @@ export default function ConocimientoPage() {
         <div className="shell">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div className="max-w-2xl">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-                Acervo en Acceso Abierto
-              </span>
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
                 Biblioteca Digital y Repositorio Documental Oficial
               </h2>
@@ -714,7 +701,7 @@ export default function ConocimientoPage() {
                 Descarga libre y gratuita de informes anuales, guías pedagógicas del estudiante, marcos metodológicos de impacto y manuales de prevención comunitaria.
               </p>
             </div>
-            <div className="text-xs font-mono text-slate-700 bg-white border border-slate-200/90 px-4 py-2.5 rounded-xl shadow-2xs self-start md:self-end">
+            <div className="text-xs text-slate-700 bg-white border border-slate-200/90 px-4 py-2.5 rounded-xl shadow-2xs self-start md:self-end">
               4 documentos públicos en PDF
             </div>
           </div>
@@ -730,19 +717,16 @@ export default function ConocimientoPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-3">
                         {/* Placa Opción A */}
                         <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-800 shadow-2xs group-hover:scale-105 transition-transform flex-shrink-0">
                           <IconComp className="w-5 h-5 text-slate-800" />
                         </div>
-                        <span className="font-mono text-[11px] font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/80">
-                          {doc.id}
-                        </span>
-                        <span className="font-mono text-[11px] font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/80">
+                        <span className="text-xs font-bold text-slate-700">
                           {doc.tipo}
                         </span>
                       </div>
-                      <span className="font-mono text-xs text-slate-400">
+                      <span className="text-xs text-slate-400">
                         {doc.fecha}
                       </span>
                     </div>
@@ -756,7 +740,7 @@ export default function ConocimientoPage() {
                   </div>
 
                   <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-xs text-slate-500 font-mono font-medium">
+                    <span className="text-xs text-slate-500 font-medium">
                       {doc.formato}
                     </span>
                     <Link
@@ -796,10 +780,7 @@ export default function ConocimientoPage() {
       <section id="agenda" className="section-padding bg-[#083665] text-white border-y border-slate-800 scroll-mt-28 relative overflow-hidden">
         <div className="shell relative z-10">
           <div className="max-w-2xl mb-12">
-            <span className="font-mono text-[11px] font-semibold tracking-wider text-[#fbbf24] uppercase bg-amber-950/60 px-3 py-1 rounded-md border border-amber-500/30">
-              ACTIVIDADES Y ENCUENTROS
-            </span>
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white mt-3 tracking-tight">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">
               Agenda Institucional y Convocatorias Activas
             </h2>
             <p className="text-sm md:text-base text-slate-300 mt-2 leading-relaxed">
@@ -815,7 +796,7 @@ export default function ConocimientoPage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="font-mono text-[11px] font-semibold text-slate-300 bg-white/10 px-2.5 py-1 rounded border border-white/15">
+                    <span className="text-xs font-bold text-slate-200">
                       {item.tipo}
                     </span>
                     <span
@@ -874,10 +855,7 @@ export default function ConocimientoPage() {
         <div className="shell">
           <div className="bg-slate-50/80 rounded-3xl p-8 md:p-12 border border-slate-200/90 shadow-2xs grid grid-cols-1 lg:grid-cols-3 gap-8 items-center border-t-4 border-t-[#083665]">
             <div className="lg:col-span-2">
-              <span className="font-mono text-[11px] font-semibold uppercase text-slate-700 bg-slate-200/80 px-2.5 py-1 rounded-md border border-slate-300/80">
-                MEDIOS DE COMUNICACIÓN Y PRENSA
-              </span>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 mt-3 mb-4 tracking-tight">
+              <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 mb-4 tracking-tight">
                 Sala de Prensa y Semblanza Institucional
               </h2>
               <p className="text-slate-600 text-sm leading-relaxed mb-6">
@@ -886,7 +864,7 @@ export default function ConocimientoPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div className="p-4 bg-white rounded-xl border border-slate-200/80 shadow-2xs">
-                  <span className="font-mono text-[10px] uppercase font-bold tracking-wider text-slate-500 block mb-1">
+                  <span className="text-xs uppercase font-bold tracking-wider text-slate-500 block mb-1">
                     Contacto para Prensa
                   </span>
                   <a
@@ -897,7 +875,7 @@ export default function ConocimientoPage() {
                   </a>
                 </div>
                 <div className="p-4 bg-white rounded-xl border border-slate-200/80 shadow-2xs">
-                  <span className="font-mono text-[10px] uppercase font-bold tracking-wider text-slate-500 block mb-1">
+                  <span className="text-xs uppercase font-bold tracking-wider text-slate-500 block mb-1">
                     Atención Telefónica Institucional
                   </span>
                   <a
@@ -937,9 +915,6 @@ export default function ConocimientoPage() {
         <div className="shell">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-10">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-                Preguntas Frecuentes
-              </span>
               <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
                 Resolvemos tus dudas sobre el Centro Editorial y Biblioteca
               </h2>

@@ -308,9 +308,6 @@ export default function EducacionContinuaPage() {
         <div className="shell">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0d9488] bg-teal-50 px-3 py-1 rounded-full border border-teal-200/90 inline-block mb-3">
-                Formación Pertinente y Humana
-              </span>
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-4">
                 Tu crecimiento personal y profesional no tiene por qué detenerse
               </h2>
@@ -357,7 +354,7 @@ export default function EducacionContinuaPage() {
                     <div className="w-7 h-7 rounded-lg bg-teal-50 border border-teal-200/80 flex items-center justify-center text-teal-800 shrink-0">
                       <CheckCircle2 className="w-4 h-4 text-[#0d9488]" strokeWidth={2} />
                     </div>
-                    <h4 className="text-xs font-mono font-bold text-slate-900 group-hover:text-[#0d9488] transition-colors">
+                    <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#0d9488] transition-colors">
                       {item.title}
                     </h4>
                   </div>
@@ -378,9 +375,9 @@ export default function EducacionContinuaPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#34d399] tracking-tight mb-2 font-sans">
                 4
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 Registros Oficiales SECTEI
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 Claves oficiales avaladas en CDMX
               </div>
@@ -391,9 +388,9 @@ export default function EducacionContinuaPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#38bdf8] tracking-tight mb-2 font-sans">
                 120+
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 Horas Curriculares
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 En diplomados de especialización
               </div>
@@ -404,9 +401,9 @@ export default function EducacionContinuaPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#fbbf24] tracking-tight mb-2 font-sans">
                 100%
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 Virtual en Línea y Mixta
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 Flexible para personas que trabajan
               </div>
@@ -417,9 +414,9 @@ export default function EducacionContinuaPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#c084fc] tracking-tight mb-2 font-sans">
                 4
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 Pilares Formativos
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 Saber, Saber Hacer, Ser y Convivir
               </div>
@@ -432,9 +429,6 @@ export default function EducacionContinuaPage() {
       <section id="modelo" className="section-padding bg-slate-50/70 border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
           <div className="max-w-3xl mx-auto text-center mb-14">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0d9488] bg-teal-50 px-3 py-1 rounded-full border border-teal-200/90 inline-block mb-3">
-              Modelo Formativo por Competencias
-            </span>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
               Conocimiento + Práctica + Actitud + Colaboración
             </h2>
@@ -450,17 +444,9 @@ export default function EducacionContinuaPage() {
                 className="bg-white p-6 md:p-7 rounded-2xl border border-slate-200/90 border-t-4 border-t-[#0d9488] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 font-mono font-bold text-xs shadow-2xs group-hover:bg-teal-50 transition-colors">
-                      0{idx + 1}
-                    </div>
-                    <span className="text-[11px] font-mono font-bold text-teal-800 bg-teal-50 px-2.5 py-0.5 rounded border border-teal-200/80">
-                      {pilar.key}
-                    </span>
+                  <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200/80 flex items-center justify-center text-[#0d9488] font-bold text-sm shadow-2xs mb-4">
+                    0{idx + 1}
                   </div>
-                  <span className="text-[11px] font-mono font-bold tracking-wider text-slate-400 uppercase mb-1 block">
-                    {pilar.code}
-                  </span>
                   <h3 className="text-base md:text-lg font-extrabold text-slate-900 mb-2 group-hover:text-[#0d9488] transition-colors">
                     {pilar.title}
                   </h3>
@@ -468,7 +454,7 @@ export default function EducacionContinuaPage() {
                     {pilar.desc}
                   </p>
                 </div>
-                <div className="mt-5 pt-3 border-t border-slate-100 text-[11px] font-mono text-slate-500 flex items-center gap-1.5">
+                <div className="mt-5 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-1.5">
                   <Check className="w-3.5 h-3.5 text-[#0d9488]" />
                   Competencia evaluable en aula
                 </div>
@@ -488,9 +474,6 @@ export default function EducacionContinuaPage() {
       <section id="lineas" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
           <div className="max-w-3xl mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0d9488] bg-teal-50 px-3 py-1 rounded-full border border-teal-200/90 inline-block mb-3">
-              Campos Estratégicos de Capacitación
-            </span>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
               Encuentra una ruta formativa acorde a tus metas
             </h2>
@@ -508,18 +491,8 @@ export default function EducacionContinuaPage() {
                   className={`bg-white rounded-2xl p-6 md:p-7 border border-slate-200/90 border-t-4 ${line.borderColor} shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group`}
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-3 mb-5">
-                      <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors flex-shrink-0">
-                        <Icon className={`w-5 h-5 ${line.iconColor}`} strokeWidth={1.75} />
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[11px] font-mono font-semibold text-slate-600 bg-slate-100/90 px-2 py-0.5 rounded border border-slate-200/70">
-                          {line.code}
-                        </span>
-                        <span className="text-[11px] font-mono text-slate-600 bg-slate-50 px-2 py-0.5 rounded border border-slate-200/60 hidden sm:inline-block">
-                          {line.badge}
-                        </span>
-                      </div>
+                    <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors mb-4">
+                      <Icon className={`w-5 h-5 ${line.iconColor}`} strokeWidth={1.75} />
                     </div>
 
                     <h3 className="text-lg font-extrabold text-slate-900 mb-2 group-hover:text-[#0d9488] transition-colors leading-snug">
@@ -550,9 +523,6 @@ export default function EducacionContinuaPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Formatos */}
             <div className="lg:col-span-7">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0d9488] bg-teal-50 px-3 py-1 rounded-full border border-teal-200/90 inline-block mb-3">
-                Diversidad de Formatos
-              </span>
               <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
                 Programas estructurados que se adaptan a tu agenda
               </h2>
@@ -587,11 +557,6 @@ export default function EducacionContinuaPage() {
                     key={i}
                     className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-xs hover:-translate-y-0.5 transition-all group"
                   >
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-[11px] font-mono font-bold text-slate-400">
-                        FORMATO {item.code}
-                      </span>
-                    </div>
                     <h4 className="text-sm font-extrabold text-slate-900 mb-1.5 group-hover:text-[#0d9488] transition-colors">
                       {item.title}
                     </h4>
@@ -609,7 +574,7 @@ export default function EducacionContinuaPage() {
                     <Laptop className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono font-bold text-teal-800 uppercase block">
+                    <span className="text-xs font-bold text-teal-800 uppercase block">
                       FLEXIBILIDAD
                     </span>
                     <h4 className="text-base font-extrabold text-slate-900">Modalidades de estudio</h4>
@@ -632,7 +597,7 @@ export default function EducacionContinuaPage() {
               </div>
 
               <div className="bg-[#083665] text-white p-6 md:p-7 rounded-2xl border border-slate-800 shadow-md">
-                <span className="text-[11px] font-mono font-bold text-[#38bdf8] uppercase tracking-wider mb-2 block">
+                <span className="text-xs font-bold text-[#38bdf8] uppercase tracking-wider mb-2 block">
                   METODOLOGÍA ANDRAGÓGICA ACTIVA
                 </span>
                 <h4 className="text-base md:text-lg font-extrabold text-white mb-2">
@@ -651,9 +616,6 @@ export default function EducacionContinuaPage() {
       <section id="diferenciacion" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
           <div className="max-w-3xl mx-auto text-center mb-10">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0d9488] bg-teal-50 px-3 py-1 rounded-full border border-teal-200/90 inline-block mb-3">
-              Certeza y Claridad Normativa
-            </span>
             <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
               Puedes capacitarte, certificarte oficialmente o integrar ambas rutas
             </h2>
@@ -665,13 +627,8 @@ export default function EducacionContinuaPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {/* Opción 1: Educación Continua */}
             <div className="p-7 rounded-2xl border border-slate-200/90 border-t-4 border-t-[#0d9488] bg-slate-50/70 shadow-2xs hover:shadow-xs transition-all">
-              <div className="flex items-start justify-between gap-3 mb-4">
-                <div className="w-11 h-11 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs">
-                  <BookOpen className="w-5 h-5 text-[#0d9488]" strokeWidth={1.75} />
-                </div>
-                <span className="text-[11px] font-mono font-bold text-teal-900 bg-teal-50 px-2.5 py-1 rounded border border-teal-200/90">
-                  RUTA 01 · EDUCACIÓN CONTINUA
-                </span>
+              <div className="w-11 h-11 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs mb-4">
+                <BookOpen className="w-5 h-5 text-[#0d9488]" strokeWidth={1.75} />
               </div>
               <h3 className="text-xl font-extrabold text-slate-900 mb-2">
                 Aprender y desarrollar competencias
@@ -679,7 +636,7 @@ export default function EducacionContinuaPage() {
               <p className="text-xs md:text-sm text-slate-600 leading-relaxed mb-5">
                 El propósito es adquirir saberes nuevos, actualizarte ante cambios normativos y perfeccionar habilidades operativas mediante cursos, talleres y diplomados con tutoría docente y retroalimentación continua.
               </p>
-              <div className="text-xs font-mono font-semibold text-teal-900 flex items-center gap-1.5 pt-4 border-t border-slate-200/70">
+              <div className="text-xs font-semibold text-teal-900 flex items-center gap-1.5 pt-4 border-t border-slate-200/70">
                 <Check className="w-4 h-4 text-[#0d9488]" />
                 Se emite constancia o diploma con valor curricular institucional
               </div>
@@ -687,13 +644,8 @@ export default function EducacionContinuaPage() {
 
             {/* Opción 2: Evaluación CONOCER */}
             <div className="p-7 rounded-2xl border border-slate-200/90 border-t-4 border-t-[#7c3aed] bg-slate-50/70 shadow-2xs hover:shadow-xs transition-all">
-              <div className="flex items-start justify-between gap-3 mb-4">
-                <div className="w-11 h-11 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs">
-                  <Award className="w-5 h-5 text-[#7c3aed]" strokeWidth={1.75} />
-                </div>
-                <span className="text-[11px] font-mono font-bold text-purple-900 bg-purple-50 px-2.5 py-1 rounded border border-purple-200/90">
-                  RUTA 02 · EVALUACIÓN CONOCER
-                </span>
+              <div className="w-11 h-11 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs mb-4">
+                <Award className="w-5 h-5 text-[#7c3aed]" strokeWidth={1.75} />
               </div>
               <h3 className="text-xl font-extrabold text-slate-900 mb-2">
                 Demostrar y certificar saberes adquiridos
@@ -701,14 +653,14 @@ export default function EducacionContinuaPage() {
               <p className="text-xs md:text-sm text-slate-600 leading-relaxed mb-5">
                 Proceso normativo de evaluación formal ante nuestra Entidad de Certificación y Evaluación <strong>ECE760-26</strong> para demostrar que dominas un Estándar de Competencia oficial con validez SEP-CONOCER en toda la República.
               </p>
-              <div className="text-xs font-mono font-semibold text-purple-900 flex items-center gap-1.5 pt-4 border-t border-slate-200/70">
+              <div className="text-xs font-semibold text-purple-900 flex items-center gap-1.5 pt-4 border-t border-slate-200/70">
                 <Check className="w-4 h-4 text-[#7c3aed]" />
                 Se expide Certificado de Competencia Laboral oficial en RENAC
               </div>
             </div>
           </div>
 
-          <div className="mt-8 text-center text-xs font-mono text-slate-500 max-w-xl mx-auto">
+          <div className="mt-8 text-center text-xs text-slate-500 max-w-xl mx-auto">
             * Cursar un programa de educación continua no equivale de forma automática a un certificado de competencia CONOCER, a menos que el participante presente y concluya satisfactoriamente el proceso de evaluación normado correspondiente.
           </div>
         </div>
@@ -719,9 +671,6 @@ export default function EducacionContinuaPage() {
         <div className="shell">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#34d399] bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-500/30 inline-block mb-3">
-                Soluciones Corporativas e In-Company
-              </span>
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-snug mb-4">
                 Capacitación diseñada a la medida de tu organización
               </h2>
@@ -796,9 +745,6 @@ export default function EducacionContinuaPage() {
       <section id="catalogo" className="section-padding bg-slate-50/70 scroll-mt-28 border-b border-slate-200/80">
         <div className="shell">
           <div className="max-w-3xl mb-10">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0d9488] bg-teal-50 px-3 py-1 rounded-full border border-teal-200/90 inline-block mb-3">
-              Oferta Formativa Vigente
-            </span>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
               Explora nuestros cursos, talleres y diplomados
             </h2>
@@ -816,9 +762,6 @@ export default function EducacionContinuaPage() {
         <div className="shell">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-10">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0d9488] bg-teal-50 px-3 py-1 rounded-full border border-teal-200/90 inline-block mb-3">
-                Preguntas Frecuentes
-              </span>
               <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
                 Resolvemos tus dudas sobre Educación Continua
               </h2>

@@ -333,9 +333,6 @@ export default function CentroDeAsesoriaPage() {
       <section id="flexibilidad" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
           <div className="max-w-3xl mx-auto text-center mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-              Educación Media Superior sin Barreras
-            </span>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-4">
               Estudiar también debe adaptarse a tu vida y a tu trabajo
             </h2>
@@ -348,13 +345,8 @@ export default function CentroDeAsesoriaPage() {
             {/* Tarjeta 1 */}
             <div className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200/90 border-t-4 border-t-[#075fba] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
               <div>
-                <div className="flex items-start justify-between gap-3 mb-6">
-                  <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors flex-shrink-0">
-                    <Clock className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
-                  </div>
-                  <span className="text-[11px] font-mono font-semibold text-slate-600 bg-slate-100/90 px-2 py-0.5 rounded border border-slate-200/70">
-                    SIN ATADURAS
-                  </span>
+                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors mb-6">
+                  <Clock className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
                 </div>
                 <h3 className="text-xl font-extrabold text-slate-900 mb-3 group-hover:text-[#075fba] transition-colors">
                   Sin horarios fijos ni asistencia diaria
@@ -363,7 +355,7 @@ export default function CentroDeAsesoriaPage() {
                   Decides en qué días y en qué horarios estudiar cada semana. El Centro de Asesoría te orienta para organizar tus horas libres de estudio independiente sin descuidar tu empleo ni tus compromisos familiares.
                 </p>
               </div>
-              <div className="mt-6 pt-4 border-t border-slate-100 text-xs font-mono text-slate-500 flex items-center gap-1.5">
+              <div className="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-1.5">
                 <Check className="w-3.5 h-3.5 text-[#075fba]" />
                 Flexibilidad total para personas trabajadoras
               </div>
@@ -372,13 +364,8 @@ export default function CentroDeAsesoriaPage() {
             {/* Tarjeta 2 */}
             <div className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200/90 border-t-4 border-t-[#0284c7] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
               <div>
-                <div className="flex items-start justify-between gap-3 mb-6">
-                  <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors flex-shrink-0">
-                    <Layers className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
-                  </div>
-                  <span className="text-[11px] font-mono font-semibold text-slate-600 bg-slate-100/90 px-2 py-0.5 rounded border border-slate-200/70">
-                    PASO A PASO
-                  </span>
+                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors mb-6">
+                  <Layers className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
                 </div>
                 <h3 className="text-xl font-extrabold text-slate-900 mb-3 group-hover:text-[#0284c7] transition-colors">
                   Avanzas módulo por módulo
@@ -387,7 +374,7 @@ export default function CentroDeAsesoriaPage() {
                   No estás condicionado a calendarios rígidos de semestres. Preparas un módulo con el respaldo pedagógico de tus asesores y presentas la evaluación oficial cuando te sientas con plena seguridad y dominio del tema.
                 </p>
               </div>
-              <div className="mt-6 pt-4 border-t border-slate-100 text-xs font-mono text-slate-500 flex items-center gap-1.5">
+              <div className="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-1.5">
                 <Check className="w-3.5 h-3.5 text-[#0284c7]" />
                 Acreditación progresiva sin presión de reprobación
               </div>
@@ -396,13 +383,8 @@ export default function CentroDeAsesoriaPage() {
             {/* Tarjeta 3 */}
             <div className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200/90 border-t-4 border-t-[#d97706] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
               <div>
-                <div className="flex items-start justify-between gap-3 mb-6">
-                  <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors flex-shrink-0">
-                    <ShieldCheck className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
-                  </div>
-                  <span className="text-[11px] font-mono font-semibold text-slate-600 bg-slate-100/90 px-2 py-0.5 rounded border border-slate-200/70">
-                    VALIDEZ SEP
-                  </span>
+                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors mb-6">
+                  <ShieldCheck className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
                 </div>
                 <h3 className="text-xl font-extrabold text-slate-900 mb-3 group-hover:text-[#d97706] transition-colors">
                   Validez oficial garantizada
@@ -411,7 +393,7 @@ export default function CentroDeAsesoriaPage() {
                   El bachillerato modular cuenta con validez plena en toda la República Mexicana. Al acreditar tus 22 módulos, tu certificado oficial emitido por la autoridad te permite ingresar a universidades públicas o privadas.
                 </p>
               </div>
-              <div className="mt-6 pt-4 border-t border-slate-100 text-xs font-mono text-slate-500 flex items-center gap-1.5">
+              <div className="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-1.5">
                 <Check className="w-3.5 h-3.5 text-[#d97706]" />
                 Certificado oficial con validez nacional
               </div>
@@ -429,9 +411,9 @@ export default function CentroDeAsesoriaPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#38bdf8] tracking-tight mb-2 font-sans">
                 22
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 Módulos en Total
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 Mapa curricular integral oficial
               </div>
@@ -442,9 +424,9 @@ export default function CentroDeAsesoriaPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#fbbf24] tracking-tight mb-2 font-sans">
                 21 + 1
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 Campos Formativos
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 21 básicos + 1 capacitación laboral
               </div>
@@ -455,9 +437,9 @@ export default function CentroDeAsesoriaPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#34d399] tracking-tight mb-2 font-sans">
                 100%
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 Flexible y a tu Ritmo
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 Sin pérdida de semestres ni bajas
               </div>
@@ -468,9 +450,9 @@ export default function CentroDeAsesoriaPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#c084fc] tracking-tight mb-2 font-sans">
                 0 Límite
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 De Edad o Antecedentes
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 Jóvenes y adultos con vocación de superarse
               </div>
@@ -483,9 +465,6 @@ export default function CentroDeAsesoriaPage() {
       <section id="plan-modular" className="section-padding bg-slate-50/70 scroll-mt-28 border-b border-slate-200/80">
         <div className="shell">
           <div className="max-w-3xl mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-              Mapa Curricular Oficial
-            </span>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
               22 módulos formativos para desarrollar competencias reales
             </h2>
@@ -507,14 +486,9 @@ export default function CentroDeAsesoriaPage() {
                       <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors flex-shrink-0">
                         <Icon className={`w-5 h-5 ${area.iconColor}`} strokeWidth={1.75} />
                       </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[11px] font-mono font-semibold text-slate-600 bg-slate-100/90 px-2 py-0.5 rounded border border-slate-200/70">
-                          {area.code}
-                        </span>
-                        <span className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded border ${area.badgeColor}`}>
-                          {area.modules} {area.modules === 1 ? 'módulo' : 'módulos'}
-                        </span>
-                      </div>
+                      <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${area.badgeColor}`}>
+                        {area.modules} {area.modules === 1 ? 'módulo' : 'módulos'}
+                      </span>
                     </div>
                     <h3 className="text-lg font-extrabold text-slate-900 mb-2 group-hover:text-[#0284c7] transition-colors">
                       {area.name}
@@ -523,7 +497,7 @@ export default function CentroDeAsesoriaPage() {
                       {area.description}
                     </p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-slate-100 text-xs font-mono text-slate-500 flex items-center gap-1.5">
+                  <div className="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-[#0284c7]" />
                     Asesoría y acompañamiento por módulo
                   </div>
@@ -535,7 +509,7 @@ export default function CentroDeAsesoriaPage() {
           {/* Banner de Consulta Curricular */}
           <div className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200/90 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
-              <span className="text-xs font-mono font-bold text-[#0284c7] uppercase tracking-wider block mb-1">
+              <span className="text-xs font-bold text-[#0284c7] uppercase tracking-wider block mb-1">
                 Orientación Curricular Gratuita
               </span>
               <h4 className="text-base md:text-lg font-extrabold text-slate-900 mb-1">
@@ -556,9 +530,6 @@ export default function CentroDeAsesoriaPage() {
       <section id="metodologia" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
           <div className="max-w-3xl mx-auto text-center mb-14">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-              Ruta Pedagógica Integral
-            </span>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-4">
               Una modalidad diseñada para el aprendizaje independiente y guiado
             </h2>
@@ -576,9 +547,6 @@ export default function CentroDeAsesoriaPage() {
         <div className="shell">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-                Sentido Humano y Empatía
-              </span>
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-4">
                 No solo acceso: acompañamiento humano durante toda tu trayectoria
               </h2>
@@ -624,7 +592,7 @@ export default function CentroDeAsesoriaPage() {
                   key={idx}
                   className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-xs hover:-translate-y-0.5 transition-all group"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 text-sky-800 font-mono font-bold text-xs flex items-center justify-center mb-3 group-hover:bg-[#0284c7] group-hover:text-white transition-colors">
+                  <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 text-sky-800 font-bold text-xs flex items-center justify-center mb-3 group-hover:bg-[#0284c7] group-hover:text-white transition-colors">
                     0{idx + 1}
                   </div>
                   <h3 className="text-sm font-extrabold text-slate-900 mb-1 group-hover:text-[#0284c7] transition-colors">
@@ -644,9 +612,6 @@ export default function CentroDeAsesoriaPage() {
       <section id="perfiles" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
           <div className="max-w-3xl mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-              Perfiles Reales de Estudiantes
-            </span>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
               Una alternativa pensada para la vida real y sus circunstancias
             </h2>
@@ -697,13 +662,8 @@ export default function CentroDeAsesoriaPage() {
                   className={`bg-white rounded-2xl p-6 border border-slate-200/90 border-t-4 ${p.borderColor} shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group`}
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-3 mb-5">
-                      <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors flex-shrink-0">
-                        <Icon className={`w-5 h-5 ${p.iconColor}`} strokeWidth={1.75} />
-                      </div>
-                      <span className="text-[11px] font-mono font-semibold text-slate-600 bg-slate-100/90 px-2 py-0.5 rounded border border-slate-200/70">
-                        {p.code}
-                      </span>
+                    <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors mb-5">
+                      <Icon className={`w-5 h-5 ${p.iconColor}`} strokeWidth={1.75} />
                     </div>
                     <h3 className="text-base font-extrabold text-slate-900 mb-2 group-hover:text-[#0284c7] transition-colors">
                       {p.title}
@@ -712,7 +672,7 @@ export default function CentroDeAsesoriaPage() {
                       {p.desc}
                     </p>
                   </div>
-                  <div className="mt-5 pt-3 border-t border-slate-100 text-[11px] font-mono text-slate-500 flex items-center gap-1">
+                  <div className="mt-5 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-1">
                     <Check className="w-3 h-3 text-[#0284c7]" />
                     Orientación personalizada
                   </div>
@@ -727,9 +687,6 @@ export default function CentroDeAsesoriaPage() {
       <section id="rutas" className="section-padding bg-slate-50/70 border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
           <div className="max-w-3xl mx-auto text-center mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-              Rutas Formativas y Normativas
-            </span>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-4">
               Dos caminos formativos en el Centro de Asesoría
             </h2>
@@ -742,18 +699,13 @@ export default function CentroDeAsesoriaPage() {
             {/* Camino 1: Plan Modular */}
             <div className="bg-white rounded-2xl p-7 md:p-8 border border-slate-200/90 border-t-4 border-t-[#0284c7] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
               <div>
-                <div className="flex items-start justify-between gap-3 mb-5">
-                  <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors flex-shrink-0">
-                    <BookOpen className="w-5 h-5 text-[#0284c7]" strokeWidth={1.75} />
-                  </div>
-                  <span className="text-[11px] font-mono font-semibold text-slate-600 bg-slate-100/90 px-2.5 py-1 rounded-md border border-slate-200/70">
-                    RUTA 01 · MODULAR CONTINUO
-                  </span>
+                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors mb-5">
+                  <BookOpen className="w-5 h-5 text-[#0284c7]" strokeWidth={1.75} />
                 </div>
                 <h3 className="text-2xl font-extrabold text-slate-900 mb-2 group-hover:text-[#0284c7] transition-colors">
                   Bachillerato Modular — Centro de Asesoría
                 </h3>
-                <p className="text-xs font-mono font-bold text-[#0284c7] uppercase tracking-wider mb-4">
+                <p className="text-xs font-bold text-[#0284c7] uppercase tracking-wider mb-4">
                   Avanza módulo por módulo · 22 módulos oficiales
                 </p>
                 <p className="text-sm text-slate-600 leading-relaxed mb-6">
@@ -779,7 +731,7 @@ export default function CentroDeAsesoriaPage() {
                 </ul>
               </div>
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-[11px] font-mono font-bold text-amber-900 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-300">
+                <span className="text-xs font-bold text-amber-900 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-300">
                   ESTADO: EN DESARROLLO
                 </span>
                 <a
@@ -794,18 +746,13 @@ export default function CentroDeAsesoriaPage() {
             {/* Camino 2: Acuerdo 286 */}
             <div className="bg-white rounded-2xl p-7 md:p-8 border border-slate-200/90 border-t-4 border-t-[#7c3aed] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
               <div>
-                <div className="flex items-start justify-between gap-3 mb-5">
-                  <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors flex-shrink-0">
-                    <Award className="w-5 h-5 text-[#7c3aed]" strokeWidth={1.75} />
-                  </div>
-                  <span className="text-[11px] font-mono font-semibold text-slate-600 bg-slate-100/90 px-2.5 py-1 rounded-md border border-slate-200/70">
-                    RUTA 02 · ACREDITACIÓN DE SABERES
-                  </span>
+                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors mb-5">
+                  <Award className="w-5 h-5 text-[#7c3aed]" strokeWidth={1.75} />
                 </div>
                 <h3 className="text-2xl font-extrabold text-slate-900 mb-2 group-hover:text-[#7c3aed] transition-colors">
                   Acreditación de Conocimientos — Acuerdo 286
                 </h3>
-                <p className="text-xs font-mono font-bold text-[#7c3aed] uppercase tracking-wider mb-4">
+                <p className="text-xs font-bold text-[#7c3aed] uppercase tracking-wider mb-4">
                   Reconocimiento de saberes adquiridos · Examen global
                 </p>
                 <p className="text-sm text-slate-600 leading-relaxed mb-6">
@@ -831,7 +778,7 @@ export default function CentroDeAsesoriaPage() {
                 </ul>
               </div>
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-[11px] font-mono font-bold text-purple-900 bg-purple-50 px-2.5 py-1 rounded-md border border-purple-300">
+                <span className="text-xs font-bold text-purple-900 bg-purple-50 px-2.5 py-1 rounded-md border border-purple-300">
                   ESTADO: EN GESTIÓN DE VINCULACIÓN
                 </span>
                 <a
@@ -850,7 +797,7 @@ export default function CentroDeAsesoriaPage() {
               <h4 className="text-base md:text-lg font-extrabold text-slate-900">
                 Comparativo: Bachillerato Modular vs. Acuerdo 286
               </h4>
-              <p className="text-xs text-slate-500 font-mono mt-0.5">
+              <p className="text-xs text-slate-500 mt-0.5">
                 Dos modalidades normativas oficiales para perfiles, tiempos y objetivos diferentes.
               </p>
             </div>
@@ -895,10 +842,10 @@ export default function CentroDeAsesoriaPage() {
                   </tr>
                   <tr>
                     <td className="p-4 font-bold text-slate-900">Estado en ISCOBusiness</td>
-                    <td className="p-4 font-mono font-bold text-amber-900">
+                    <td className="p-4 font-bold text-amber-900">
                       Proyecto en desarrollo · Convocatoria próxima
                     </td>
-                    <td className="p-4 font-mono font-bold text-purple-900">
+                    <td className="p-4 font-bold text-purple-900">
                       Proyecto de vinculación y sede en gestión
                     </td>
                   </tr>
@@ -914,9 +861,6 @@ export default function CentroDeAsesoriaPage() {
         <div className="shell">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-                Reconocimiento a tu Esfuerzo Previo
-              </span>
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-4">
                 Tus estudios anteriores pueden ser reconocidos
               </h2>
@@ -943,7 +887,7 @@ export default function CentroDeAsesoriaPage() {
               <div className="w-12 h-12 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-200 shadow-2xs mb-5">
                 <ShieldCheck className="w-6 h-6 text-[#38bdf8]" strokeWidth={1.75} />
               </div>
-              <span className="text-[11px] font-mono font-bold text-[#38bdf8] uppercase tracking-wider block mb-2">
+              <span className="text-xs font-bold text-[#38bdf8] uppercase tracking-wider block mb-2">
                 Acompañamiento con Certeza Jurídica
               </span>
               <h3 className="text-xl md:text-2xl font-extrabold text-white mb-3">
@@ -979,9 +923,6 @@ export default function CentroDeAsesoriaPage() {
       <section id="registro" className="section-padding bg-slate-50/70 border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
           <div className="max-w-2xl mx-auto text-center mb-10">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-              Atención Personalizada Gratuita
-            </span>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
               Centro de Asesoría — Instituto Ibérica
             </h2>
@@ -999,9 +940,6 @@ export default function CentroDeAsesoriaPage() {
         <div className="shell">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-10">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-                Preguntas Frecuentes
-              </span>
               <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
                 Resolvemos tus dudas sobre el Centro de Asesoría
               </h2>

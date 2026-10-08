@@ -225,7 +225,7 @@ export function PreRegistrationForm() {
             />
             <span className="text-xs text-[var(--isco-ink-muted)] leading-relaxed">
               He leído y acepto el{' '}
-              <a href="/transparencia#arco" className="text-[var(--isco-blue)] underline hover:text-[var(--isco-navy)]">
+              <a href="/aviso-de-privacidad" className="text-[var(--isco-blue)] underline hover:text-[var(--isco-navy)]" target="_blank">
                 Aviso de Privacidad
               </a>
               . Entiendo que este registro es únicamente informativo para recibir asesoría y orientación personalizada.

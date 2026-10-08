@@ -619,8 +619,8 @@ export default function Home() {
                 </p>
               </div>
               <div className="text-xs text-slate-500 pt-3 border-t border-slate-100 font-medium">
-                <Link href="/transparencia#arco" className="text-[var(--isco-blue)] hover:underline font-bold">
-                  Procedimiento ARCO →
+                <Link href="/aviso-de-privacidad" className="text-[var(--isco-blue)] hover:underline font-bold">
+                  Aviso y Derechos ARCO →
                 </Link>
               </div>
             </div>

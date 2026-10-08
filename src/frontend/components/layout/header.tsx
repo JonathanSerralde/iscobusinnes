@@ -45,7 +45,8 @@ const navGroups = [
     href: '/nosotros',
     items: [
       { label: 'Nosotros', href: '/nosotros', desc: 'Quiénes somos, qué hacemos y nuestro ecosistema' },
-      { label: 'Transparencia y ARCO', href: '/transparencia', desc: 'Marco legal, integridad y rendición de cuentas' },
+      { label: 'Transparencia y Rendición', href: '/transparencia', desc: 'Marco legal, integridad y rendición de cuentas' },
+      { label: 'Aviso de Privacidad', href: '/aviso-de-privacidad', desc: 'Protección de datos personales y derechos ARCO (LFPDPPP)' },
     ],
   },
   {
@@ -88,7 +89,8 @@ const ctaByPath: Record<string, { label: string; href: string }> = {
     href: 'https://iberica.iscobusiness.edu.mx/',
   },
   '/conocimiento': { label: 'Biblioteca', href: '#biblioteca' },
-  '/transparencia': { label: 'Procedimiento ARCO', href: 'mailto:privacidad@iscobusiness.edu.mx' },
+  '/transparencia': { label: 'Aviso de Privacidad', href: '/aviso-de-privacidad' },
+  '/aviso-de-privacidad': { label: 'Derechos ARCO', href: '#arco' },
   '/contacto': { label: 'Enviar mensaje', href: '#formulario' },
 };
 

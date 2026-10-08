@@ -292,9 +292,6 @@ export default function ContactoPage() {
       <section id="canales" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
           <div className="max-w-3xl mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-              Orientación Especializada
-            </span>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
               ¿Cómo podemos ayudarte hoy?
             </h2>
@@ -312,14 +309,8 @@ export default function ContactoPage() {
                   className={`bg-white p-6 md:p-7 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between ${item.accentBorder} border-t-4 group`}
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-4">
-                      {/* Placa Opción A */}
-                      <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:scale-105 transition-transform flex-shrink-0">
-                        <IconComponent className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
-                      </div>
-                      <span className="font-mono text-[10px] font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/80">
-                        {item.badge}
-                      </span>
+                    <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:scale-105 transition-transform mb-4">
+                      <IconComponent className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
                     </div>
                     <h3 className="text-base font-extrabold text-slate-900 mb-2 group-hover:text-[#075fba] transition-colors leading-snug">
                       {item.titulo}
@@ -366,9 +357,9 @@ export default function ContactoPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#34d399] tracking-tight mb-2 font-sans">
                 &lt; 24h
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 Tiempo de Respuesta
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 Atención ágil, personalizada y sin intermediarios
               </div>
@@ -379,9 +370,9 @@ export default function ContactoPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#38bdf8] tracking-tight mb-2 font-sans">
                 3
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 Sedes Físicas Habilitadas
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 Puebla, Ciudad de México y Córdoba, Veracruz
               </div>
@@ -392,9 +383,9 @@ export default function ContactoPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#fbbf24] tracking-tight mb-2 font-sans">
                 100%
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 Orientación Sin Costo
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 Diagnóstico académico y canalización gratuita
               </div>
@@ -405,9 +396,9 @@ export default function ContactoPage() {
               <div className="text-4xl md:text-5xl font-extrabold text-[#c084fc] tracking-tight mb-2 font-sans">
                 6 Días
               </div>
-              <div className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider mb-1">
+              <strong className="text-sm font-bold text-white block mb-1">
                 Atención Semanal
-              </div>
+              </strong>
               <div className="text-xs text-slate-300 font-sans">
                 Lunes a viernes 08:00–18:00 y sábados 08:00–14:00
               </div>
@@ -422,10 +413,6 @@ export default function ContactoPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Formulario a la izquierda */}
             <div className="lg:col-span-7 bg-white p-6 md:p-8 rounded-3xl border border-slate-200/90 shadow-2xs border-t-4 border-t-[#075fba]">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#075fba] bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200/80 inline-flex mb-3">
-                <MessageSquare className="w-3.5 h-3.5 text-[#075fba]" />
-                <span>Formulario Institucional</span>
-              </div>
               <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 mb-2 tracking-tight">
                 Envíanos tu consulta
               </h2>
@@ -455,10 +442,10 @@ export default function ContactoPage() {
                 <div className="space-y-3 text-xs">
                   <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center justify-between shadow-2xs">
                     <div>
-                      <span className="font-mono text-[10px] text-slate-500 block uppercase font-bold">
+                      <span className="text-xs text-slate-500 block uppercase font-bold">
                         Línea Telefónica Principal
                       </span>
-                      <strong className="text-slate-900 text-sm font-mono">222 105 0550</strong>
+                      <strong className="text-slate-900 text-sm font-semibold">222 105 0550</strong>
                     </div>
                     <a
                       href="tel:+522221050550"
@@ -470,10 +457,10 @@ export default function ContactoPage() {
 
                   <div className="p-3.5 bg-emerald-50/90 rounded-xl border border-emerald-200/80 flex items-center justify-between shadow-2xs">
                     <div>
-                      <span className="font-mono text-[10px] text-emerald-800 block uppercase font-bold">
+                      <span className="text-xs text-emerald-800 block uppercase font-bold">
                         WhatsApp Institucional
                       </span>
-                      <strong className="text-emerald-950 text-sm font-mono">222 999 9497</strong>
+                      <strong className="text-emerald-950 text-sm font-semibold">222 999 9497</strong>
                     </div>
                     <a
                       href="https://wa.me/522229999497?text=Hola,%20solicito%20orientaci%C3%B3n%20sobre%20los%20programas%20de%20ISCOBusiness"
@@ -507,7 +494,7 @@ export default function ContactoPage() {
                     <span className="text-slate-600">Información y trámites generales:</span>
                     <a
                       href="mailto:contacto@iscobusiness.edu.mx"
-                      className="font-mono font-semibold text-[#075fba] hover:underline"
+                      className="font-semibold text-[#075fba] hover:underline"
                     >
                       contacto@iscobusiness.edu.mx
                     </a>
@@ -516,7 +503,7 @@ export default function ContactoPage() {
                     <span className="text-slate-600">Vinculación y alianzas:</span>
                     <a
                       href="mailto:vinculacion@iscobusiness.edu.mx"
-                      className="font-mono font-semibold text-[#075fba] hover:underline"
+                      className="font-semibold text-[#075fba] hover:underline"
                     >
                       vinculacion@iscobusiness.edu.mx
                     </a>
@@ -525,7 +512,7 @@ export default function ContactoPage() {
                     <span className="text-slate-600">Centro de Asesoría (Bachillerato):</span>
                     <a
                       href="mailto:asesoria@iscobusiness.edu.mx"
-                      className="font-mono font-semibold text-[#075fba] hover:underline"
+                      className="font-semibold text-[#075fba] hover:underline"
                     >
                       asesoria@iscobusiness.edu.mx
                     </a>
@@ -534,7 +521,7 @@ export default function ContactoPage() {
                     <span className="text-slate-600">Educación Continua:</span>
                     <a
                       href="mailto:educacioncontinua@iscobusiness.edu.mx"
-                      className="font-mono font-semibold text-[#075fba] hover:underline"
+                      className="font-semibold text-[#075fba] hover:underline"
                     >
                       educacioncontinua@iscobusiness.edu.mx
                     </a>
@@ -559,11 +546,11 @@ export default function ContactoPage() {
                 <div className="space-y-2 text-xs text-slate-700">
                   <div className="flex justify-between py-1.5 border-b border-slate-100">
                     <span>Lunes a viernes:</span>
-                    <strong className="text-slate-900 font-mono">08:00 – 18:00 hrs</strong>
+                    <strong className="text-slate-900 font-semibold">08:00 – 18:00 hrs</strong>
                   </div>
                   <div className="flex justify-between py-1.5">
                     <span>Sábados:</span>
-                    <strong className="text-slate-900 font-mono">08:00 – 14:00 hrs</strong>
+                    <strong className="text-slate-900 font-semibold">08:00 – 14:00 hrs</strong>
                   </div>
                 </div>
                 <p className="text-[11px] text-slate-500 mt-3 leading-relaxed">
@@ -579,9 +566,6 @@ export default function ContactoPage() {
       <section id="sedes" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
           <div className="max-w-3xl mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-              Presencia en Territorio
-            </span>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
               Nuestras Sedes de Atención Institucional
             </h2>
@@ -611,7 +595,7 @@ export default function ContactoPage() {
                   </div>
 
                   <div className="p-6 md:p-7">
-                    <span className="font-mono text-[10px] text-slate-400 block uppercase font-bold tracking-wider mb-1">
+                    <span className="text-xs text-slate-400 block uppercase font-bold tracking-wider mb-1">
                       {sede.subtitulo}
                     </span>
                     <h3 className="text-lg font-extrabold text-slate-900 mb-2 group-hover:text-[#075fba] transition-colors">
@@ -623,14 +607,14 @@ export default function ContactoPage() {
                     </p>
 
                     <div className="space-y-1.5 pt-3 border-t border-slate-100">
-                      <span className="font-mono text-[10px] uppercase font-bold tracking-wider text-slate-500 block mb-1">
+                      <span className="text-xs font-bold text-slate-700 block mb-1">
                         Servicios en esta sede:
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {sede.servicios.map((s, i) => (
                           <span
                             key={i}
-                            className="font-mono text-[10px] font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded border border-slate-200"
+                            className="text-xs text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200/70"
                           >
                             {s}
                           </span>
@@ -661,9 +645,6 @@ export default function ContactoPage() {
       <section id="compromiso" className="section-padding bg-slate-50/70 border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
           <div className="max-w-3xl mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-              Trato Digno y Respetuoso
-            </span>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
               Nuestros 4 Compromisos de Atención a las Personas
             </h2>
@@ -704,7 +685,7 @@ export default function ContactoPage() {
                 className={`bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between ${comp.borderTop} border-t-4 group`}
               >
                 <div>
-                  <span className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200/90 text-slate-900 font-mono font-bold text-xs flex items-center justify-center mb-3 group-hover:bg-slate-100 transition-colors">
+                  <span className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200/90 text-slate-900 font-bold text-xs flex items-center justify-center mb-3 group-hover:bg-slate-100 transition-colors">
                     {comp.num}
                   </span>
                   <h3 className="text-base font-extrabold text-slate-900 mb-2">
@@ -724,9 +705,6 @@ export default function ContactoPage() {
       <section id="preguntas" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28">
         <div className="shell max-w-3xl">
           <div className="text-center mb-10">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full border border-sky-200/90 inline-block mb-3">
-              Dudas Habituales
-            </span>
             <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
               Preguntas Frecuentes de Atención a Usuarios
             </h2>
