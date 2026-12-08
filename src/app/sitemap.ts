@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/centro-de-asesoria`,
-      lastModified: now,
+      lastModified: new Date('2026-12-08'),
       changeFrequency: 'weekly',
       priority: 0.9,
     },

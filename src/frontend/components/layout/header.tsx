@@ -115,7 +115,7 @@ export function Header() {
       <header className="sticky top-0 z-50 w-full border-b border-[var(--isco-line)] bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
         <div className="shell flex h-16 items-center justify-between">
           {/* ── Brand ─────────────────────────────────────────── */}
-          <Link href="/" className="flex items-center gap-3 shrink-0">
+          <Link prefetch={false} href="/" className="flex items-center gap-3 shrink-0">
             <Image
               src="/img/logo-iscobusiness.png"
               alt="ISCOBusiness — Educación, Certificación y Vinculación"
@@ -136,7 +136,7 @@ export function Header() {
                     : pathname.startsWith(group.href!);
 
                 return (
-                  <Link
+                  <Link prefetch={false}
                     key={group.href}
                     href={group.href!}
                     className={cn(
@@ -213,7 +213,7 @@ export function Header() {
                         }
 
                         return (
-                          <Link
+                          <Link prefetch={false}
                             key={sub.href}
                             href={sub.href}
                             className={cn(
@@ -250,7 +250,7 @@ export function Header() {
                 <ChevronRight className="w-3.5 h-3.5" />
               </a>
             ) : (
-              <Link href={cta.href} className="isco-btn isco-btn-primary text-xs py-2 px-4">
+              <Link prefetch={false} href={cta.href} className="isco-btn isco-btn-primary text-xs py-2 px-4">
                 {cta.label}
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
@@ -276,7 +276,7 @@ export function Header() {
                   {/* Mobile header */}
                   <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--isco-line)]">
                     <SheetClose asChild>
-                      <Link href="/" onClick={() => setIsMobileMenuOpen(false)}>
+                      <Link prefetch={false} href="/" onClick={() => setIsMobileMenuOpen(false)}>
                         <Image
                           src="/img/logo-iscobusiness.png"
                           alt="ISCOBusiness"
@@ -305,7 +305,7 @@ export function Header() {
 
                         return (
                           <SheetClose asChild key={group.href}>
-                            <Link
+                            <Link prefetch={false}
                               href={group.href!}
                               className={cn(
                                 'px-3 py-2.5 rounded-lg text-sm font-semibold transition',
@@ -349,7 +349,7 @@ export function Header() {
 
                               return (
                                 <SheetClose asChild key={sub.href}>
-                                  <Link
+                                  <Link prefetch={false}
                                     href={sub.href}
                                     className={cn(
                                       'block px-3 py-2 rounded-lg text-xs font-medium transition',
@@ -382,7 +382,7 @@ export function Header() {
                           {cta.label}
                         </a>
                       ) : (
-                        <Link
+                        <Link prefetch={false}
                           href={cta.href}
                           className="isco-btn isco-btn-primary w-full text-xs"
                         >

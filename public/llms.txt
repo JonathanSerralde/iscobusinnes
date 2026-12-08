@@ -1,0 +1,12 @@
+# ISCOBusiness
+
+> ISCOBusiness es un ecosistema de educación, desarrollo social y vinculación que conecta a personas, instituciones, empresas y comunidades con oportunidades de formación, certificación y desarrollo.
+
+## Páginas principales
+
+- [Centro de Asesoría Ibérica: Preparatoria Abierta SEP](https://iscobusiness.edu.mx/centro-de-asesoria): Asesoría para estudiar la Preparatoria Abierta de la SEP, en persona o en línea. Plan modular de 22 módulos, sin examen de admisión. La inscripción, la acreditación y la certificación son responsabilidad exclusiva de la SEP.
+- [Nosotros](https://iscobusiness.edu.mx/nosotros): Quiénes somos y qué hacemos.
+- [Educación Continua](https://iscobusiness.edu.mx/educacion-continua): Diplomados y cursos.
+- [Vinculación](https://iscobusiness.edu.mx/vinculacion): Alianzas con empresas, gobiernos y comunidades.
+- [Transparencia](https://iscobusiness.edu.mx/transparencia): Certeza jurídica y documentos institucionales.
+- [Contacto](https://iscobusiness.edu.mx/contacto): Canales de atención.

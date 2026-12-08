@@ -47,10 +47,20 @@ const OG_IMAGE = {
   type: 'image/jpeg',
 };
 
+const SITE_URL = 'https://iscobusiness.edu.mx';
+const PAGE_URL = `${SITE_URL}/centro-de-asesoria`;
+const PAGE_TITLE = 'Preparatoria Abierta SEP con asesoría | Centro de Asesoría Ibérica';
+const PAGE_DESCRIPTION =
+  'Estudia la Preparatoria Abierta de la SEP con asesoría, en persona o en línea. Sin examen de admisión: resolvemos tus dudas y armamos tu plan de estudio.';
+// Fecha real de la última revisión de contenido. Se actualiza a mano.
+const LAST_REVIEWED = '2026-12-08';
+const LAST_REVIEWED_LABEL = '8 de diciembre de 2026';
+const SEP_SOURCE = 'https://prepaabierta.sep.gob.mx/preparatoria-abierta-cdmx';
+const JOURNEY_TITLE = 'Así se ve tu camino, del primer día al certificado';
+
 export const metadata: Metadata = {
-  title: 'Preparatoria Abierta SEP con asesoría | Centro Ibérica',
-  description:
-    'Estudia la Preparatoria Abierta de la SEP con asesoría, en persona o en línea. Sin examen de admisión: resolvemos tus dudas y armamos tu plan de estudio.',
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
   openGraph: {
     type: 'website',
     locale: 'es_MX',
@@ -135,6 +145,18 @@ const studySteps = [
 const faqItems: FaqItem[] = [
   {
     category: 'Para empezar',
+    question: '¿Qué es la Preparatoria Abierta?',
+    answer:
+      'Es un servicio de la Secretaría de Educación Pública (SEP) para estudiar la preparatoria en modalidad no escolarizada, sin clases diarias ni horarios fijos. El plan tiene 22 módulos (21 básicos y 1 de Informática) y presentas un examen por módulo, uno a la vez. No hay examen de admisión ni edad mínima; se pide el certificado de secundaria. Al acreditar los 22 módulos, la SEP expide el Certificado de Terminación de Estudios, con validez oficial en todo el país.',
+  },
+  {
+    category: 'Para empezar',
+    question: '¿Qué es el Centro de Asesoría Ibérica?',
+    answer:
+      'Es un lugar donde te ayudamos a estudiar la Preparatoria Abierta de la SEP, en persona o en línea. Organizamos contigo tu estudio, te explicamos lo que no entiendas de los 22 módulos del plan modular y te orientamos en tus trámites. La inscripción, la acreditación y la certificación son responsabilidad exclusiva de la SEP.',
+  },
+  {
+    category: 'Para empezar',
     question: '¿Desde qué edad puedo estudiar la Preparatoria Abierta?',
     answer:
       'Desde que terminas la secundaria. La Preparatoria Abierta no fija edad mínima ni máxima; lo que pide es tu certificado de secundaria. Si eres menor de edad, te inscribes con la identificación de tu mamá, papá o tutor.',
@@ -187,25 +209,81 @@ const faqItems: FaqItem[] = [
     answer:
       'Sí. El Certificado de Terminación de Estudios de Preparatoria Abierta lo expide la SEP, tiene validez oficial en todo el país y con él puedes seguir estudiando el nivel superior. El Centro de Asesoría no emite certificados; nuestro trabajo es ayudarte a llegar preparado a cada examen.',
   },
-  {
-    category: 'Para empezar',
-    question: '¿Qué es el Centro de Asesoría Ibérica?',
-    answer:
-      'Es un lugar donde te ayudamos a estudiar la Preparatoria Abierta de la SEP, en persona o en línea. Organizamos contigo tu estudio, te explicamos lo que no entiendas de los 22 módulos del plan modular y te orientamos en tus trámites. La inscripción, la acreditación y la certificación son responsabilidad exclusiva de la SEP.',
-  },
 ];
 
 const faqWhatsapp = 'https://wa.me/522221050550?text=Hola%2C%20tengo%20una%20duda%20sobre%20la%20Preparatoria%20Abierta.';
 
-// Datos estructurados para buscadores (schema.org/FAQPage)
-const faqJsonLd = {
+// Datos estructurados para buscadores y asistentes (schema.org).
+// Solo usa datos que ya están en la página: sin precios, domicilios ni reseñas.
+const centroAnswer =
+  faqItems.find((i) => i.question === '¿Qué es el Centro de Asesoría Ibérica?')?.answer ?? PAGE_DESCRIPTION;
+
+const pageJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqItems.map((item) => ({
-    '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: { '@type': 'Answer', text: item.answer },
-  })),
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
+      name: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      inLanguage: 'es-MX',
+      dateModified: LAST_REVIEWED,
+      isPartOf: { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: 'ISCOBusiness' },
+      publisher: { '@type': 'EducationalOrganization', '@id': `${SITE_URL}/#organization`, name: 'ISCOBusiness', url: SITE_URL },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: OG_IMAGE.url,
+        width: OG_IMAGE.width,
+        height: OG_IMAGE.height,
+        caption: OG_IMAGE.alt,
+      },
+      breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
+      mainEntity: { '@id': `${PAGE_URL}#servicio` },
+      citation: SEP_SOURCE,
+      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['#ca-resumen', '#ca-definicion'] },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: 'Centro de Asesoría Ibérica', item: PAGE_URL },
+      ],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${PAGE_URL}#servicio`,
+      name: 'Centro de Asesoría Ibérica',
+      serviceType: 'Asesoría para estudiar la Preparatoria Abierta de la SEP, en persona o en línea',
+      description: centroAnswer,
+      url: PAGE_URL,
+      provider: { '@type': 'EducationalOrganization', '@id': `${SITE_URL}/#organization`, name: 'ISCOBusiness', url: SITE_URL },
+    },
+    {
+      '@type': 'HowTo',
+      '@id': `${PAGE_URL}#pasos`,
+      name: JOURNEY_TITLE,
+      inLanguage: 'es-MX',
+      step: studySteps.map((step, i) => ({
+        '@type': 'HowToStep',
+        position: i + 1,
+        name: step.title,
+        text: step.description,
+        url: `${PAGE_URL}#metodologia`,
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${PAGE_URL}#preguntas`,
+      inLanguage: 'es-MX',
+      mainEntity: faqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ],
 };
 
 export default function CentroDeAsesoriaPage() {
@@ -218,7 +296,7 @@ export default function CentroDeAsesoriaPage() {
         <style>{`
           @keyframes ca-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -12px, 0); } }
           @keyframes ca-float-alt { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(0, 10px, 0) rotate(2deg); } }
-          .ca-float { animation: ca-float 6s ease-in-out infinite; will-change: transform; }
+          .ca-float { animation: ca-float 6s ease-in-out infinite; }
           .ca-float-slow { animation: ca-float 9s ease-in-out infinite; will-change: transform; }
           .ca-float-alt { animation: ca-float-alt 7s ease-in-out infinite; will-change: transform; }
           .ca-float-card { animation: ca-float 4.5s ease-in-out -1.5s infinite; will-change: transform; }
@@ -234,7 +312,7 @@ export default function CentroDeAsesoriaPage() {
               <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold !text-white tracking-tight leading-[1.08] text-balance mb-5">
                 Estudia tu Preparatoria Abierta a tu ritmo. Te acompañamos módulo por módulo.
               </h1>
-              <p className="text-base md:text-lg text-[#D7DEE8] leading-relaxed max-w-xl mb-7">
+              <p id="ca-resumen" className="text-base md:text-lg text-[#D7DEE8] leading-relaxed max-w-xl mb-7">
                 Asesoría para estudiar la Preparatoria Abierta de la SEP, en persona o en línea.
               </p>
               <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 mb-8">
@@ -268,6 +346,8 @@ export default function CentroDeAsesoriaPage() {
               <div aria-hidden="true" className="ca-float-slow absolute -bottom-4 -left-4 w-1/3 h-1/3 rounded-[2rem] bg-[#2F6BFF]" />
               <img
                 src="/img/fcs-educacion-prepa.webp"
+                srcSet="/img/fcs-educacion-prepa-640.webp 640w, /img/fcs-educacion-prepa.webp 1376w"
+                sizes="(min-width: 1024px) 480px, 92vw"
                 alt="Estudiantes y asesores conversan alrededor de una mesa con computadoras y cuadernos"
                 width={1376}
                 height={768}
@@ -419,6 +499,9 @@ export default function CentroDeAsesoriaPage() {
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.1] text-balance mb-5">
                 La prepa se adapta a tu vida, no al revés
               </h2>
+              <p id="ca-definicion" className="text-base md:text-lg font-bold text-[#071D3B] leading-relaxed max-w-xl mb-4">
+                La Preparatoria Abierta es un servicio de la SEP para estudiar la preparatoria sin clases diarias ni horarios fijos. Son 22 módulos y presentas un examen por módulo, uno a la vez.
+              </p>
               <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-xl mb-8">
                 Si trabajas, cuidas a alguien o simplemente aprendes mejor a tu paso, la Preparatoria Abierta está hecha para ti. En el Centro de Asesoría Ibérica te explicamos lo que no entiendas y te ayudamos a no soltar el ritmo.
               </p>
@@ -469,6 +552,7 @@ export default function CentroDeAsesoriaPage() {
       {/* ── 4. SECCIÓN: INDICADORES CLAVE (PATRÓN 4 DATA STRIP) ── */}
       <section id="indicadores" className="py-14 md:py-20 bg-[#071D3B] text-white scroll-mt-28">
         <div className="shell">
+          <h2 className="sr-only">La Preparatoria Abierta en cifras</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
             {[
               { n: '22', color: '#FFC83D', label: 'módulos en total', note: '21 básicos y 1 de Informática' },
@@ -1007,7 +1091,7 @@ export default function CentroDeAsesoriaPage() {
             <div className="lg:col-span-7 bg-white rounded-3xl p-6 md:p-8 border border-slate-200/90 shadow-2xs">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
                 <h3 className="text-xl md:text-2xl font-extrabold text-slate-900 leading-tight">
-                  Ten a la mano estos 5 documentos
+                  ¿Qué documentos necesito para inscribirme?
                 </h3>
                 <span className="rounded-full bg-[#FFC83D] px-3 py-1 text-xs font-extrabold text-[#071D3B]">
                   Sin examen de admisión
@@ -1079,7 +1163,7 @@ export default function CentroDeAsesoriaPage() {
 
             {/* Costos: separados por a quién se le paga */}
             <div className="lg:col-span-5 bg-[#EEF1F5] rounded-3xl p-6 md:p-8 border border-[#d5dbe0]">
-              <h3 className="text-xl md:text-2xl font-extrabold text-slate-900 leading-tight mb-2">¿Cuánto cuesta?</h3>
+              <h3 className="text-xl md:text-2xl font-extrabold text-slate-900 leading-tight mb-2">¿Cuánto cuesta la Preparatoria Abierta?</h3>
               <p className="text-sm text-slate-600 leading-relaxed mb-5">
                 Son dos pagos distintos y no se mezclan: uno es de la SEP y el otro es del Centro.
               </p>
@@ -1198,6 +1282,13 @@ export default function CentroDeAsesoriaPage() {
 
           <p className="mt-8 text-sm font-bold text-[#071D3B] bg-white border border-slate-200/90 border-l-4 border-l-[#C9A33B] rounded-xl px-5 py-4">
             La inscripción, la acreditación y la certificación son responsabilidad exclusiva de la Secretaría de Educación Pública (SEP).
+          </p>
+          <p className="mt-3 text-xs text-[#526174] leading-relaxed">
+            Información revisada el <time dateTime={LAST_REVIEWED}>{LAST_REVIEWED_LABEL}</time> por el Centro de Asesoría Ibérica, con base en lo que publica la SEP en{' '}
+            <a href={SEP_SOURCE} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-2 text-[#071D3B]">
+              prepaabierta.sep.gob.mx
+            </a>
+            .
           </p>
         </div>
       </section>
@@ -1353,7 +1444,7 @@ export default function CentroDeAsesoriaPage() {
         </div>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replace(/</g, '\\u003c') }}
         />
       </section>
 

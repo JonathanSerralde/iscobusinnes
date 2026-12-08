@@ -17,6 +17,7 @@ const newsreader = Newsreader({
   subsets: ['latin'],
   variable: '--font-newsreader',
   display: 'swap',
+  preload: false,
   weight: ['200', '300', '400', '500', '600', '700', '800'],
   style: ['normal', 'italic'],
 });
@@ -72,7 +73,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="es"
+      lang="es-MX"
       className={`${manrope.variable} ${newsreader.variable} scroll-smooth`}
     >
       <head>

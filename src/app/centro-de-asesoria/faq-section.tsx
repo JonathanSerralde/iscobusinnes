@@ -39,7 +39,7 @@ export function FaqSection({ items, whatsappUrl }: { items: FaqItem[]; whatsappU
       {/* Columna de contexto */}
       <div className="lg:col-span-4 lg:sticky lg:top-44">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#071D3B] tracking-tight leading-[1.1] text-balance mb-4">
-          Lo que más nos preguntan
+          Preguntas frecuentes sobre la Preparatoria Abierta
         </h2>
         <p className="text-base md:text-lg text-[#526174] leading-relaxed mb-8">
           Respuestas cortas y claras. Elige un tema o revísalas todas.

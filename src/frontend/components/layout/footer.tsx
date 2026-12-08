@@ -103,7 +103,7 @@ export function Footer() {
             <p className="text-xs text-white/60 leading-relaxed max-w-sm">
               Organización de la sociedad civil comprometida con la dignidad de las personas, la educación flexible, el reconocimiento a la experiencia laboral y el desarrollo comunitario en México.
             </p>
-            <div className="pt-2 text-[11px] text-white/50 space-y-1">
+            <div className="pt-2 text-[11px] text-white/70 space-y-1">
               <div>Entidad de Certificación y Evaluación CONOCER: ECE760-26</div>
             </div>
             {/* Social */}
@@ -125,13 +125,13 @@ export function Footer() {
 
           {/* Col 2 — Institución & Transparencia */}
           <div>
-            <h3 className="text-xs font-extrabold tracking-[0.14em] uppercase text-white/40 mb-4">
+            <h3 className="text-xs font-extrabold tracking-[0.14em] uppercase text-white/70 mb-4">
               Institución y Transparencia
             </h3>
             <ul className="space-y-2.5">
               {institucionCol.map((item) => (
                 <li key={item.href}>
-                  <Link
+                  <Link prefetch={false}
                     href={item.href}
                     className="text-xs text-white/70 hover:text-white transition-colors"
                   >
@@ -144,7 +144,7 @@ export function Footer() {
 
           {/* Col 3 — Educación & Unidades */}
           <div>
-            <h3 className="text-xs font-extrabold tracking-[0.14em] uppercase text-white/40 mb-4">
+            <h3 className="text-xs font-extrabold tracking-[0.14em] uppercase text-white/70 mb-4">
               Educación
             </h3>
             <ul className="space-y-2.5">
@@ -160,7 +160,7 @@ export function Footer() {
                       {item.label}
                     </a>
                   ) : (
-                    <Link
+                    <Link prefetch={false}
                       href={item.href}
                       className="text-xs text-white/70 hover:text-white transition-colors"
                     >
@@ -174,13 +174,13 @@ export function Footer() {
 
           {/* Col 4 — Conocimiento & Prensa */}
           <div>
-            <h3 className="text-xs font-extrabold tracking-[0.14em] uppercase text-white/40 mb-4">
+            <h3 className="text-xs font-extrabold tracking-[0.14em] uppercase text-white/70 mb-4">
               Conocimiento
             </h3>
             <ul className="space-y-2.5">
               {conocimientoCol.map((item) => (
                 <li key={item.href}>
-                  <Link
+                  <Link prefetch={false}
                     href={item.href}
                     className="text-xs text-white/70 hover:text-white transition-colors"
                   >
@@ -193,13 +193,13 @@ export function Footer() {
 
           {/* Col 5 — Vinculación & Contacto */}
           <div>
-            <h3 className="text-xs font-extrabold tracking-[0.14em] uppercase text-white/40 mb-4">
+            <h3 className="text-xs font-extrabold tracking-[0.14em] uppercase text-white/70 mb-4">
               Vinculación
             </h3>
             <ul className="space-y-2.5">
               {vinculacionCol.map((item) => (
                 <li key={item.href}>
-                  <Link
+                  <Link prefetch={false}
                     href={item.href}
                     className="text-xs text-white/70 hover:text-white transition-colors"
                   >
@@ -215,17 +215,17 @@ export function Footer() {
       {/* ── Bottom bar ───────────────────────────────────────── */}
       <div className="border-t border-white/10 bg-black/20">
         <div className="shell flex flex-col md:flex-row items-center justify-between py-5 gap-3">
-          <p className="text-xs text-white/40 text-center md:text-left">
+          <p className="text-xs text-white/70 text-center md:text-left">
             © {new Date().getFullYear()} ISCOBusiness — International Supreme
             Council for Social, Business and Industrial Development, A.C. Todos
             los derechos reservados.
           </p>
-          <div className="flex items-center gap-4 text-xs text-white/40">
-            <Link href="/transparencia" className="hover:text-white/70 transition">Transparencia</Link>
+          <div className="flex items-center gap-4 text-xs text-white/70">
+            <Link prefetch={false} href="/transparencia" className="hover:text-white transition">Transparencia</Link>
             <span>•</span>
-            <Link href="/aviso-de-privacidad" className="hover:text-white/70 transition">Aviso de Privacidad</Link>
+            <Link prefetch={false} href="/aviso-de-privacidad" className="hover:text-white transition">Aviso de Privacidad</Link>
             <span>•</span>
-            <Link href="/aviso-de-privacidad#arco" className="hover:text-white/70 transition">Procedimiento ARCO</Link>
+            <Link prefetch={false} href="/aviso-de-privacidad#arco" className="hover:text-white transition">Procedimiento ARCO</Link>
           </div>
         </div>
       </div>
