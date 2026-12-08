@@ -197,8 +197,19 @@ export default function CentroDeAsesoriaPage() {
       <MobileCta />
       {/* ── 1. HERO CENTRO DE ASESORÍA ──────────────────────── */}
       <section className="relative overflow-hidden bg-[#071D3B] flex flex-col justify-center min-h-[calc(100vh-64px)] md:min-h-[calc(100vh-92px)] lg:min-h-[calc(100vh-176px)] py-12 md:py-14">
-        <div aria-hidden="true" className="absolute -top-24 -left-24 w-44 h-44 lg:-top-32 lg:-left-28 lg:w-80 lg:h-80 rounded-full bg-[#2F6BFF]" />
-        <div aria-hidden="true" className="hidden lg:block absolute -bottom-24 right-[38%] w-44 h-44 rounded-full bg-[#FFC83D]" />
+        <style>{`
+          @keyframes ca-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -12px, 0); } }
+          @keyframes ca-float-alt { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(0, 10px, 0) rotate(2deg); } }
+          .ca-float { animation: ca-float 6s ease-in-out infinite; will-change: transform; }
+          .ca-float-slow { animation: ca-float 9s ease-in-out infinite; will-change: transform; }
+          .ca-float-alt { animation: ca-float-alt 7s ease-in-out infinite; will-change: transform; }
+          .ca-float-card { animation: ca-float 4.5s ease-in-out -1.5s infinite; will-change: transform; }
+          @media (prefers-reduced-motion: reduce) {
+            .ca-float, .ca-float-slow, .ca-float-alt, .ca-float-card { animation: none; }
+          }
+        `}</style>
+        <div aria-hidden="true" className="ca-float-slow absolute -top-24 -left-24 w-44 h-44 lg:-top-32 lg:-left-28 lg:w-80 lg:h-80 rounded-full bg-[#2F6BFF]" />
+        <div aria-hidden="true" className="ca-float-alt hidden lg:block absolute -bottom-24 right-[38%] w-44 h-44 rounded-full bg-[#FFC83D]" />
         <div className="shell relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7">
@@ -235,17 +246,17 @@ export default function CentroDeAsesoriaPage() {
             </div>
 
             <div className="lg:col-span-5 relative">
-              <div aria-hidden="true" className="absolute -top-4 -right-4 w-2/3 h-2/3 rounded-[2rem] bg-[#FFC83D]" />
-              <div aria-hidden="true" className="absolute -bottom-4 -left-4 w-1/3 h-1/3 rounded-[2rem] bg-[#2F6BFF]" />
+              <div aria-hidden="true" className="ca-float-alt absolute -top-4 -right-4 w-2/3 h-2/3 rounded-[2rem] bg-[#FFC83D]" />
+              <div aria-hidden="true" className="ca-float-slow absolute -bottom-4 -left-4 w-1/3 h-1/3 rounded-[2rem] bg-[#2F6BFF]" />
               <img
                 src="/img/fcs-educacion-prepa.webp"
                 alt="Estudiantes y asesores conversan alrededor de una mesa con computadoras y cuadernos"
                 width={1376}
                 height={768}
                 fetchPriority="high"
-                className="relative w-full aspect-[16/11] lg:aspect-[4/5] xl:aspect-[5/5] object-cover object-[62%_40%] rounded-[2rem]"
+                className="ca-float relative w-full aspect-[16/11] lg:aspect-[4/5] xl:aspect-[5/5] object-cover object-[62%_40%] rounded-[2rem]"
               />
-              <div className="absolute -bottom-5 right-4 sm:right-6 rounded-2xl bg-white px-4 py-3 shadow-xl flex items-center gap-3">
+              <div className="ca-float-card absolute -bottom-5 right-4 sm:right-6 rounded-2xl bg-white px-4 py-3 shadow-xl flex items-center gap-3">
                 <span className="w-10 h-10 rounded-xl bg-[#2F6BFF] text-white flex items-center justify-center shrink-0">
                   <BookOpen className="w-5 h-5" />
                 </span>
