@@ -39,16 +39,34 @@ const nunito = Nunito({
   weight: ['400', '600', '700', '800'],
 });
 
+const OG_IMAGE = {
+  url: 'https://iscobusiness.edu.mx/img/og-centro-de-asesoria.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Preparatoria Abierta SEP con asesoría, a tu ritmo y módulo por módulo. Centro de Asesoría Ibérica.',
+  type: 'image/jpeg',
+};
+
 export const metadata: Metadata = {
   title: 'Preparatoria Abierta SEP con asesoría | Centro Ibérica',
   description:
     'Estudia la Preparatoria Abierta de la SEP con asesoría, en persona o en línea. Sin examen de admisión: resolvemos tus dudas y armamos tu plan de estudio.',
   openGraph: {
-    title: 'Preparatoria Abierta SEP con asesoría | Centro de Asesoría Ibérica',
+    type: 'website',
+    locale: 'es_MX',
+    siteName: 'ISCOBusiness',
+    title: 'Preparatoria Abierta SEP con asesoría, a tu ritmo',
     description:
-      'Termina tu prepa a tu ritmo, un módulo a la vez. Te asesoramos en persona o en línea y te orientamos en tus trámites ante la SEP.',
+      'Estudia tu prepa un módulo a la vez, sin examen de admisión y sin horarios fijos. Te asesoramos en persona o en línea.',
     url: 'https://iscobusiness.edu.mx/centro-de-asesoria',
-    images: ['/img/ruta-prepa-abierta.webp'],
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Preparatoria Abierta SEP con asesoría, a tu ritmo',
+    description:
+      'Estudia tu prepa un módulo a la vez, sin examen de admisión y sin horarios fijos. Te asesoramos en persona o en línea.',
+    images: [OG_IMAGE],
   },
   alternates: {
     canonical: 'https://iscobusiness.edu.mx/centro-de-asesoria',
