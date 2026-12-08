@@ -68,6 +68,8 @@ Cada unidad o eje temático dentro de ISCOBusiness posee un color de acento asig
    * **Superficie / Suave:** `var(--surface-prepa)` / `bg-sky-50/40`.
    * **Placa de icono:** Fondo `bg-sky-50` con icono en `text-[#0284c7]`.
 
+   * **Excepción vigente (ADR-010, 2026-12-08):** el *contenido interno* de `/centro-de-asesoria` usa la identidad del Manual de marca Ibérica v1.1 mediante la clase `.ca-theme` (azul tinta `#071D3B`, marfil `#F8F7F4`, ocre `#C9A33B`, Nunito). El color cian sigue identificando a esta unidad en el resto del portal (inicio, cabecera, tarjetas de otras páginas).
+
 2. **Certificación Laboral (SEP-CONOCER / ECE760-26):**
    * **Color Rector:** Violeta / Índigo (`#4f46e5` / `#7569e8` / `#6358d2`).
    * **Borde superior:** `border-t-[var(--violet)]` o `border-t-[#4f46e5]`.

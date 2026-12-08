@@ -78,6 +78,17 @@
 * **Decisión:** Mantener la ruta `/certificacion-de-competencias` en el portal matriz como redirección oficial a `https://iberica.iscobusiness.edu.mx/` y descartar la Épica `03` del backlog de desarrollo del portal matriz para evitar duplicidad de fuentes de verdad o confusión a evaluadores y centros.
 * **Consecuencias:** Simplificación de la arquitectura, foco en Bachillerato Modular, Educación Continua, Vinculación B2B y Transparencia en el portal matriz, y canalización directa a la infraestructura oficial de la ECE.
 
+### ADR-010: Identidad interna del Centro de Asesoría Ibérica (Preparatoria Abierta)
+* **Fecha:** 2026-12-08
+* **Estatus:** Aceptado (instrucción de Dirección General)
+* **Contexto:** Dirección entregó el *Manual de marca Ibérica v1.1* (aprobado el 2026-12-04) y pidió aplicarlo únicamente dentro de `/centro-de-asesoria`, limitar la página a Preparatoria Abierta · Plan de estudios modular y retirar el Acuerdo 286.
+* **Decisión:**
+  1. La página se envuelve en `.ca-theme` (definido al final de `globals.css`): azul tinta `#071D3B`, marfil `#F8F7F4`, ocre `#C9A33B`, gris niebla `#EEF1F5`, gris pizarra `#526174` y tipografía Nunito. Es una **excepción acotada** a la paleta cian y a Manrope de `AGENTS.md`; cabecera, pie y demás rutas no cambian.
+  2. Se eliminó toda mención al Acuerdo 286 en `/centro-de-asesoria` y su formulario. La sección `#rutas` se sustituyó por `#tramites` (qué hace la SEP y qué hace el Centro).
+  3. Los datos operativos (requisitos, gratuidad, derecho a examen) se toman de `prepaabierta.sep.gob.mx` y llevan fecha de consulta. Leyenda obligatoria: «La inscripción, la acreditación y la certificación son responsabilidad exclusiva de la SEP».
+  4. Nombre público: «Centro de Asesoría Ibérica». No se promete acreditación ni se atribuye al Centro la emisión de certificados.
+* **Consecuencias:** Ningún agente debe "corregir" esta página de vuelta al cian/Manrope. Los cuatro colores de campos disciplinares del mapa curricular son funcionales y están fuera de los seis del manual; pendiente de visto bueno de Dirección. Specs: `07-mapa-curricular-modular` y `08-identidad-centro-asesoria`.
+
 ---
 
 ## 2. LECCIONES APRENDIDAS Y ANTIPATRONES DETECTADOS

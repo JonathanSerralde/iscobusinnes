@@ -24,6 +24,8 @@ En este proyecto, **ningún agente ni desarrollador escribe código sin una espe
 | `04` | **Simulador de Módulos de Bachillerato SEP** | Prepa Modular / Cian (`#0284c7`) | `BACKLOG` | 8 | 0 | `specs/04-simulador-prepa/` |
 | `05` | **Motor de Optimización Editorial Genkit** | Transversal / IA | `BACKLOG` | 5 | 0 | `specs/05-genkit-seo-engine/` |
 | `06` | **Aviso de Privacidad Integral** | Transparencia / Navy (`#083665`) | `DONE` | 6 | 6 | [`specs/06-aviso-de-privacidad/`](./06-aviso-de-privacidad/) |
+| `07` | **Mapa Curricular del Plan Modular (22 módulos)** | Prepa Modular / Cian (`#0284c7`) | `REVIEW` | 6 | 4 | [`specs/07-mapa-curricular-modular/`](./07-mapa-curricular-modular/) |
+| `08` | **Identidad interna del Centro de Asesoría Ibérica y contraste con la SEP** | Prepa Abierta / Manual Ibérica v1.1 | `REVIEW` | 7 | 5 | [`specs/08-identidad-centro-asesoria/`](./08-identidad-centro-asesoria/) |
 
 ---
 

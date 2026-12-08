@@ -1534,3 +1534,70 @@
     }
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   TEMA INTERNO · CENTRO DE ASESORÍA IBÉRICA (Preparatoria Abierta)
+   Manual de marca Ibérica v1.1 — specs/08-identidad-centro-asesoria/
+   Alcance: SOLO el contenido envuelto en .ca-theme (/centro-de-asesoria).
+   No modifica la paleta institucional de ISCOBusiness ni de otras páginas.
+   Azul tinta #071D3B · Marfil #F8F7F4 · Ocre #C9A33B
+   Gris niebla #EEF1F5 · Gris pizarra #526174 · Blanco #FFFFFF
+   ═══════════════════════════════════════════════════════════════ */
+.ca-theme {
+  --ca-ink: #071d3b;
+  --ca-ivory: #f8f7f4;
+  --ca-ochre: #c9a33b;
+  --ca-mist: #eef1f5;
+  --ca-slate: #526174;
+  --ca-line: #d5dbe0;
+
+  --isco-navy: var(--ca-ink);
+  --isco-blue: var(--ca-ink);
+  --isco-blue-bright: var(--ca-ink);
+  --isco-cyan: var(--ca-ink);
+  --isco-ink: var(--ca-ink);
+  --isco-ink-soft: var(--ca-slate);
+  --isco-ink-muted: var(--ca-slate);
+  --isco-line: var(--ca-line);
+  --isco-bg-alt: var(--ca-mist);
+  --primary: var(--ca-ink);
+  --ring: var(--ca-ochre);
+  --accent: var(--ca-mist);
+  --border: var(--ca-line);
+  --gold: var(--ca-ochre);
+  --gold-bright: #d4b04c;
+
+  --font-manrope: var(--font-nunito), Arial;
+  --font-sans: var(--font-nunito), Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
+  color: var(--ca-ink);
+}
+
+.ca-theme :is(h1, h2, h3, h4, p, li, a, span, strong, label, input, select, textarea, button, td, th, dt, dd):not(.font-mono) {
+  font-family: var(--font-nunito), Arial, sans-serif;
+}
+
+/* Texto: azul tinta para lectura, gris pizarra para notas y aclaraciones */
+.ca-theme :is(.text-slate-900, .text-slate-800) {
+  color: var(--ca-ink);
+}
+.ca-theme :is(.text-slate-700, .text-slate-600, .text-slate-500) {
+  color: var(--ca-slate);
+}
+
+/* Botones: azul tinta como acción principal; ocre con texto azul tinta (7.04:1) */
+.ca-theme :is(.btn-primary, .isco-btn-primary) {
+  background: var(--ca-ink);
+  color: #ffffff !important;
+}
+.ca-theme :is(.btn-primary, .isco-btn-primary):hover {
+  box-shadow: 0 14px 32px rgba(7, 29, 59, 0.28);
+}
+.ca-theme :is(.btn-secondary, .isco-btn-secondary) {
+  color: var(--ca-ink);
+  border-color: var(--ca-line);
+}
+.ca-theme .isco-btn-gold {
+  background: var(--ca-ochre);
+  color: var(--ca-ink) !important;
+}

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import {
   BookOpen,
   Clock,
@@ -7,199 +6,205 @@ import {
   CheckCircle2,
   FileCheck,
   GraduationCap,
-  Sparkles,
   HelpCircle,
   Layers,
-  Award,
-  ArrowRight,
   ShieldCheck,
   Check,
-  ChevronRight,
   UserCheck,
   Briefcase,
   Users,
-  FileText,
   HeartHandshake,
-  Calendar,
+  ArrowRight,
+  FileText,
+  Fingerprint,
+  Camera,
+  X,
+  MessageCircle,
+  CalendarDays,
+  Lightbulb,
+  TrendingUp,
+  ClipboardCheck,
+  Bell, Video, FolderOpen, HeartPulse, KeyRound,
 } from 'lucide-react';
 import { HeroSection } from '@/components/shared/hero-section';
-import { ProcessSteps } from '@/components/shared/process-steps';
-import { FaqAccordion } from '@/components/shared/faq-accordion';
-import { CtaSection } from '@/components/shared/cta-section';
 import { PreRegistrationForm } from './pre-registration-form';
+import { FaqSection, type FaqItem } from './faq-section';
+import { PlanModularMap } from './plan-modular-map';
+import { StudyJourney, ReadingProgress, MobileCta } from './study-journey';
+import { Nunito } from 'next/font/google';
+
+const nunito = Nunito({
+  subsets: ['latin'],
+  variable: '--font-nunito',
+  display: 'swap',
+  weight: ['400', '600', '700', '800'],
+});
 
 export const metadata: Metadata = {
-  title: 'Centro de Asesoría — Instituto Ibérica | Bachillerato Modular',
+  title: 'Preparatoria Abierta SEP con asesoría | Centro Ibérica',
   description:
-    'Acompañamiento académico, tutoría docente y asesoría para bachillerato modular. Conoce el Centro de Asesoría de Instituto Ibérica, el plan oficial de 22 módulos y la preparación para el Acuerdo 286 de la SEP.',
+    'Estudia la Preparatoria Abierta de la SEP con asesoría, en persona o en línea. Sin examen de admisión: resolvemos tus dudas y armamos tu plan de estudio.',
+  openGraph: {
+    title: 'Preparatoria Abierta SEP con asesoría | Centro de Asesoría Ibérica',
+    description:
+      'Termina tu prepa a tu ritmo, un módulo a la vez. Te asesoramos en persona o en línea y te orientamos en tus trámites ante la SEP.',
+    url: 'https://iscobusiness.edu.mx/centro-de-asesoria',
+    images: ['/img/ruta-prepa-abierta.webp'],
+  },
   alternates: {
     canonical: 'https://iscobusiness.edu.mx/centro-de-asesoria',
   },
 };
 
 /* ═══════════════════════════════════════════════════════════════
-   DATOS DEL CENTRO DE ASESORÍA — INSTITUTO IBÉRICA
-   Plan Modular de 22 Módulos Oficiales y Preparación Acuerdo 286
+   DATOS DEL CENTRO DE ASESORÍA IBÉRICA
+   Preparatoria Abierta · Plan de estudios modular (22 módulos)
+   Paleta y tipografía internas: Manual de marca Ibérica v1.1 (ver specs/08)
    ═══════════════════════════════════════════════════════════════ */
 
-// ── 6 ÁREAS FORMATIVAS DEL PLAN MODULAR (PATRÓN 2 EJECUTIVO) ──
-const modularAreas = [
-  {
-    icon: BookOpen,
-    code: 'ÁREA 01',
-    name: 'Comunicación',
-    modules: 4,
-    description:
-      'Lenguaje oral y escrito, redacción clara, comprensión lectora crítica, idioma inglés básico y tecnologías de la información aplicadas.',
-    borderColor: 'border-t-[#0284c7]', // Sky / Cian Centro de Asesoría
-    badgeColor: 'bg-sky-50 text-sky-800 border-sky-200/90',
-    iconColor: 'text-[#0284c7]',
-  },
-  {
-    icon: Compass,
-    code: 'ÁREA 02',
-    name: 'Matemáticas',
-    modules: 5,
-    description:
-      'Aritmética práctica, álgebra, geometría, trigonometría, probabilidad y razonamiento lógico-cuantitativo para resolver retos cotidianos.',
-    borderColor: 'border-t-[#0d9488]', // Teal / Esmeralda
-    badgeColor: 'bg-teal-50 text-teal-800 border-teal-200/90',
-    iconColor: 'text-[#0d9488]',
-  },
-  {
-    icon: Sparkles,
-    code: 'ÁREA 03',
-    name: 'Ciencias Experimentales',
-    modules: 4,
-    description:
-      'Fundamentos de física, química elemental, biología y aplicación del método científico para comprender los fenómenos de nuestro entorno.',
-    borderColor: 'border-t-[#06b6d4]', // Cyan vibrante
-    badgeColor: 'bg-cyan-50 text-cyan-800 border-cyan-200/90',
-    iconColor: 'text-[#06b6d4]',
-  },
-  {
-    icon: GraduationCap,
-    code: 'ÁREA 04',
-    name: 'Humanidades',
-    modules: 3,
-    description:
-      'Ética para la convivencia ciudadana, filosofía formativa, apreciación artística y fortalecimiento del pensamiento crítico independiente.',
-    borderColor: 'border-t-[#7c3aed]', // Violeta formativo
-    badgeColor: 'bg-purple-50 text-purple-800 border-purple-200/90',
-    iconColor: 'text-[#7c3aed]',
-  },
-  {
-    icon: Users,
-    code: 'ÁREA 05',
-    name: 'Ciencias Sociales',
-    modules: 5,
-    description:
-      'Historia de México contemporánea, estructura socioeconómica nacional, civismo, derechos humanos y metodología de investigación social.',
-    borderColor: 'border-t-[#d97706]', // Ámbar / Dorado
-    badgeColor: 'bg-amber-50 text-amber-800 border-amber-200/90',
-    iconColor: 'text-[#d97706]',
-  },
-  {
-    icon: Briefcase,
-    code: 'ÁREA 06',
-    name: 'Componente Profesional (Informática)',
-    modules: 1,
-    description:
-      'Módulo práctico enfocado en computación laboral, herramientas ofimáticas digitales y competencias tecnológicas para el trabajo digno.',
-    borderColor: 'border-t-[#e11d48]', // Rose / Profesional
-    badgeColor: 'bg-rose-50 text-rose-800 border-rose-200/90',
-    iconColor: 'text-[#e11d48]',
-  },
+// ── CINTA DE NAVEGACIÓN (RIBBON NAV) ──
+const ribbonTabs = [
+  { href: '#flexibilidad', icon: Compass, title: 'Flexibilidad', sub: 'A tu propio ritmo', color: '#2F6BFF' },
+  { href: '#plan-modular', icon: BookOpen, title: 'Plan Modular', sub: '22 módulos SEP', color: '#FFC83D' },
+  { href: '#metodologia', icon: Layers, title: 'Metodología', sub: 'Acompañamiento', color: '#FF6B3D' },
+  { href: '#perfiles', icon: Users, title: 'Para quién es', sub: 'Jóvenes y adultos', color: '#19C39C' },
+  { href: '#tramites', icon: FileCheck, title: 'Trámites SEP', sub: 'Inscripción y exámenes', color: '#7C5CFF' },
+  { href: '#registro', icon: GraduationCap, title: 'Pre-registro', sub: 'Solicita orientación', color: '#2F6BFF' },
+  { href: '#preguntas', icon: HelpCircle, title: 'Preguntas', sub: 'Dudas frecuentes', color: '#FF6B3D' },
 ];
 
 // ── 6 ETAPAS METODOLÓGICAS (PROCESS STEPS) ──
 const studySteps = [
   {
     number: '01',
-    title: 'Orientación y Diagnóstico',
+    title: 'Platicamos contigo',
     description:
-      'Analizamos con calidez tus antecedentes escolares, escuchamos tus horarios y te recomendamos la ruta de estudio más conveniente para ti.',
+      'Nos cuentas hasta dónde estudiaste y cómo son tus horarios. Con eso te proponemos por dónde empezar.',
   },
   {
     number: '02',
-    title: 'Estudio Independiente',
+    title: 'Estudias a tu paso',
     description:
-      'Recibes guías oficiales, lecturas seleccionadas y materiales digitales para avanzar a tu propio paso en los horarios que decidas.',
+      'Estudias con los libros de Preparatoria Abierta, que te regalamos en formato digital, los días y a la hora que tú puedas.',
   },
   {
     number: '03',
-    title: 'Asesoría Pedagógica Cercana',
+    title: 'Resolvemos tus dudas',
     description:
-      'Nuestros docentes resuelven tus dudas con paciencia, te explican los temas con ejemplos cotidianos y dan seguimiento a tu esfuerzo.',
+      'Cuando algo no te queda claro, vienes o te conectas. Un docente te lo explica con calma y con ejemplos de todos los días.',
   },
   {
     number: '04',
-    title: 'Preparación y Ensayos',
+    title: 'Practicas',
     description:
-      'Practicas con simuladores y reactivos muestra para consolidar lo aprendido y acudir a tus evaluaciones con plena serenidad.',
+      'Haces ejercicios y exámenes de práctica para que el día del examen nada te tome por sorpresa.',
   },
   {
     number: '05',
-    title: 'Evaluación Parcial Programada',
+    title: 'Presentas tu examen',
     description:
-      'Presentas la evaluación oficial correspondiente a tu módulo en las fechas calendarizadas por la autoridad educativa.',
+      'Cuando te sientes listo, solicitas el examen de tu módulo y lo presentas en un Centro de Servicios de Preparatoria Abierta, en papel o en computadora, en las fechas que marca la SEP.',
   },
   {
     number: '06',
-    title: 'Acreditación y Certificado Oficial',
+    title: 'Recibes tu certificado',
     description:
-      'Acreditas módulo por módulo hasta concluir los 22 requeridos para tramitar tu certificado de bachillerato con validez nacional.',
+      'Cuando acreditas los 22 módulos, pides tu Certificado de Terminación de Estudios. Lo expide la SEP y es válido en todo el país.',
   },
 ];
 
-// ── PREGUNTAS FRECUENTES (HUMANIZADAS Y PRECISAS) ──
-const faqItems = [
+// ── PREGUNTAS FRECUENTES ──
+// Ordenadas por lo que más pregunta quien acaba de salir de la secundaria.
+const faqItems: FaqItem[] = [
   {
-    question: '¿Qué es el Centro de Asesoría de Instituto Ibérica?',
+    category: 'Para empezar',
+    question: '¿Desde qué edad puedo estudiar la Preparatoria Abierta?',
     answer:
-      'Es un espacio académico y pedagógico presencial y virtual que brinda tutoría, acompañamiento docente y orientación metodológica a jóvenes y personas adultas que desean acreditar su bachillerato modular de 22 módulos de la SEP o prepararse para evaluaciones bajo el Acuerdo 286, respetando sus tiempos familiares y laborales.',
+      'Desde que terminas la secundaria. La Preparatoria Abierta no fija edad mínima ni máxima; lo que pide es tu certificado de secundaria. Si eres menor de edad, te inscribes con la identificación de tu mamá, papá o tutor.',
   },
   {
-    question: '¿Cómo funciona el plan de 22 módulos y en qué se diferencia de una preparatoria tradicional?',
+    category: 'Dinero',
+    question: '¿Cuánto cuesta estudiar la Preparatoria Abierta?',
     answer:
-      'A diferencia del bachillerato escolarizado tradicional organizado por semestres y materias rígidas simultáneas, el modelo modular te permite avanzar cursando y acreditando un módulo a la vez. No repruebas un semestre completo ni pierdes un año: si un módulo requiere más tiempo de estudio, recibes asesoría pedagógica y presentas la evaluación cuando estés debidamente preparado.',
+      'Son dos pagos distintos. A la SEP le pagas cada examen: en la Ciudad de México son $101.00 (dato consultado en diciembre de 2026; revisa la tarifa vigente en prepaabierta.sep.gob.mx); la inscripción y el certificado no cuestan. Al Centro le pagas la asesoría, que es un servicio particular e independiente de la SEP: te damos el precio por escrito antes de que te comprometas a nada. Los libros digitales te los regalamos.',
   },
   {
-    question: '¿Tengo que asistir diariamente a clases en un horario fijo?',
+    category: 'Dinero',
+    question: '¿Tengo que comprar libros?',
     answer:
-      'No. Este modelo es de modalidad no escolarizada, pensado para personas que trabajan o tienen responsabilidades familiares en casa. Tú decides cuántas horas a la semana dedicar al estudio de tus guías y libros oficiales, y programas tus sesiones de asesoría docente en Instituto Ibérica para resolver dudas específicas.',
+      'No. En el Centro te regalamos los libros de Preparatoria Abierta en formato digital, para que estudies desde tu celular o tu computadora. Lo único que se paga a la SEP son tus exámenes; la asesoría del Centro se paga aparte.',
   },
   {
-    question: '¿Existe algún límite de edad para recibir asesoría y cursar el bachillerato?',
+    category: 'Cómo se estudia',
+    question: '¿Tengo que ir a clases todos los días?',
     answer:
-      'En la educación no existe edad límite. En el Centro de Asesoría de Instituto Ibérica recibimos con respeto tanto a jóvenes que requieren flexibilidad horaria como a personas adultas que decidieron con orgullo retomar su meta formativa y obtener su certificado oficial de bachillerato.',
+      'No. La Preparatoria Abierta es no escolarizada, pensada para quien trabaja o tiene responsabilidades en casa. Tú decides cuántas horas a la semana estudias con tus libros y guías oficiales, y agendas tu asesoría en el Centro cuando tengas dudas.',
   },
   {
-    question: '¿Qué es el Acuerdo 286 de la SEP y en qué se diferencia del Plan Modular?',
+    category: 'Cómo se estudia',
+    question: '¿En qué se diferencia de una prepa tradicional?',
     answer:
-      'El Acuerdo 286 es un procedimiento normativo oficial de la SEP que permite reconocer y validar conocimientos equivalentes al bachillerato a personas que aprendieron mediante la experiencia laboral o de forma autodidacta, a través de una evaluación global aplicada por Instituciones Evaluadoras autorizadas. En Instituto Ibérica brindamos el curso de preparación y alineación pedagógica para presentar dicha evaluación con éxito.',
+      'En una prepa escolarizada llevas varias materias al mismo tiempo, por semestres. Aquí estudias y presentas un módulo a la vez. Si uno te cuesta más trabajo, le dedicas más tiempo, pides asesoría y presentas el examen cuando ya te sientes preparado. Un módulo difícil no te hace repetir un semestre ni perder el año.',
   },
   {
-    question: 'Si inicié la preparatoria en otra escuela pero quedó trunca, ¿pierdo mis materias?',
+    category: 'Cómo se estudia',
+    question: '¿En cuánto tiempo puedo terminar?',
     answer:
-      'No las pierdes. Si cuentas con certificado parcial o boletas oficiales emitidas por instituciones como CCH, ENP, CECyT, CETIS, CBTIS, Colegio de Bachilleres o preparatorias incorporadas, te asesoramos paso a paso para tramitar la equivalencia de estudios oficial ante la autoridad educativa correspondiente, evitando que repitas materias ya cursadas y aprobadas.',
+      'Depende de tu ritmo. Avanzas un módulo a la vez y presentas cada examen cuando te sientes listo, en las fechas que marca la SEP. En tu primera plática armamos contigo un calendario con el tiempo que de verdad tienes.',
   },
   {
-    question: '¿El certificado de bachillerato tiene validez oficial para ingresar a la universidad?',
+    category: 'Para empezar',
+    question: '¿Qué documentos necesito para inscribirme?',
     answer:
-      'Sí, cuenta con validez oficial plena en toda la República Mexicana. Al acreditar la totalidad de los módulos conforme a los lineamientos normativos de la Secretaría de Educación Pública, el certificado oficial emitido te permite continuar tus estudios en cualquier universidad pública o privada del país, o presentar tu documento para ascensos laborales.',
+      'Acta de nacimiento, CURP vigente, certificado de secundaria, identificación oficial vigente (si eres menor de edad, la de tu mamá, papá o tutor) y una fotografía digital reciente. Si dejaste la prepa a medias, se agregan la resolución de equivalencia o revalidación y tu certificado parcial. No hay examen de admisión.',
+  },
+  {
+    category: 'Trámites y certificado',
+    question: 'Empecé la prepa en otra escuela y no la terminé. ¿Pierdo mis materias?',
+    answer:
+      'No necesariamente. Si tienes certificado parcial o boletas oficiales de CCH, ENP, CECyT, CETIS, CBTIS, Colegio de Bachilleres o de una preparatoria incorporada, puedes solicitar la Equivalencia de Estudios ante la Dirección General del Bachillerato, y te ayudamos a preparar la solicitud. Qué materias se reconocen lo decide la autoridad educativa.',
+  },
+  {
+    category: 'Trámites y certificado',
+    question: '¿El certificado me sirve para entrar a la universidad?',
+    answer:
+      'Sí. El Certificado de Terminación de Estudios de Preparatoria Abierta lo expide la SEP, tiene validez oficial en todo el país y con él puedes seguir estudiando el nivel superior. El Centro de Asesoría no emite certificados; nuestro trabajo es ayudarte a llegar preparado a cada examen.',
+  },
+  {
+    category: 'Para empezar',
+    question: '¿Qué es el Centro de Asesoría Ibérica?',
+    answer:
+      'Es un lugar donde te ayudamos a estudiar la Preparatoria Abierta de la SEP, en persona o en línea. Organizamos contigo tu estudio, te explicamos lo que no entiendas de los 22 módulos del plan modular y te orientamos en tus trámites. La inscripción, la acreditación y la certificación son responsabilidad exclusiva de la SEP.',
   },
 ];
+
+const faqWhatsapp = 'https://wa.me/522221050550?text=Hola%2C%20tengo%20una%20duda%20sobre%20la%20Preparatoria%20Abierta.';
+
+// Datos estructurados para buscadores (schema.org/FAQPage)
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
 
 export default function CentroDeAsesoriaPage() {
   return (
-    <div className="flex flex-col">
+    <div className={`ca-theme ${nunito.variable} flex flex-col`}>
+      <ReadingProgress />
+      <MobileCta />
       {/* ── 1. HERO CENTRO DE ASESORÍA ──────────────────────── */}
       <HeroSection
         variant="light"
-        backgroundImage="/img/fcs-educacion-prepa.jpg"
+        backgroundImage="/img/fcs-educacion-prepa.webp"
         backgroundOpacity={0.80}
-        title="Tu educación puede continuar. A tu ritmo y con asesoría experta."
+        title="Termina tu Preparatoria Abierta a tu ritmo. Te acompañamos módulo por módulo."
+        description="Asesoría para estudiar la Preparatoria Abierta de la SEP, en persona o en línea. Sin examen de admisión y sin horarios fijos."
+        primaryCta={{ label: 'Quiero empezar mi prepa', href: '#registro' }}
+        microcopy="Pides orientación por WhatsApp en menos de un minuto."
         className="min-h-[calc(100vh-64px)] md:min-h-[calc(100vh-92px)] lg:min-h-[calc(100vh-176px)] flex flex-col justify-center"
       />
 
@@ -207,402 +212,564 @@ export default function CentroDeAsesoriaPage() {
       <section className="hidden lg:block bg-white/95 backdrop-blur-md border-y border-slate-200/90 shadow-xs sticky top-[68px] lg:top-[72px] z-30 overflow-x-auto no-scrollbar">
         <div className="shell">
           <div className="min-w-[940px] xl:min-w-0 grid grid-cols-7 text-center divide-x divide-slate-100">
-            {/* 01. Flexibilidad */}
-            <a
-              href="#flexibilidad"
-              className="relative py-4 px-2 transition-all duration-200 hover:bg-sky-50/40 flex flex-col items-center justify-center gap-1 group"
-            >
-              <div className="absolute top-0 inset-x-0 h-[3.5px] bg-[#0284c7] transition-all duration-300 group-hover:h-[5px] group-hover:shadow-[0_2px_10px_rgba(2,132,199,0.45)]" />
-              <div className="flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-[#0284c7] transition-colors">
-                <div className="w-6 h-6 rounded-md bg-sky-50 text-[#0284c7] flex items-center justify-center ring-1 ring-sky-200/80 group-hover:bg-[#0284c7] group-hover:text-white group-hover:ring-[#0284c7] transition-all shrink-0">
-                  <Compass className="w-3.5 h-3.5" />
-                </div>
-                <span>Flexibilidad</span>
-              </div>
-              <span className="text-[11px] font-semibold text-slate-500 group-hover:text-slate-800 transition-colors">
-                A tu Propio Ritmo
-              </span>
-            </a>
-
-            {/* 02. Plan Modular */}
-            <a
-              href="#plan-modular"
-              className="relative py-4 px-2 transition-all duration-200 hover:bg-sky-50/40 flex flex-col items-center justify-center gap-1 group"
-            >
-              <div className="absolute top-0 inset-x-0 h-[3.5px] bg-[#0284c7] transition-all duration-300 group-hover:h-[5px] group-hover:shadow-[0_2px_10px_rgba(2,132,199,0.45)]" />
-              <div className="flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-[#0284c7] transition-colors">
-                <div className="w-6 h-6 rounded-md bg-sky-50 text-[#0284c7] flex items-center justify-center ring-1 ring-sky-200/80 group-hover:bg-[#0284c7] group-hover:text-white group-hover:ring-[#0284c7] transition-all shrink-0">
-                  <BookOpen className="w-3.5 h-3.5" />
-                </div>
-                <span>Plan Modular</span>
-              </div>
-              <span className="text-[11px] font-semibold text-slate-500 group-hover:text-slate-800 transition-colors">
-                22 Módulos SEP
-              </span>
-            </a>
-
-            {/* 03. Metodología */}
-            <a
-              href="#metodologia"
-              className="relative py-4 px-2 transition-all duration-200 hover:bg-teal-50/40 flex flex-col items-center justify-center gap-1 group"
-            >
-              <div className="absolute top-0 inset-x-0 h-[3.5px] bg-[#0d9488] transition-all duration-300 group-hover:h-[5px] group-hover:shadow-[0_2px_10px_rgba(13,148,136,0.45)]" />
-              <div className="flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-[#0d9488] transition-colors">
-                <div className="w-6 h-6 rounded-md bg-teal-50 text-[#0d9488] flex items-center justify-center ring-1 ring-teal-200/80 group-hover:bg-[#0d9488] group-hover:text-white group-hover:ring-[#0d9488] transition-all shrink-0">
-                  <Layers className="w-3.5 h-3.5" />
-                </div>
-                <span>Metodología</span>
-              </div>
-              <span className="text-[11px] font-semibold text-slate-500 group-hover:text-slate-800 transition-colors">
-                Acompañamiento
-              </span>
-            </a>
-
-            {/* 04. Para Quién Es */}
-            <a
-              href="#perfiles"
-              className="relative py-4 px-2 transition-all duration-200 hover:bg-blue-50/40 flex flex-col items-center justify-center gap-1 group"
-            >
-              <div className="absolute top-0 inset-x-0 h-[3.5px] bg-[#075fba] transition-all duration-300 group-hover:h-[5px] group-hover:shadow-[0_2px_10px_rgba(7,95,186,0.45)]" />
-              <div className="flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-[#075fba] transition-colors">
-                <div className="w-6 h-6 rounded-md bg-blue-50 text-[#075fba] flex items-center justify-center ring-1 ring-blue-200/80 group-hover:bg-[#075fba] group-hover:text-white group-hover:ring-[#075fba] transition-all shrink-0">
-                  <Users className="w-3.5 h-3.5" />
-                </div>
-                <span>Para Quién Es</span>
-              </div>
-              <span className="text-[11px] font-semibold text-slate-500 group-hover:text-slate-800 transition-colors">
-                Jóvenes y Adultos
-              </span>
-            </a>
-
-            {/* 05. Dos Rutas */}
-            <a
-              href="#rutas"
-              className="relative py-4 px-2 transition-all duration-200 hover:bg-indigo-50/40 flex flex-col items-center justify-center gap-1 group"
-            >
-              <div className="absolute top-0 inset-x-0 h-[3.5px] bg-[#4f46e5] transition-all duration-300 group-hover:h-[5px] group-hover:shadow-[0_2px_10px_rgba(79,70,229,0.45)]" />
-              <div className="flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-[#4f46e5] transition-colors">
-                <div className="w-6 h-6 rounded-md bg-indigo-50 text-[#4f46e5] flex items-center justify-center ring-1 ring-indigo-200/80 group-hover:bg-[#4f46e5] group-hover:text-white group-hover:ring-[#4f46e5] transition-all shrink-0">
-                  <Award className="w-3.5 h-3.5" />
-                </div>
-                <span>Dos Rutas</span>
-              </div>
-              <span className="text-[11px] font-semibold text-slate-500 group-hover:text-slate-800 transition-colors">
-                Modular y Ac. 286
-              </span>
-            </a>
-
-            {/* 06. Pre-registro */}
-            <a
-              href="#registro"
-              className="relative py-4 px-2 transition-all duration-200 hover:bg-sky-50/40 flex flex-col items-center justify-center gap-1 group"
-            >
-              <div className="absolute top-0 inset-x-0 h-[3.5px] bg-[#0284c7] transition-all duration-300 group-hover:h-[5px] group-hover:shadow-[0_2px_10px_rgba(2,132,199,0.45)]" />
-              <div className="flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-[#0284c7] transition-colors">
-                <div className="w-6 h-6 rounded-md bg-sky-50 text-[#0284c7] flex items-center justify-center ring-1 ring-sky-200/80 group-hover:bg-[#0284c7] group-hover:text-white group-hover:ring-[#0284c7] transition-all shrink-0">
-                  <GraduationCap className="w-3.5 h-3.5" />
-                </div>
-                <span>Pre-registro</span>
-              </div>
-              <span className="text-[11px] font-semibold text-slate-500 group-hover:text-slate-800 transition-colors">
-                Asesoría Gratuita
-              </span>
-            </a>
-
-            {/* 07. Preguntas */}
-            <a
-              href="#preguntas"
-              className="relative py-4 px-2 transition-all duration-200 hover:bg-slate-50/80 flex flex-col items-center justify-center gap-1 group"
-            >
-              <div className="absolute top-0 inset-x-0 h-[3.5px] bg-[#083665] transition-all duration-300 group-hover:h-[5px] group-hover:shadow-[0_2px_10px_rgba(8,54,101,0.45)]" />
-              <div className="flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-[#083665] transition-colors">
-                <div className="w-6 h-6 rounded-md bg-slate-100 text-[#083665] flex items-center justify-center ring-1 ring-slate-300/80 group-hover:bg-[#083665] group-hover:text-white group-hover:ring-[#083665] transition-all shrink-0">
-                  <HelpCircle className="w-3.5 h-3.5" />
-                </div>
-                <span>Preguntas</span>
-              </div>
-              <span className="text-[11px] font-semibold text-slate-500 group-hover:text-slate-800 transition-colors">
-                Dudas Frecuentes
-              </span>
-            </a>
+            {ribbonTabs.map((tab) => {
+              const Icon = tab.icon;
+              return (
+                <a
+                  key={tab.href}
+                  href={tab.href}
+                  className="relative py-4 px-2 transition-all duration-200 hover:bg-[#F8F7F4] flex flex-col items-center justify-center gap-1 group"
+                >
+                  <div
+                    className="absolute top-0 inset-x-0 h-[3.5px] transition-all duration-300 group-hover:h-[6px]"
+                    style={{ backgroundColor: tab.color }}
+                  />
+                  <div className="flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-slate-900 transition-colors">
+                    <div className="w-6 h-6 rounded-md bg-[#EEF1F5] text-[#071D3B] flex items-center justify-center ring-1 ring-[#d5dbe0] group-hover:bg-[#071D3B] group-hover:text-white group-hover:ring-[#071D3B] transition-all shrink-0">
+                      <Icon className="w-3.5 h-3.5" />
+                    </div>
+                    <span>{tab.title}</span>
+                  </div>
+                  <span className="text-[11px] font-semibold text-slate-500 group-hover:text-slate-800 transition-colors">
+                    {tab.sub}
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ── 3. SECCIÓN: ALTERNATIVA FLEXIBLE ─────────────────── */}
+      {/* ── 2B. SECCIÓN: DE LA SECUNDARIA A LA PREPA ─────────── */}
+      <section id="secundaria" className="relative overflow-hidden bg-[#FFC83D] text-[#071D3B] py-14 md:py-20 scroll-mt-28">
+        <div aria-hidden="true" className="absolute -top-24 -right-20 w-80 h-80 rounded-full bg-[#FF6B3D]" />
+        <div aria-hidden="true" className="absolute -bottom-28 -left-16 w-64 h-64 rounded-full bg-[#2F6BFF]" />
+        <div className="shell relative">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7">
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#071D3B] tracking-tight leading-[1.02] text-balance mb-5">
+                ¿Ya saliste de la secundaria? Sigue directo con tu prepa.
+              </h2>
+              <p className="text-base md:text-xl font-semibold text-[#071D3B] leading-relaxed max-w-xl mb-7">
+                Con tu certificado de secundaria en la mano ya puedes inscribirte a la Preparatoria Abierta de la SEP. No haces examen de admisión ni esperas a que abra una convocatoria.
+              </p>
+              <ul className="flex flex-wrap gap-2.5 mb-8">
+                {['Sin examen de admisión', 'Te inscribes cualquier día hábil', 'Sin edad mínima'].map((t) => (
+                  <li
+                    key={t}
+                    className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-[#071D3B]"
+                  >
+                    <Check className="w-4 h-4 text-[#19C39C]" strokeWidth={3.5} />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <a href="#registro" className="btn-primary inline-flex items-center gap-2 group">
+                <span>Quiero empezar mi prepa</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
+              <p className="text-sm font-semibold text-[#071D3B] leading-relaxed max-w-lg mt-5">
+                ¿Aún no cumples 18? Te inscribes con la identificación de tu mamá, papá o tutor.
+              </p>
+            </div>
+
+            {/* Ilustración: del certificado de secundaria a la prepa */}
+            <div className="lg:col-span-5">
+              <div className="relative max-w-sm mx-auto lg:ml-auto lg:mr-0 pb-4">
+                <div className="bg-white rounded-3xl p-6 shadow-xl -rotate-3 transition-transform duration-300 hover:rotate-0">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs font-extrabold text-[#526174]">Paso cumplido</span>
+                    <span className="w-9 h-9 rounded-full bg-[#19C39C] flex items-center justify-center">
+                      <Check className="w-5 h-5 text-[#071D3B]" strokeWidth={3.5} />
+                    </span>
+                  </div>
+                  <p className="text-2xl font-extrabold text-[#071D3B] leading-tight">Certificado de secundaria</p>
+                  <div aria-hidden="true" className="mt-4 space-y-2">
+                    <div className="h-2 rounded-full bg-[#EEF1F5]" />
+                    <div className="h-2 w-2/3 rounded-full bg-[#EEF1F5]" />
+                  </div>
+                </div>
+
+                <svg aria-hidden="true" viewBox="0 0 60 70" className="w-12 h-14 mx-auto -my-1 relative z-10">
+                  <path d="M30 4 C 8 22, 52 34, 30 56" fill="none" stroke="#071D3B" strokeWidth="6" strokeLinecap="round" strokeDasharray="1 12" />
+                  <path d="M18 50 L30 64 L44 52" fill="none" stroke="#071D3B" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+
+                <div className="bg-[#071D3B] rounded-3xl p-6 shadow-xl rotate-2 transition-transform duration-300 hover:rotate-0">
+                  <span className="text-xs font-extrabold text-[#FFC83D]">Lo que sigue</span>
+                  <p className="text-2xl font-extrabold text-white leading-tight mt-2">Tu Preparatoria Abierta</p>
+                  <p className="text-sm font-semibold text-slate-200 mt-2">22 módulos, uno a la vez y a tu ritmo.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 3. SECCIÓN: ALTERNATIVA FLEXIBLE (FOTOGRAFÍA + TRES RAZONES) ── */}
       <section id="flexibilidad" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
-          <div className="max-w-3xl mx-auto text-center mb-12">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-4">
-              Estudiar también debe adaptarse a tu vida y a tu trabajo
-            </h2>
-            <p className="text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
-              Nadie debería tener que elegir entre trabajar para sostener a su familia o superarse académicamente. El Centro de Asesoría de Instituto Ibérica te brinda acompañamiento tutorial no escolarizado, diseñado para que avances con autonomía, certidumbre y respeto a tus tiempos.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            {/* Tarjeta 1 */}
-            <div className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200/90 border-t-4 border-t-[#075fba] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors mb-6">
-                  <Clock className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
-                </div>
-                <h3 className="text-xl font-extrabold text-slate-900 mb-3 group-hover:text-[#075fba] transition-colors">
-                  Sin horarios fijos ni asistencia diaria
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  Decides en qué días y en qué horarios estudiar cada semana. El Centro de Asesoría te orienta para organizar tus horas libres de estudio independiente sin descuidar tu empleo ni tus compromisos familiares.
-                </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            {/* Fotografía */}
+            <div className="lg:col-span-5 relative">
+              <div aria-hidden="true" className="absolute -bottom-4 -left-4 w-2/3 h-2/3 rounded-[2rem] bg-[#FF6B3D]" />
+              <svg aria-hidden="true" viewBox="0 0 120 120" className="absolute -top-7 -right-3 w-24 h-24 z-10">
+                <circle cx="60" cy="60" r="52" fill="#FFC83D" />
+                <path d="M30 66 q10 -18 20 0 t20 0 t20 0" fill="none" stroke="#071D3B" strokeWidth="7" strokeLinecap="round" />
+              </svg>
+              <div className="relative rounded-[2rem] overflow-hidden aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5] bg-[#EEF1F5]">
+                <img
+                  src="/img/ruta-prepa-abierta.webp"
+                  alt="Una joven estudia con cuaderno y libros en una mesa de biblioteca"
+                  width={896}
+                  height={1200}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover object-[60%_35%]"
+                />
               </div>
-              <div className="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#075fba]" />
-                Flexibilidad total para personas trabajadoras
-              </div>
+              <p className="absolute bottom-5 right-5 left-5 sm:left-auto sm:max-w-[260px] bg-white rounded-2xl px-4 py-3 text-sm font-bold text-[#071D3B] shadow-lg leading-snug">
+                Estudias donde puedas: en casa, en el camión o en tu descanso.
+              </p>
             </div>
 
-            {/* Tarjeta 2 */}
-            <div className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200/90 border-t-4 border-t-[#0284c7] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors mb-6">
-                  <Layers className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
-                </div>
-                <h3 className="text-xl font-extrabold text-slate-900 mb-3 group-hover:text-[#0284c7] transition-colors">
-                  Avanzas módulo por módulo
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  No estás condicionado a calendarios rígidos de semestres. Preparas un módulo con el respaldo pedagógico de tus asesores y presentas la evaluación oficial cuando te sientas con plena seguridad y dominio del tema.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#0284c7]" />
-                Acreditación progresiva sin presión de reprobación
-              </div>
-            </div>
+            {/* Mensaje y razones */}
+            <div className="lg:col-span-7">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.1] text-balance mb-5">
+                La prepa se adapta a tu vida, no al revés
+              </h2>
+              <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-xl mb-8">
+                Si trabajas, cuidas a alguien o simplemente aprendes mejor a tu paso, la Preparatoria Abierta está hecha para ti. En el Centro de Asesoría Ibérica te explicamos lo que no entiendas y te ayudamos a no soltar el ritmo.
+              </p>
 
-            {/* Tarjeta 3 */}
-            <div className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200/90 border-t-4 border-t-[#d97706] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors mb-6">
-                  <ShieldCheck className="w-5 h-5 text-slate-900" strokeWidth={1.75} />
-                </div>
-                <h3 className="text-xl font-extrabold text-slate-900 mb-3 group-hover:text-[#d97706] transition-colors">
-                  Validez oficial garantizada
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  El bachillerato modular cuenta con validez plena en toda la República Mexicana. Al acreditar tus 22 módulos, tu certificado oficial emitido por la autoridad te permite ingresar a universidades públicas o privadas.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#d97706]" />
-                Certificado oficial con validez nacional
-              </div>
+              <ul className="space-y-3">
+                {[
+                  {
+                    icon: Clock,
+                    tone: 'bg-[#2F6BFF] text-white',
+                    title: 'Sin horario fijo ni clases diarias',
+                    text: 'Tú decides qué días y a qué hora estudias cada semana.',
+                  },
+                  {
+                    icon: Layers,
+                    tone: 'bg-[#FF6B3D] text-[#071D3B]',
+                    title: 'Un módulo a la vez',
+                    text: 'Presentas el examen cuando te sientes listo. No pierdes un semestre por una materia.',
+                  },
+                  {
+                    icon: ShieldCheck,
+                    tone: 'bg-[#19C39C] text-[#071D3B]',
+                    title: 'Certificado de la SEP',
+                    text: 'Al acreditar los 22 módulos, la SEP te expide tu certificado, válido en todo el país.',
+                  },
+                ].map((r) => {
+                  const Icon = r.icon;
+                  return (
+                    <li
+                      key={r.title}
+                      className="flex items-start gap-4 rounded-2xl bg-[#F8F7F4] p-4 sm:p-5"
+                    >
+                      <span className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${r.tone}`}>
+                        <Icon className="w-6 h-6" strokeWidth={2} />
+                      </span>
+                      <span>
+                        <strong className="block text-lg font-extrabold text-slate-900 leading-snug">{r.title}</strong>
+                        <span className="block text-sm text-slate-600 leading-relaxed mt-0.5">{r.text}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── 4. SECCIÓN: INDICADORES CLAVE (PATRÓN 4 DATA STRIP) ── */}
-      <section id="indicadores" className="py-12 md:py-16 bg-[#083665] text-white border-y border-slate-800 scroll-mt-28">
+      <section id="indicadores" className="py-14 md:py-20 bg-[#071D3B] text-white scroll-mt-28">
         <div className="shell">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-white/10 text-center">
-            {/* Stat 1 */}
-            <div className="p-4 md:px-6">
-              <div className="text-4xl md:text-5xl font-extrabold text-[#38bdf8] tracking-tight mb-2 font-sans">
-                22
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+            {[
+              { n: '22', color: '#FFC83D', label: 'módulos en total', note: '21 básicos y 1 de Informática' },
+              { n: '1', color: '#FF6B3D', label: 'módulo a la vez', note: 'En el orden y al ritmo que elijas' },
+              { n: '0', color: '#19C39C', label: 'exámenes de admisión', note: 'Te inscribes cualquier día hábil del año' },
+              { n: '2', color: '#6F9BFF', label: 'pagos, y te decimos cuáles', note: 'Tus exámenes a la SEP y tu asesoría al Centro' },
+            ].map((s) => (
+              <div key={s.label}>
+                <div
+                  className="text-6xl md:text-8xl font-extrabold tracking-tight leading-none mb-3 tabular-nums"
+                  style={{ color: s.color }}
+                >
+                  {s.n}
+                </div>
+                <strong className="text-base md:text-lg font-extrabold text-white block leading-snug">
+                  {s.label}
+                </strong>
+                <div className="text-sm text-slate-300 mt-1">{s.note}</div>
               </div>
-              <strong className="text-sm font-bold text-white block mb-1">
-                Módulos en Total
-              </strong>
-              <div className="text-xs text-slate-300 font-sans">
-                Mapa curricular integral oficial
-              </div>
-            </div>
+            ))}
+          </div>
 
-            {/* Stat 2 */}
-            <div className="p-4 md:px-6 pt-6 md:pt-4">
-              <div className="text-4xl md:text-5xl font-extrabold text-[#fbbf24] tracking-tight mb-2 font-sans">
-                21 + 1
-              </div>
-              <strong className="text-sm font-bold text-white block mb-1">
-                Campos Formativos
-              </strong>
-              <div className="text-xs text-slate-300 font-sans">
-                21 básicos + 1 capacitación laboral
-              </div>
-            </div>
 
-            {/* Stat 3 */}
-            <div className="p-4 md:px-6 pt-6 md:pt-4">
-              <div className="text-4xl md:text-5xl font-extrabold text-[#34d399] tracking-tight mb-2 font-sans">
-                100%
+          {/* Libros digitales de regalo */}
+          <div id="libros" className="relative overflow-hidden mt-12 rounded-3xl bg-[#19C39C] text-[#071D3B] p-6 md:p-8 lg:p-10 scroll-mt-28">
+            <div aria-hidden="true" className="absolute -bottom-16 -right-10 w-56 h-56 rounded-full bg-[#FFC83D]" />
+            <div className="relative flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+              <svg aria-hidden="true" viewBox="0 0 160 130" className="w-32 md:w-40 shrink-0">
+                <rect x="14" y="26" width="92" height="92" rx="12" fill="#FF6B3D" transform="rotate(-8 60 72)" />
+                <rect x="34" y="18" width="92" height="96" rx="12" fill="#071D3B" />
+                <rect x="46" y="32" width="68" height="52" rx="6" fill="#FFFFFF" />
+                <path d="M56 46h48M56 58h48M56 70h30" stroke="#071D3B" strokeWidth="5" strokeLinecap="round" />
+                <circle cx="80" cy="99" r="5" fill="#FFC83D" />
+                <circle cx="132" cy="24" r="20" fill="#FFFFFF" />
+                <text x="132" y="31" textAnchor="middle" fontSize="20" fontWeight="800" fill="#071D3B">$0</text>
+              </svg>
+              <div className="flex-1">
+                <p className="text-2xl md:text-4xl font-extrabold tracking-tight leading-[1.05] text-balance mb-3">
+                  Tus libros van por nuestra cuenta.
+                </p>
+                <p className="text-base md:text-lg font-semibold leading-relaxed max-w-2xl">
+                  Te regalamos los libros de Preparatoria Abierta en formato digital, para que estudies desde tu celular o tu computadora. No tienes que comprar ninguno.
+                </p>
               </div>
-              <strong className="text-sm font-bold text-white block mb-1">
-                Flexible y a tu Ritmo
-              </strong>
-              <div className="text-xs text-slate-300 font-sans">
-                Sin pérdida de semestres ni bajas
-              </div>
-            </div>
-
-            {/* Stat 4 */}
-            <div className="p-4 md:px-6 pt-6 md:pt-4">
-              <div className="text-4xl md:text-5xl font-extrabold text-[#c084fc] tracking-tight mb-2 font-sans">
-                0 Límite
-              </div>
-              <strong className="text-sm font-bold text-white block mb-1">
-                De Edad o Antecedentes
-              </strong>
-              <div className="text-xs text-slate-300 font-sans">
-                Jóvenes y adultos con vocación de superarse
-              </div>
+              <a
+                href="#registro"
+                className="relative inline-flex items-center justify-center gap-2 rounded-xl bg-[#071D3B] px-6 py-4 text-base font-extrabold text-white shrink-0 transition-transform duration-200 hover:-translate-y-0.5 group"
+              >
+                <span>Quiero mis libros</span>
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </a>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── 5. SECCIÓN: PLAN DE ESTUDIOS MODULAR (22 MÓDULOS) ── */}
-      <section id="plan-modular" className="section-padding bg-slate-50/70 scroll-mt-28 border-b border-slate-200/80">
+      <section id="plan-modular" className="section-padding bg-[#F8F7F4] scroll-mt-28 border-b border-slate-200/80">
         <div className="shell">
           <div className="max-w-3xl mb-12">
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
-              22 módulos formativos para desarrollar competencias reales
+              Los 22 módulos, de un vistazo
             </h2>
             <p className="text-sm md:text-base text-slate-600 leading-relaxed">
-              El plan modular de bachillerato se estructura en campos de formación clave que te preparan para la vida ciudadana, el trabajo productivo y el ingreso seguro a la educación superior.
+              El plan se recorre en cinco niveles. Cada módulo combina uno o varios campos disciplinares, y el último, Informática, te prepara para el trabajo. Presentas uno a la vez. Toca un campo para ver en qué módulos aparece.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-            {modularAreas.map((area, idx) => {
-              const Icon = area.icon;
-              return (
-                <div
-                  key={idx}
-                  className={`bg-white rounded-2xl p-6 md:p-7 border border-slate-200/90 border-t-4 ${area.borderColor} shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group`}
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-3 mb-5">
-                      <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors flex-shrink-0">
-                        <Icon className={`w-5 h-5 ${area.iconColor}`} strokeWidth={1.75} />
-                      </div>
-                      <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${area.badgeColor}`}>
-                        {area.modules} {area.modules === 1 ? 'módulo' : 'módulos'}
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-extrabold text-slate-900 mb-2 group-hover:text-[#0284c7] transition-colors">
-                      {area.name}
-                    </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">
-                      {area.description}
-                    </p>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-[#0284c7]" />
-                    Asesoría y acompañamiento por módulo
-                  </div>
-                </div>
-              );
-            })}
+          <div className="mb-10">
+            <PlanModularMap />
           </div>
 
           {/* Banner de Consulta Curricular */}
           <div className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200/90 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
-              <span className="text-xs font-bold text-[#0284c7] uppercase tracking-wider block mb-1">
-                Orientación Curricular Gratuita
+              <span className="text-xs font-bold text-[#071D3B] uppercase tracking-wider block mb-1">
+                Orientación sin costo
               </span>
-              <h4 className="text-base md:text-lg font-extrabold text-slate-900 mb-1">
-                ¿Deseas consultar el desglose temático de cada uno de los 22 módulos oficiales?
-              </h4>
+              <h3 className="text-base md:text-lg font-extrabold text-slate-900 mb-1">
+                ¿Quieres saber qué temas se ven en cada módulo?
+              </h3>
               <p className="text-sm text-slate-600">
-                Solicita la guía informativa del mapa curricular y agenda tu primera sesión diagnóstica en el Centro de Asesoría.
+                Cuéntanos tu caso y un asesor te explica el plan, módulo por módulo.
               </p>
             </div>
             <a href="#registro" className="btn-primary shrink-0 text-sm">
-              Solicitar orientación curricular
+              Pedir orientación
             </a>
           </div>
         </div>
       </section>
 
       {/* ── 6. SECCIÓN: METODOLOGÍA DE APRENDIZAJE ─────────────── */}
-      <section id="metodologia" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28">
+      <section id="metodologia" className="section-padding bg-[#071D3B] scroll-mt-28">
         <div className="shell">
-          <div className="max-w-3xl mx-auto text-center mb-14">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-4">
-              Una modalidad diseñada para el aprendizaje independiente y guiado
+          <div className="max-w-3xl mb-12 lg:mb-6">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.1] text-balance mb-4">
+              Así se ve tu camino, del primer día al certificado
             </h2>
-            <p className="text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
-              El Centro de Asesoría de Instituto Ibérica permite que las y los estudiantes desarrollen su preparación mediante estudio independiente, respaldados en todo momento por la orientación pedagógica y humana de asesores docentes dedicados.
+            <p className="text-base md:text-lg text-slate-200 leading-relaxed max-w-2xl">
+              Estudias por tu cuenta y, en cada paso, tienes a un asesor que te explica y te ayuda a organizarte.
             </p>
           </div>
 
-          <ProcessSteps steps={studySteps} columns={3} accentColor="border-t-[#0284c7]" />
+          <StudyJourney steps={studySteps} />
+
+          <div className="mt-12 flex flex-col sm:flex-row sm:items-center gap-4 rounded-3xl bg-white/10 border border-white/15 p-6 md:p-8">
+            <p className="text-xl md:text-2xl font-extrabold text-white leading-tight flex-1">
+              El primer paso es platicar. ¿Lo damos hoy?
+            </p>
+            <a href="#registro" className="isco-btn-gold isco-btn inline-flex items-center justify-center gap-2 shrink-0">
+              <span>Quiero orientación</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 6B. SECCIÓN: PLATAFORMA (GOOGLE CLASSROOM) ───────── */}
+      <section id="plataforma" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28 overflow-hidden">
+        <div className="shell">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+            {/* Ilustración: la clase en el celular */}
+            <div className="lg:col-span-5">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.1] text-balance mb-5">
+                Tu salón de clases cabe en tu celular
+              </h2>
+              <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-xl mb-0">
+                Tomas tu asesoría en Google Classroom, la aplicación de clases de Google que quizá ya usaste en la secundaria. Trabajamos con Google for Education y entras desde tu celular o tu computadora. Ahí está todo lo de tu módulo.
+              </p>
+
+              <div className="relative flex justify-center mt-10 mb-10">
+              <div aria-hidden="true" className="absolute top-6 left-1/2 -translate-x-1/2 w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-[#FFC83D]" />
+              <div aria-hidden="true" className="absolute bottom-2 left-[12%] w-24 h-24 rounded-3xl bg-[#FF6B3D] rotate-12" />
+              <div aria-hidden="true" className="absolute top-2 right-[10%] w-16 h-16 rounded-full bg-[#19C39C]" />
+
+              <div
+                role="img"
+                aria-label="Ilustración de un celular con la clase del Centro: libros, ejercicios y mensajes del asesor"
+                className="relative w-[250px] sm:w-[270px] rounded-[2.5rem] bg-[#071D3B] p-3 shadow-2xl rotate-[-4deg] transition-transform duration-500 hover:rotate-0"
+              >
+                <div aria-hidden="true" className="rounded-[2rem] bg-[#F8F7F4] overflow-hidden">
+                  <div className="bg-[#2F6BFF] px-4 pt-6 pb-5">
+                    <div className="w-12 h-1.5 rounded-full bg-white/50 mx-auto mb-5" />
+                    <p className="text-[11px] font-bold text-white/90">Mi prepa abierta</p>
+                    <p className="text-xl font-extrabold text-white leading-tight">Módulo 1</p>
+                  </div>
+                  <div className="p-3 space-y-2.5">
+                    <div className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
+                      <span className="w-9 h-9 rounded-xl bg-[#19C39C] flex items-center justify-center shrink-0">
+                        <BookOpen className="w-4 h-4 text-[#071D3B]" />
+                      </span>
+                      <span className="text-xs font-extrabold text-[#071D3B] leading-tight">Libro digital del módulo</span>
+                    </div>
+                    <div className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
+                      <span className="w-9 h-9 rounded-xl bg-[#7C5CFF] flex items-center justify-center shrink-0">
+                        <ClipboardCheck className="w-4 h-4 text-white" />
+                      </span>
+                      <span className="text-xs font-extrabold text-[#071D3B] leading-tight">Examen de práctica</span>
+                    </div>
+                    <div className="rounded-2xl bg-[#071D3B] p-3">
+                      <p className="text-[10px] font-bold text-[#FFC83D] mb-1">Tu asesor</p>
+                      <p className="text-xs font-semibold text-white leading-snug">Ya revisé tu ejercicio. ¡Vas muy bien!</p>
+                    </div>
+                    <div className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
+                      <span className="w-9 h-9 rounded-xl bg-[#FF6B3D] flex items-center justify-center shrink-0">
+                        <Bell className="w-4 h-4 text-[#071D3B]" />
+                      </span>
+                      <span className="text-xs font-extrabold text-[#071D3B] leading-tight">Aviso: fechas de examen</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </div>
+
+              <ul aria-label="Plataformas que usamos" className="flex flex-wrap justify-center lg:justify-start gap-3">
+                <li className="inline-flex items-center gap-3 rounded-2xl bg-white border border-[#d5dbe0] px-4 py-3 shadow-[0_3px_0_0_rgba(7,29,59,0.08)]">
+                  <img src="/img/logos/google-classroom.svg" alt="" width={32} height={32} className="w-8 h-8" loading="lazy" />
+                  <span className="text-base font-bold text-[#3c4043] leading-none">Google Classroom</span>
+                </li>
+                <li className="inline-flex items-center gap-2 rounded-2xl bg-white border border-[#d5dbe0] px-4 py-3 shadow-[0_3px_0_0_rgba(7,29,59,0.08)]">
+                  <img src="/img/logos/google.svg" alt="Google" width={74} height={24} className="h-6 w-auto" loading="lazy" />
+                  <span className="text-base font-semibold text-[#5f6368] leading-none translate-y-[1px]">for Education</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Mensaje */}
+            <div className="lg:col-span-7">
+
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                {[
+                  {
+                    icon: BookOpen,
+                    tone: 'bg-[#19C39C] text-[#071D3B]',
+                    title: 'Tus libros digitales',
+                    text: 'Los abres ahí mismo. No compras ninguno.',
+                  },
+                  {
+                    icon: MessageCircle,
+                    tone: 'bg-[#2F6BFF] text-white',
+                    title: 'Tus dudas, por escrito',
+                    text: 'Le escribes a tu asesor y te contesta en tu clase.',
+                  },
+                  {
+                    icon: ClipboardCheck,
+                    tone: 'bg-[#7C5CFF] text-white',
+                    title: 'Ejercicios y exámenes de práctica',
+                    text: 'Los resuelves cuando tengas un rato libre.',
+                  },
+                  {
+                    icon: Bell,
+                    tone: 'bg-[#FF6B3D] text-[#071D3B]',
+                    title: 'Avisos y fechas',
+                    text: 'Te enteras a tiempo de lo que sigue.',
+                  },
+                ].map((r) => {
+                  const Icon = r.icon;
+                  return (
+                    <li key={r.title} className="flex items-start gap-4 rounded-2xl bg-[#F8F7F4] p-4">
+                      <span className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${r.tone}`}>
+                        <Icon className="w-5 h-5" strokeWidth={2} />
+                      </span>
+                      <span>
+                        <strong className="block text-base font-extrabold text-slate-900 leading-snug">{r.title}</strong>
+                        <span className="block text-sm text-slate-600 leading-snug mt-0.5">{r.text}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="rounded-3xl bg-[#071D3B] p-5 sm:p-6 mb-4">
+                <div className="flex items-start gap-4">
+                  <span className="w-12 h-12 rounded-2xl bg-[#FFC83D] text-[#071D3B] flex items-center justify-center shrink-0">
+                    <KeyRound className="w-6 h-6" strokeWidth={2} />
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-extrabold text-white leading-snug">La cuenta te la damos nosotros</h3>
+                    <p className="text-sm text-white/80 leading-relaxed mt-1.5">
+                      Al empezar recibes una cuenta de Google for Education del Centro y la usas mientras estudias con nosotros. Con ella entras a tu clase, así que no necesitas tu correo personal para estudiar.
+                    </p>
+                  </div>
+                </div>
+
+                <p className="text-sm font-extrabold text-[#FFC83D] mt-5 mb-3">Con esa misma cuenta también tienes</p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {[
+                    { icon: Video, name: 'Google Meet', use: 'Asesorías por videollamada.' },
+                    { icon: FolderOpen, name: 'Google Drive', use: 'Tus archivos guardados en un solo lugar.' },
+                    { icon: FileText, name: 'Documentos de Google', use: 'Para escribir y entregar tus ejercicios.' },
+                    { icon: CalendarDays, name: 'Google Calendar', use: 'Tus asesorías y fechas de examen.' },
+                  ].map((t) => {
+                    const Icon = t.icon;
+                    return (
+                      <li key={t.name} className="flex items-center gap-3 rounded-2xl bg-white/10 px-3.5 py-3">
+                        <span className="w-9 h-9 rounded-xl bg-white text-[#071D3B] flex items-center justify-center shrink-0">
+                          <Icon className="w-4 h-4" strokeWidth={2} />
+                        </span>
+                        <span>
+                          <strong className="block text-sm font-extrabold text-white leading-tight">{t.name}</strong>
+                          <span className="block text-xs text-white/75 leading-snug mt-0.5">{t.use}</span>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              <p className="rounded-2xl border-2 border-dashed border-[#c5ccd4] px-4 py-3.5 text-sm font-semibold text-[#071D3B] leading-relaxed mb-7">
+                Solo necesitas internet y un celular o una computadora. ¿Nunca has usado Classroom? En tu primera asesoría te enseñamos.
+              </p>
+
+              <a href="#registro" className="btn-primary inline-flex items-center justify-center gap-2 group">
+                <span>Quiero entrar a mi clase</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
+
+              <p className="text-xs text-slate-500 leading-relaxed mt-6">
+                Google Classroom, Google for Education, Meet, Drive, Documentos y Calendar son marcas de Google LLC. El Centro de Asesoría Ibérica las usa como plataforma de estudio; no son un servicio de la SEP.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ── 7. SECCIÓN: ACOMPAÑAMIENTO HUMANO E INSTITUCIONAL ─── */}
-      <section id="acompanamiento" className="section-padding bg-slate-50/70 border-b border-slate-200/80 scroll-mt-28">
+      <section id="acompanamiento" className="section-padding bg-[#F8F7F4] border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5">
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-4">
-                No solo acceso: acompañamiento humano durante toda tu trayectoria
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <div className="lg:col-span-5 flex flex-col">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.1] text-balance mb-5">
+                Aquí siempre hay alguien a quien preguntarle
               </h2>
-              <p className="text-sm md:text-base text-slate-600 leading-relaxed mb-6">
-                El mayor obstáculo al estudiar por cuenta propia no es la complejidad de los libros, sino la sensación de soledad frente a las dudas. En Instituto Ibérica concebimos el Centro de Asesoría como una comunidad de apoyo donde te escuchamos, explicamos con paciencia y celebramos contigo cada módulo acreditado.
+              <p className="text-base md:text-lg text-slate-600 leading-relaxed mb-8">
+                Estudiar por tu cuenta se pone difícil cuando te atoras en una duda y no tienes a quién preguntarle. Para eso está el Centro de Asesoría: te escuchamos, te explicamos con paciencia y celebramos contigo cada módulo que acreditas.
               </p>
-              <div className="p-5 bg-white rounded-2xl border border-slate-200/90 shadow-2xs text-xs text-slate-600 leading-relaxed">
-                <strong className="text-slate-900 block mb-1 font-bold text-sm">
-                  Nuestro compromiso pedagógico:
-                </strong>
-                Diseñamos estrategias de estudio individualizadas para que tu preparación sea sólida, útil para tu trabajo diario y orientada al éxito académico en cada examen oficial.
+              <div className="relative lg:flex-1 lg:min-h-[280px]">
+                <div aria-hidden="true" className="absolute -top-3 -right-3 w-1/2 h-1/2 rounded-[2rem] bg-[#19C39C]" />
+                <img
+                  src="/img/cta-conversacion.webp"
+                  alt="Dos personas conversan frente a una computadora y un cuaderno de notas"
+                  width={1376}
+                  height={768}
+                  loading="lazy"
+                  className="relative w-full aspect-[16/10] lg:aspect-auto lg:absolute lg:inset-0 lg:h-full object-cover rounded-[2rem]"
+                />
               </div>
+              <a href="#registro" className="btn-primary w-full mt-6 inline-flex items-center justify-center gap-2 group">
+                <span>Quiero que me asesoren</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 {
+                  icon: MessageCircle,
+                  color: '#2F6BFF',
+                  on: 'text-white',
                   title: 'Orientación sin tecnicismos',
-                  desc: 'Te explicamos con total transparencia cómo funciona cada módulo, los calendarios y el avance a tu propio ritmo sin enredos.',
+                  desc: 'Te explicamos en palabras sencillas cómo funciona cada módulo, los calendarios y cómo vas avanzando.',
                 },
                 {
+                  icon: CalendarDays,
+                  color: '#FFC83D',
+                  on: 'text-[#071D3B]',
                   title: 'Plan de estudio a tu medida',
-                  desc: 'Organizamos contigo un calendario realista que respeta tus turnos de trabajo, descansos y tiempo en familia.',
+                  desc: 'Armamos contigo un calendario realista, que respete tus turnos de trabajo, tus descansos y el tiempo con tu familia.',
                 },
                 {
-                  title: 'Tutorías y asesoría cercana',
-                  desc: 'Docentes capacitados para explicarte temas difíciles con paciencia y ejemplos prácticos de la vida real.',
+                  icon: Lightbulb,
+                  color: '#FF6B3D',
+                  on: 'text-[#071D3B]',
+                  title: 'Docentes que explican con calma',
+                  desc: 'Los temas difíciles se explican las veces que haga falta, con ejemplos de la vida diaria.',
                 },
                 {
-                  title: 'Acompañamiento continuo',
-                  desc: 'Damos seguimiento periódico a tu avance para motivarte a mantener el entusiasmo módulo tras módulo.',
+                  icon: TrendingUp,
+                  color: '#19C39C',
+                  on: 'text-[#071D3B]',
+                  title: 'Alguien pendiente de tu avance',
+                  desc: 'Cada cierto tiempo revisamos contigo cómo vas, para que no pierdas el ritmo entre un módulo y otro.',
                 },
                 {
-                  title: 'Pruebas muestra y simuladores',
-                  desc: 'Ejercicios de ensayo previo para que reconozcas el formato de reactivos y presentes tus exámenes con total tranquilidad.',
+                  icon: ClipboardCheck,
+                  color: '#7C5CFF',
+                  on: 'text-white',
+                  title: 'Exámenes de práctica',
+                  desc: 'Practicas con preguntas en el formato del examen para llegar tranquilo el día que lo presentas.',
                 },
                 {
-                  title: 'Guía para trámites oficiales',
-                  desc: 'Te orientamos paso a paso para reunir tus documentos y gestionar tus trámites ante la autoridad con certeza legal.',
+                  icon: FileCheck,
+                  color: '#2F6BFF',
+                  on: 'text-white',
+                  title: 'Ayuda con tus trámites',
+                  desc: 'Te decimos qué documentos reunir y cómo hacer cada trámite ante la SEP, paso a paso.',
                 },
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-xs hover:-translate-y-0.5 transition-all group"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 text-sky-800 font-bold text-xs flex items-center justify-center mb-3 group-hover:bg-[#0284c7] group-hover:text-white transition-colors">
-                    0{idx + 1}
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="group relative overflow-hidden bg-white rounded-3xl p-5 sm:p-6 shadow-[0_6px_0_0_rgba(7,29,59,0.08)] border border-slate-200/90 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_10px_0_0_rgba(7,29,59,0.10)]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-10 -right-10 w-28 h-28 rounded-full opacity-90 transition-transform duration-300 group-hover:scale-125"
+                      style={{ backgroundColor: item.color }}
+                    />
+                    <span
+                      className={`relative w-12 h-12 rounded-2xl flex items-center justify-center mb-4 transition-transform duration-200 group-hover:-rotate-6 ${item.on}`}
+                      style={{ backgroundColor: item.color }}
+                    >
+                      <Icon className="w-6 h-6" strokeWidth={2} />
+                    </span>
+                    <h3 className="relative text-lg font-extrabold text-[#071D3B] leading-snug mb-1.5 pr-10">
+                      {item.title}
+                    </h3>
+                    <p className="relative text-sm text-[#526174] leading-relaxed">{item.desc}</p>
                   </div>
-                  <h3 className="text-sm font-extrabold text-slate-900 mb-1 group-hover:text-[#0284c7] transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
@@ -611,369 +778,567 @@ export default function CentroDeAsesoriaPage() {
       {/* ── 8. SECCIÓN: ¿PARA QUIÉN ES EL CENTRO DE ASESORÍA? ─── */}
       <section id="perfiles" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
-          <div className="max-w-3xl mb-12">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
-              Una alternativa pensada para la vida real y sus circunstancias
+          <div className="max-w-3xl mb-10 md:mb-12">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.1] text-balance mb-4">
+              ¿Te suena alguna de estas?
             </h2>
-            <p className="text-sm md:text-base text-slate-600 leading-relaxed">
-              Cada persona llega al Centro de Asesoría con una historia distinta, pero con el mismo anhelo legítimo de superación. Aquí no hay juicios ni etiquetas: hay un camino de crecimiento abierto para ti.
+            <p className="text-base md:text-lg text-slate-600 leading-relaxed">
+              Cada quien llega con una historia distinta. Aquí nadie te juzga por la tuya: vemos desde dónde partes y armamos el plan contigo.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               {
-                icon: Briefcase,
-                code: 'PERFIL 01',
-                title: 'Personas que trabajan',
-                desc: 'Trabajadores, comerciantes y jefes de familia que necesitan estudiar sin descuidar sus jornadas laborales ni el sustento del hogar.',
-                borderColor: 'border-t-[#075fba]',
-                iconColor: 'text-[#075fba]',
-              },
-              {
-                icon: UserCheck,
-                code: 'PERFIL 02',
-                title: 'Personas adultas',
-                desc: 'Hombres y mujeres que pausaron sus estudios en el pasado y hoy deciden con valentía cerrar ese ciclo con su certificado oficial.',
-                borderColor: 'border-t-[#0284c7]',
-                iconColor: 'text-[#0284c7]',
-              },
-              {
                 icon: GraduationCap,
-                code: 'PERFIL 03',
-                title: 'Jóvenes con autonomía',
-                desc: 'Jóvenes que aprenden mejor a su propio ritmo o que compaginan sus estudios con proyectos personales, artísticos o deportivos.',
-                borderColor: 'border-t-[#7c3aed]',
-                iconColor: 'text-[#7c3aed]',
+                title: 'Acabo de salir de la secundaria',
+                desc: 'Puedes empezar la prepa de inmediato, sin examen de admisión y sin esperar una convocatoria.',
+                tone: 'bg-[#2F6BFF]',
+                titleTone: 'text-white',
+                descTone: 'text-white',
+                plate: 'bg-white text-[#2F6BFF]',
+              },
+              {
+                icon: Briefcase,
+                title: 'Trabajo y mi horario cambia',
+                desc: 'Estudias en tus ratos libres y agendas tu asesoría cuando sí puedes, entre semana o en fin de semana.',
+                tone: 'bg-[#FFC83D]',
+                titleTone: 'text-[#071D3B]',
+                descTone: 'text-[#071D3B]',
+                plate: 'bg-[#071D3B] text-white',
               },
               {
                 icon: Layers,
-                code: 'PERFIL 04',
-                title: 'Con estudios truncos',
-                desc: 'Si cursaste semestres en otra preparatoria, tu esfuerzo anterior vale: te asesoramos para tramitar la equivalencia de materias correspondiente.',
-                borderColor: 'border-t-[#d97706]',
-                iconColor: 'text-[#d97706]',
+                title: 'Dejé la prepa a medias',
+                desc: 'Lo que ya cursaste puede contar. Te orientamos para solicitar la Equivalencia de Estudios.',
+                tone: 'bg-[#19C39C]',
+                titleTone: 'text-[#071D3B]',
+                descTone: 'text-[#071D3B]',
+                plate: 'bg-[#071D3B] text-white',
               },
-            ].map((p, idx) => {
+              {
+                icon: UserCheck,
+                title: 'Tengo hijos o cuido a alguien',
+                desc: 'Avanzas sin horarios fijos: un módulo a la vez, al paso que tu casa te permita.',
+                tone: 'bg-[#FF6B3D]',
+                titleTone: 'text-[#071D3B]',
+                descTone: 'text-[#071D3B]',
+                plate: 'bg-[#071D3B] text-white',
+              },
+            ].map((p) => {
               const Icon = p.icon;
               return (
-                <div
-                  key={idx}
-                  className={`bg-white rounded-2xl p-6 border border-slate-200/90 border-t-4 ${p.borderColor} shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group`}
-                >
-                  <div>
-                    <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors mb-5">
-                      <Icon className={`w-5 h-5 ${p.iconColor}`} strokeWidth={1.75} />
-                    </div>
-                    <h3 className="text-base font-extrabold text-slate-900 mb-2 group-hover:text-[#0284c7] transition-colors">
-                      {p.title}
-                    </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      {p.desc}
-                    </p>
-                  </div>
-                  <div className="mt-5 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-1">
-                    <Check className="w-3 h-3 text-[#0284c7]" />
-                    Orientación personalizada
-                  </div>
+                <div key={p.title} className={`rounded-3xl p-6 md:p-7 flex flex-col min-h-[260px] transition-transform duration-200 hover:-translate-y-1.5 hover:rotate-[-1deg] ${p.tone}`}>
+                  <span className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-auto ${p.plate}`}>
+                    <Icon className="w-6 h-6" strokeWidth={2} />
+                  </span>
+                  <h3 className={`text-xl md:text-2xl font-extrabold tracking-tight leading-tight mt-8 mb-2 ${p.titleTone}`}>
+                    {p.title}
+                  </h3>
+                  <p className={`text-sm leading-relaxed ${p.descTone}`}>{p.desc}</p>
                 </div>
               );
             })}
           </div>
+
+          <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+            <a href="#registro" className="btn-primary inline-flex items-center justify-center gap-2 group">
+              <span>Ese soy yo, quiero orientación</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </a>
+            <span className="text-sm font-semibold text-slate-600">¿Tu caso es otro? También te orientamos.</span>
+          </div>
         </div>
       </section>
 
-      {/* ── 9. SECCIÓN: DOS CAMINOS FORMATIVOS (MODULAR VS 286) ── */}
-      <section id="rutas" className="section-padding bg-slate-50/70 border-b border-slate-200/80 scroll-mt-28">
+      {/* ── 9. SECCIÓN: QUÉ HACE LA SEP Y QUÉ HACE EL CENTRO ──── */}
+      <section id="tramites" className="section-padding bg-[#F8F7F4] border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
-          <div className="max-w-3xl mx-auto text-center mb-12">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-4">
-              Dos caminos formativos en el Centro de Asesoría
+          <div className="max-w-3xl mb-12">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
+              Qué hace la SEP y qué hacemos nosotros
             </h2>
-            <p className="text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
-              Dependiendo de tu experiencia previa y tu tiempo disponible, podrás optar por el acompañamiento modular continuo o por el curso de alineación para la evaluación global.
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed">
+              La Preparatoria Abierta es un servicio de la Secretaría de Educación Pública: ella te inscribe, aplica los exámenes y entrega el certificado. Nosotros te ayudamos a estudiar y a que tus trámites lleguen completos.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-            {/* Camino 1: Plan Modular */}
-            <div className="bg-white rounded-2xl p-7 md:p-8 border border-slate-200/90 border-t-4 border-t-[#0284c7] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors mb-5">
-                  <BookOpen className="w-5 h-5 text-[#0284c7]" strokeWidth={1.75} />
-                </div>
-                <h3 className="text-2xl font-extrabold text-slate-900 mb-2 group-hover:text-[#0284c7] transition-colors">
-                  Bachillerato Modular — Centro de Asesoría
-                </h3>
-                <p className="text-xs font-bold text-[#0284c7] uppercase tracking-wider mb-4">
-                  Avanza módulo por módulo · 22 módulos oficiales
-                </p>
-                <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                  Ideal para quienes desean estudiar paso a paso, asistiendo a asesorías pedagógicas y acreditando evaluaciones parciales de forma continua. Permite organizar tu tiempo sin la presión de jugarse todo en un examen único.
-                </p>
-                <ul className="space-y-3 text-xs text-slate-700 mb-6">
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0" />
-                    <span>22 módulos en total (21 básicos + 1 componente profesional)</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0" />
-                    <span>Evaluaciones parciales calendarizadas por módulo</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0" />
-                    <span>Estudio independiente con acompañamiento docente en Instituto Ibérica</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0" />
-                    <span>Compatible con equivalencia de materias oficiales previas</span>
-                  </li>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            {[
+              {
+                key: 'sep',
+                card: 'bg-[#071D3B]',
+                tag: 'La autoridad',
+                tagTone: 'bg-white/15 text-white',
+                title: 'Lo que hace la SEP',
+                titleTone: 'text-white',
+                itemTone: 'bg-white/10',
+                strongTone: 'text-white',
+                noteTone: 'text-slate-200',
+                items: [
+                  { icon: FileCheck, tile: 'bg-[#FFC83D] text-[#071D3B]', title: 'Te inscribe', note: 'Gratis, cualquier día hábil del año y sin examen de admisión.' },
+                  { icon: BookOpen, tile: 'bg-[#FF6B3D] text-[#071D3B]', title: 'Aplica tus exámenes', note: 'Impresos o por computadora, en sus Centros de Servicios de Preparatoria Abierta.' },
+                  { icon: Layers, tile: 'bg-[#19C39C] text-[#071D3B]', title: 'Registra tus calificaciones', note: 'Y lleva tu historial académico.' },
+                  { icon: ShieldCheck, tile: 'bg-[#6F9BFF] text-[#071D3B]', title: 'Expide tu certificado', note: 'El de Terminación de Estudios, con validez oficial en todo el país.' },
+                ],
+              },
+              {
+                key: 'centro',
+                card: 'bg-white border border-slate-200/90',
+                tag: 'Tu apoyo',
+                tagTone: 'bg-[#FFC83D] text-[#071D3B]',
+                title: 'Lo que hacemos nosotros',
+                titleTone: 'text-[#071D3B]',
+                itemTone: 'bg-[#F8F7F4]',
+                strongTone: 'text-[#071D3B]',
+                noteTone: 'text-[#526174]',
+                items: [
+                  { icon: HeartHandshake, tile: 'bg-[#2F6BFF] text-white', title: 'Te asesoramos en cada módulo', note: 'En persona o en línea, por Google Classroom.' },
+                  { icon: BookOpen, tile: 'bg-[#FF6B3D] text-[#071D3B]', title: 'Te regalamos tus libros digitales', note: 'No compras ninguno, y te enseñamos a aprovecharlos.' },
+                  { icon: Compass, tile: 'bg-[#19C39C] text-[#071D3B]', title: 'Armamos tu plan de estudio', note: 'Y revisamos contigo cómo vas.' },
+                  { icon: FileCheck, tile: 'bg-[#7C5CFF] text-white', title: 'Te orientamos en tus trámites', note: 'Tus documentos originales siempre se quedan contigo.' },
+                ],
+              },
+            ].map((c) => (
+              <div key={c.key} className={`rounded-3xl p-6 md:p-8 shadow-xs ${c.card}`}>
+                <span className={`inline-block rounded-full px-3 py-1 text-xs font-extrabold mb-3 ${c.tagTone}`}>{c.tag}</span>
+                <h3 className={`text-2xl md:text-3xl font-extrabold tracking-tight leading-tight mb-5 ${c.titleTone}`}>{c.title}</h3>
+                <ul className="space-y-2.5">
+                  {c.items.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <li key={item.title} className={`flex items-center gap-4 rounded-2xl p-3.5 ${c.itemTone}`}>
+                        <span className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${item.tile}`}>
+                          <Icon className="w-5 h-5" strokeWidth={2} />
+                        </span>
+                        <span>
+                          <strong className={`block text-base font-extrabold leading-snug ${c.strongTone}`}>{item.title}</strong>
+                          <span className={`block text-sm leading-snug mt-0.5 ${c.noteTone}`}>{item.note}</span>
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-900 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-300">
-                  ESTADO: EN DESARROLLO
-                </span>
-                <a
-                  href="#registro"
-                  className="text-xs font-bold text-[#0284c7] flex items-center gap-1 hover:underline"
-                >
-                  Registrarme a esta vía <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-
-            {/* Camino 2: Acuerdo 286 */}
-            <div className="bg-white rounded-2xl p-7 md:p-8 border border-slate-200/90 border-t-4 border-t-[#7c3aed] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-900 shadow-2xs group-hover:bg-slate-100 group-hover:border-slate-300 transition-colors mb-5">
-                  <Award className="w-5 h-5 text-[#7c3aed]" strokeWidth={1.75} />
-                </div>
-                <h3 className="text-2xl font-extrabold text-slate-900 mb-2 group-hover:text-[#7c3aed] transition-colors">
-                  Acreditación de Conocimientos — Acuerdo 286
-                </h3>
-                <p className="text-xs font-bold text-[#7c3aed] uppercase tracking-wider mb-4">
-                  Reconocimiento de saberes adquiridos · Examen global
-                </p>
-                <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                  Dirigido a personas mayores de edad con conocimientos adquiridos de forma autodidacta o en la práctica laboral, que desean recibir un curso intensivo de alineación para presentar evaluaciones globales ante Instituciones Evaluadoras autorizadas.
-                </p>
-                <ul className="space-y-3 text-xs text-slate-700 mb-6">
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#7c3aed] shrink-0" />
-                    <span>Evaluación global aplicada por Institución Evaluadora autorizada</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#7c3aed] shrink-0" />
-                    <span>Para mayores de edad con conocimientos formativos consolidados</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#7c3aed] shrink-0" />
-                    <span>Instituto Ibérica imparte el curso de alineación y asesoría</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#7c3aed] shrink-0" />
-                    <span>Simuladores de reactivos con enfoque analítico oficial</span>
-                  </li>
-                </ul>
-              </div>
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs font-bold text-purple-900 bg-purple-50 px-2.5 py-1 rounded-md border border-purple-300">
-                  ESTADO: EN GESTIÓN DE VINCULACIÓN
-                </span>
-                <a
-                  href="#registro"
-                  className="text-xs font-bold text-[#7c3aed] flex items-center gap-1 hover:underline"
-                >
-                  Consultar sobre esta vía <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
+            ))}
           </div>
 
-          {/* Tabla Comparativa */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs">
-            <div className="p-6 bg-slate-50/80 border-b border-slate-200/80">
-              <h4 className="text-base md:text-lg font-extrabold text-slate-900">
-                Comparativo: Bachillerato Modular vs. Acuerdo 286
-              </h4>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Dos modalidades normativas oficiales para perfiles, tiempos y objetivos diferentes.
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Documentos de inscripción */}
+            <div className="lg:col-span-7 bg-white rounded-3xl p-6 md:p-8 border border-slate-200/90 shadow-2xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+                <h3 className="text-xl md:text-2xl font-extrabold text-slate-900 leading-tight">
+                  Ten a la mano estos 5 documentos
+                </h3>
+                <span className="rounded-full bg-[#FFC83D] px-3 py-1 text-xs font-extrabold text-[#071D3B]">
+                  Sin examen de admisión
+                </span>
+              </div>
+              <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                Es lo que pide la SEP para inscribirte en la Ciudad de México. Si te falta alguno, te decimos cómo conseguirlo.
+              </p>
+
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {[
+                  {
+                    icon: GraduationCap,
+                    tone: 'bg-[#2F6BFF] text-white',
+                    title: 'Certificado de secundaria',
+                    note: 'Es el que te abre la puerta a la prepa.',
+                    wide: true,
+                  },
+                  {
+                    icon: FileText,
+                    tone: 'bg-[#FF6B3D] text-[#071D3B]',
+                    title: 'Acta de nacimiento',
+                    note: '',
+                  },
+                  {
+                    icon: Fingerprint,
+                    tone: 'bg-[#19C39C] text-[#071D3B]',
+                    title: 'CURP',
+                    note: 'Que esté vigente.',
+                  },
+                  {
+                    icon: UserCheck,
+                    tone: 'bg-[#7C5CFF] text-white',
+                    title: 'Identificación oficial vigente',
+                    note: '¿Aún no cumples 18? Sirve la de tu mamá, papá o tutor.',
+                  },
+                  {
+                    icon: Camera,
+                    tone: 'bg-[#FFC83D] text-[#071D3B]',
+                    title: 'Fotografía digital',
+                    note: 'Reciente, a color y con fondo claro.',
+                  },
+                ].map((d) => {
+                  const Icon = d.icon;
+                  return (
+                    <li
+                      key={d.title}
+                      className={`flex items-center gap-4 rounded-2xl bg-[#F8F7F4] p-4 ${d.wide ? 'sm:col-span-2' : ''}`}
+                    >
+                      <span className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${d.tone}`}>
+                        <Icon className="w-6 h-6" strokeWidth={2} />
+                      </span>
+                      <span>
+                        <strong className="block text-base font-extrabold text-slate-900 leading-snug">{d.title}</strong>
+                        {d.note && <span className="block text-sm text-slate-600 leading-snug mt-0.5">{d.note}</span>}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="mt-4 rounded-2xl border-2 border-dashed border-[#c5ccd4] p-4 sm:p-5">
+                <p className="text-sm font-extrabold text-[#071D3B] mb-1">¿Dejaste la prepa a medias en otra escuela?</p>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Entonces agrega dos más: la resolución de equivalencia o revalidación y tu certificado parcial.
+                </p>
+              </div>
+            </div>
+
+            {/* Costos: separados por a quién se le paga */}
+            <div className="lg:col-span-5 bg-[#EEF1F5] rounded-3xl p-6 md:p-8 border border-[#d5dbe0]">
+              <h3 className="text-xl md:text-2xl font-extrabold text-slate-900 leading-tight mb-2">¿Cuánto cuesta?</h3>
+              <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                Son dos pagos distintos y no se mezclan: uno es de la SEP y el otro es del Centro.
+              </p>
+
+              {/* Pago 1: SEP */}
+              <div className="rounded-2xl bg-white border border-[#d5dbe0] p-4 sm:p-5 mb-3">
+                <p className="flex items-center gap-2.5 text-base font-extrabold text-[#071D3B] mb-3">
+                  <span className="w-7 h-7 rounded-lg bg-[#071D3B] text-white text-sm flex items-center justify-center shrink-0">1</span>
+                  Lo que le pagas a la SEP
+                </p>
+                <dl className="space-y-2.5 text-sm">
+                  <div className="flex items-baseline justify-between gap-4 border-b border-[#EEF1F5] pb-2.5">
+                    <dt className="text-slate-600">Inscripción</dt>
+                    <dd className="font-extrabold text-[#071D3B]">Gratuita</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4 border-b border-[#EEF1F5] pb-2.5">
+                    <dt className="text-slate-600">Cada examen (tarifa en CDMX)</dt>
+                    <dd className="font-extrabold text-[#071D3B] tabular-nums whitespace-nowrap">$101.00</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-slate-600">Certificado de terminación</dt>
+                    <dd className="font-extrabold text-[#071D3B]">Gratuito</dd>
+                  </div>
+                </dl>
+                <p className="text-xs text-slate-500 leading-relaxed mt-3">
+                  Son 22 módulos y cada examen se paga por separado.
+                </p>
+              </div>
+
+              {/* Pago 2: Centro */}
+              <div className="rounded-2xl bg-[#FFC83D] p-4 sm:p-5">
+                <p className="flex items-center gap-2.5 text-base font-extrabold text-[#071D3B] mb-3">
+                  <span className="w-7 h-7 rounded-lg bg-[#071D3B] text-white text-sm flex items-center justify-center shrink-0">2</span>
+                  Lo que le pagas al Centro
+                </p>
+                <dl className="space-y-2.5 text-sm">
+                  <div className="flex items-baseline justify-between gap-4 border-b border-[#071D3B]/15 pb-2.5">
+                    <dt className="text-[#071D3B]">Asesoría académica</dt>
+                    <dd className="font-extrabold text-[#071D3B] text-right">Tiene costo</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-[#071D3B]">Libros digitales</dt>
+                    <dd className="font-extrabold text-[#071D3B] text-right">Te los regalamos</dd>
+                  </div>
+                </dl>
+                <p className="text-xs font-semibold text-[#071D3B] leading-relaxed mt-3">
+                  Te damos el precio de la asesoría por escrito antes de que te comprometas a nada. Es un servicio particular del Centro, independiente de la SEP.
+                </p>
+              </div>
+
+              <p className="text-xs text-slate-500 leading-relaxed mt-5">
+                Tarifas de la SEP consultadas en diciembre de 2026. Verifica las vigentes en{' '}
+                <a
+                  href="https://prepaabierta.sep.gob.mx/preparatoria-abierta-cdmx"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-[#071D3B] underline underline-offset-2"
+                >
+                  prepaabierta.sep.gob.mx
+                </a>
+                .
               </p>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs md:text-sm">
-                <thead>
-                  <tr className="border-b border-slate-200/80 bg-slate-50/40">
-                    <th className="p-4 font-extrabold text-slate-900 w-1/4">Criterio</th>
-                    <th className="p-4 font-extrabold text-[#0284c7] w-3/8">
-                      Bachillerato Modular (Centro de Asesoría)
-                    </th>
-                    <th className="p-4 font-extrabold text-[#7c3aed] w-3/8">
-                      Acuerdo 286 (Acreditación)
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-slate-600">
-                  <tr>
-                    <td className="p-4 font-bold text-slate-900">Enfoque principal</td>
-                    <td className="p-4">Trayectoria formativa modular progresiva paso a paso</td>
-                    <td className="p-4">Acreditación integral de conocimientos ya adquiridos</td>
-                  </tr>
-                  <tr>
-                    <td className="p-4 font-bold text-slate-900">Estructura del modelo</td>
-                    <td className="p-4">22 módulos por áreas de conocimiento con asesorías docentes</td>
-                    <td className="p-4">Procedimiento de evaluación global normado</td>
-                  </tr>
-                  <tr>
-                    <td className="p-4 font-bold text-slate-900">Forma de avance</td>
-                    <td className="p-4">Evaluaciones parciales calendarizadas por módulo</td>
-                    <td className="p-4">Examen o proceso aplicado por Institución Evaluadora</td>
-                  </tr>
-                  <tr>
-                    <td className="p-4 font-bold text-slate-900">Ideal para</td>
-                    <td className="p-4">Quien desea avanzar de forma continua, segura y guiada</td>
-                    <td className="p-4">Quien posee sólida experiencia laboral previa o saberes autodidactas</td>
-                  </tr>
-                  <tr>
-                    <td className="p-4 font-bold text-slate-900">Rol de Instituto Ibérica</td>
-                    <td className="p-4">Centro de Asesoría y acompañamiento pedagógico docente</td>
-                    <td className="p-4">Curso de alineación, preparación y vinculación institucional</td>
-                  </tr>
-                  <tr>
-                    <td className="p-4 font-bold text-slate-900">Estado en ISCOBusiness</td>
-                    <td className="p-4 font-bold text-amber-900">
-                      Proyecto en desarrollo · Convocatoria próxima
-                    </td>
-                    <td className="p-4 font-bold text-purple-900">
-                      Proyecto de vinculación y sede en gestión
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+          </div>
+
+          {/* Un extra: seguro facultativo del IMSS */}
+          <div id="seguro-imss" className="relative mt-8 rounded-3xl bg-[#19C39C] p-6 sm:p-8 overflow-hidden scroll-mt-28">
+            <div aria-hidden="true" className="absolute -top-16 -right-12 w-44 h-44 rounded-full bg-[#071D3B]/10" />
+            <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+              <div className="lg:col-span-5">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#071D3B] text-white text-xs font-extrabold px-3.5 py-1.5 mb-4">
+                  Un extra por ser estudiante
+                </span>
+                <div className="flex items-start gap-4">
+                  <span className="w-12 h-12 rounded-2xl bg-white text-[#071D3B] flex items-center justify-center shrink-0">
+                    <HeartPulse className="w-6 h-6" strokeWidth={2} />
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#071D3B] tracking-tight leading-tight text-balance">
+                    Puedes pedir el seguro médico del IMSS
+                  </h3>
+                </div>
+                <p className="text-sm sm:text-base text-[#071D3B] leading-relaxed mt-4">
+                  Como estudiante activo de Preparatoria Abierta puedes solicitar tu incorporación al seguro facultativo del IMSS. El trámite es tuyo y lo resuelven la SEP y el IMSS. Nosotros te explicamos cómo pedirlo.
+                </p>
+              </div>
+
+              <div className="lg:col-span-7">
+                <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {[
+                    { n: '1', title: 'Saca tu Número de Seguridad Social', text: 'Se tramita en la página del IMSS con tu CURP.' },
+                    { n: '2', title: 'Ten tu matrícula a la mano', text: 'Y tu credencial de Preparatoria Abierta o una identificación oficial vigente.' },
+                    { n: '3', title: 'Pide tu registro a la SEP', text: 'Por correo, con tu nombre completo, matrícula, CURP y Número de Seguridad Social.' },
+                  ].map((p) => (
+                    <li key={p.n} className="rounded-2xl bg-white p-4">
+                      <span className="w-8 h-8 rounded-lg bg-[#071D3B] text-white text-sm font-extrabold flex items-center justify-center mb-3">{p.n}</span>
+                      <strong className="block text-sm font-extrabold text-[#071D3B] leading-snug">{p.title}</strong>
+                      <span className="block text-xs text-[#526174] leading-relaxed mt-1">{p.text}</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="text-xs font-semibold text-[#071D3B] leading-relaxed mt-4">
+                  Estos son los requisitos que publica la SEP para estudiantes de la Ciudad de México. Si te inscribes en otro estado, pregunta en tu oficina de Preparatoria Abierta cómo se pide ahí. El IMSS decide si procede en tu caso.{' '}
+                  <a
+                    href="https://prepaabierta.sep.gob.mx/Beneficios-para-estudiantes-de-Preparatoria-Abierta"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-extrabold underline underline-offset-2"
+                  >
+                    Ver requisitos en el sitio de la SEP
+                  </a>
+                  .
+                </p>
+              </div>
             </div>
           </div>
+
+          <p className="mt-8 text-sm font-bold text-[#071D3B] bg-white border border-slate-200/90 border-l-4 border-l-[#C9A33B] rounded-xl px-5 py-4">
+            La inscripción, la acreditación y la certificación son responsabilidad exclusiva de la Secretaría de Educación Pública (SEP).
+          </p>
         </div>
       </section>
 
-      {/* ── 10. SECCIÓN: ESTUDIOS PREVIOS Y CERTEZA JURÍDICA ──── */}
+      {/* ── 10. SECCIÓN: ESTUDIOS PREVIOS (EQUIVALENCIA) ──────── */}
       <section id="equivalencias" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <div>
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-4">
-                Tus estudios anteriores pueden ser reconocidos
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-7">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.1] text-balance mb-4">
+                ¿Dejaste la prepa a medias? Lo que ya cursaste puede contar.
               </h2>
-              <p className="text-sm md:text-base text-slate-600 leading-relaxed mb-6">
-                Si cursaste semestres en CCH, ENP, CECyT, CETIS, CBTIS, Colegio de Bachilleres u otras instituciones públicas o incorporadas, no tienes que empezar desde cero. Las personas que cuentan con certificado parcial oficial o boletas de calificaciones de nivel medio superior pueden solicitar la equivalencia correspondiente ante la autoridad educativa competente.
+              <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-2xl mb-5">
+                Si cursaste semestres en alguna de estas escuelas, quizá no tengas que empezar desde cero.
               </p>
 
-              <div className="p-5 bg-amber-50/90 rounded-2xl border border-amber-300 text-xs text-amber-950 leading-relaxed mb-6 shadow-2xs">
-                <strong className="block mb-1 font-bold text-sm text-amber-900">
-                  Claridad y honestidad institucional:
-                </strong>
-                No prometemos "revalidaciones automáticas" ni trámites mágicos. La resolución de equivalencia o revalidación es una facultad exclusiva de las autoridades educativas competentes conforme a la ley. En el Centro de Asesoría de Instituto Ibérica te orientamos con probidad sobre cómo integrar tu expediente correctamente para que ninguna materia acreditada se pierda.
-              </div>
+              <ul className="flex flex-wrap gap-2 mb-8">
+                {['CCH', 'ENP', 'CECyT', 'CETIS', 'CBTIS', 'Colegio de Bachilleres', 'Otra pública o incorporada'].map((escuela) => (
+                  <li
+                    key={escuela}
+                    className="rounded-full bg-[#EEF1F5] px-4 py-2 text-sm font-extrabold text-[#071D3B]"
+                  >
+                    {escuela}
+                  </li>
+                ))}
+              </ul>
 
-              <a href="#registro" className="btn-secondary text-sm">
-                Solicitar orientación sobre mis documentos
-              </a>
+              <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+                {[
+                  {
+                    tone: 'bg-[#2F6BFF] text-white',
+                    title: 'Reúnes tus papeles',
+                    note: 'Tu certificado parcial o tus boletas oficiales.',
+                  },
+                  {
+                    tone: 'bg-[#FF6B3D] text-[#071D3B]',
+                    title: 'Pides la equivalencia',
+                    note: 'Ante la Dirección General del Bachillerato.',
+                  },
+                  {
+                    tone: 'bg-[#19C39C] text-[#071D3B]',
+                    title: 'Te inscribes',
+                    note: 'A la Preparatoria Abierta, ya con tu resolución.',
+                  },
+                ].map((paso, idx) => (
+                  <li key={paso.title} className="rounded-2xl bg-[#F8F7F4] p-5">
+                    <span className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg font-extrabold mb-4 ${paso.tone}`}>
+                      {idx + 1}
+                    </span>
+                    <strong className="block text-base font-extrabold text-slate-900 leading-snug">{paso.title}</strong>
+                    <span className="block text-sm text-slate-600 leading-snug mt-1">{paso.note}</span>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <a href="#registro" className="btn-primary inline-flex items-center justify-center gap-2 group">
+                  <span>Preguntar por mis documentos</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </a>
+                <span className="text-sm font-semibold text-slate-600">Te ayudamos a preparar la solicitud.</span>
+              </div>
             </div>
 
-            {/* Tarjeta de Certeza Jurídica (Patrón 3) */}
-            <div className="bg-[#083665] text-white p-8 md:p-10 rounded-2xl border border-slate-800 relative overflow-hidden shadow-md">
-              <div className="absolute top-0 right-0 translate-x-4 -translate-y-4 w-40 h-40 bg-[#0284c7]/20 rounded-full blur-3xl pointer-events-none" />
-
-              <div className="w-12 h-12 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-200 shadow-2xs mb-5">
-                <ShieldCheck className="w-6 h-6 text-[#38bdf8]" strokeWidth={1.75} />
-              </div>
-              <span className="text-xs font-bold text-[#38bdf8] uppercase tracking-wider block mb-2">
-                Acompañamiento con Certeza Jurídica
+            {/* Te hablamos claro */}
+            <div className="lg:col-span-5 bg-[#071D3B] rounded-3xl p-6 md:p-8 shadow-md">
+              <span className="inline-block rounded-full bg-[#FFC83D] px-3 py-1 text-xs font-extrabold text-[#071D3B] mb-3">
+                Te hablamos claro
               </span>
-              <h3 className="text-xl md:text-2xl font-extrabold text-white mb-3">
-                Estricto apego a la normatividad educativa oficial
+              <h3 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-tight mb-6">
+                Lo que sí hacemos y lo que nadie puede prometerte
               </h3>
-              <p className="text-xs md:text-sm text-slate-300 leading-relaxed mb-6">
-                Instituto Ibérica opera bajo principios irrenunciables de transparencia, ética y legalidad. Guiamos a las y los estudiantes para que su trayectoria concluya con un certificado emitido formalmente por la autoridad educativa, garantizando validez para ingresar a cualquier universidad del país.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-200 font-medium">
-                <div className="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
-                  <Check className="w-4 h-4 text-[#38bdf8] shrink-0" />
-                  <span>Validez en toda la República</span>
-                </div>
-                <div className="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
-                  <Check className="w-4 h-4 text-[#38bdf8] shrink-0" />
-                  <span>Aceptado en universidades</span>
-                </div>
-                <div className="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
-                  <Check className="w-4 h-4 text-[#38bdf8] shrink-0" />
-                  <span>Asesoría pedagógica cercana</span>
-                </div>
-                <div className="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
-                  <Check className="w-4 h-4 text-[#38bdf8] shrink-0" />
-                  <span>Sin intermediarios irregulares</span>
-                </div>
-              </div>
+
+              <p className="text-sm font-extrabold text-[#19C39C] mb-2.5">Lo que sí hacemos</p>
+              <ul className="space-y-2.5 mb-6">
+                {[
+                  'Te ayudamos a armar bien tu expediente, para que presentes completo todo lo que ya acreditaste.',
+                  'Te acompañamos hasta el día en que la SEP te expide tu Certificado de Terminación de Estudios.',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3 rounded-2xl bg-white/10 p-3.5">
+                    <span className="w-7 h-7 rounded-lg bg-[#19C39C] flex items-center justify-center shrink-0">
+                      <Check className="w-4 h-4 text-[#071D3B]" strokeWidth={3.5} />
+                    </span>
+                    <span className="text-sm font-semibold text-white leading-snug pt-0.5">{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="text-sm font-extrabold text-[#FF8E6B] mb-2.5">Lo que nadie puede prometerte</p>
+              <ul className="space-y-2.5">
+                {[
+                  'Una revalidación automática. Solo la autoridad educativa decide qué estudios reconoce.',
+                  'Que vas a acreditar. Eso lo decide tu examen.',
+                  'Documentos oficiales del Centro. Los expide únicamente la SEP.',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3 rounded-2xl bg-white/10 p-3.5">
+                    <span className="w-7 h-7 rounded-lg bg-[#FF6B3D] flex items-center justify-center shrink-0">
+                      <X className="w-4 h-4 text-[#071D3B]" strokeWidth={3.5} />
+                    </span>
+                    <span className="text-sm font-semibold text-white leading-snug pt-0.5">{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── 11. SECCIÓN: FORMULARIO DE REGISTRO DE ASESORÍA ──── */}
-      <section id="registro" className="section-padding bg-slate-50/70 border-b border-slate-200/80 scroll-mt-28">
+      <section id="registro" className="section-padding bg-[#F8F7F4] border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
-          <div className="max-w-2xl mx-auto text-center mb-10">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
-              Centro de Asesoría — Instituto Ibérica
-            </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Completa este breve formulario para formar parte de la lista informativa de apertura, resolver tus dudas sobre equivalencias y recibir orientación personalizada sobre tu bachillerato.
-            </p>
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-44">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.1] text-balance mb-4">
+                Cuéntanos de ti y te orientamos
+              </h2>
+              <p className="text-base md:text-lg text-slate-600 leading-relaxed lg:mb-8">
+                Son tres pasos y te toma menos de un minuto. Casi todo se contesta con un toque.
+              </p>
+              <ol className="hidden lg:block space-y-4">
+                {[
+                  { color: '#2F6BFF', on: 'text-white', text: 'Nos dices en qué punto estás y cómo te queda mejor la asesoría.' },
+                  { color: '#FF6B3D', on: 'text-[#071D3B]', text: 'Se abre WhatsApp con tu mensaje ya escrito y tú lo envías.' },
+                  { color: '#19C39C', on: 'text-[#071D3B]', text: 'Un asesor del Centro te responde y revisan tu caso juntos.' },
+                ].map((item, idx) => (
+                  <li key={item.text} className="flex items-start gap-4">
+                    <span
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center text-base font-extrabold shrink-0 ${item.on}`}
+                      style={{ backgroundColor: item.color }}
+                    >
+                      {idx + 1}
+                    </span>
+                    <span className="text-sm md:text-base font-semibold text-[#071D3B] leading-relaxed pt-1">{item.text}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="hidden lg:block text-sm text-slate-600 leading-relaxed mt-8">
+                Pedir orientación no te compromete a nada ni genera ningún pago.
+              </p>
+            </div>
 
-          <PreRegistrationForm />
+            <div className="lg:col-span-7">
+              <PreRegistrationForm />
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ── 12. SECCIÓN: PREGUNTAS FRECUENTES (FAQ) ─────────── */}
       <section id="preguntas" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
-          <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-10">
-              <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
-                Resolvemos tus dudas sobre el Centro de Asesoría
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed max-w-xl mx-auto">
-                Conoce con claridad todos los detalles sobre el modelo modular, las asesorías y la acreditación oficial antes de iniciar.
-              </p>
-            </div>
-            <div>
-              <FaqAccordion items={faqItems} />
+          <FaqSection items={faqItems} whatsappUrl={faqWhatsapp} />
+        </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }}
+        />
+      </section>
+
+      {/* ── 13. CIERRE: LLAMADO FINAL ────────────────────────── */}
+      <section id="empieza" className="bg-[#F8F7F4] py-12 md:py-20">
+        <div className="shell">
+          <div className="relative overflow-hidden rounded-[2rem] md:rounded-[2.5rem] bg-[#071D3B]">
+            <div aria-hidden="true" className="absolute -top-28 -left-24 w-56 h-56 rounded-full bg-[#2F6BFF]" />
+            <div aria-hidden="true" className="hidden lg:block absolute -bottom-28 left-[52%] w-48 h-48 rounded-full bg-[#FF6B3D]" />
+
+            <div className="relative grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              <div className="lg:col-span-7 p-7 sm:p-10 lg:p-14 xl:p-16">
+                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.02] text-balance mb-5">
+                  Empieza o retoma tu prepa hoy.
+                </h2>
+                <p className="text-base md:text-xl font-semibold text-slate-200 leading-relaxed max-w-xl mb-7">
+                  No importa si acabas de salir de la secundaria o si dejaste de estudiar hace años. Aquí avanzas un módulo a la vez y siempre tienes a quién preguntarle.
+                </p>
+
+                <div className="flex flex-col sm:flex-row gap-3 mb-8">
+                  <a
+                    href="#registro"
+                    className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFC83D] px-6 py-4 text-base font-extrabold text-[#071D3B] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
+                  >
+                    <span>Quiero orientación</span>
+                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </a>
+                  <a
+                    href="https://wa.me/522221050550?text=Hola%2C%20quiero%20orientaci%C3%B3n%20para%20estudiar%20la%20Preparatoria%20Abierta."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/40 px-6 py-4 text-base font-extrabold text-white transition-colors duration-200 hover:bg-white hover:text-[#071D3B] hover:border-white focus:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
+                  >
+                    <MessageCircle className="w-5 h-5" />
+                    <span>Escribir por WhatsApp</span>
+                  </a>
+                </div>
+
+                <ul className="flex flex-wrap gap-x-6 gap-y-2.5">
+                  {['Sin examen de admisión', 'Sin horarios fijos', 'Certificado de la SEP'].map((t) => (
+                    <li key={t} className="inline-flex items-center gap-2 text-sm font-bold text-white">
+                      <span className="w-5 h-5 rounded-full bg-[#19C39C] flex items-center justify-center shrink-0">
+                        <Check className="w-3 h-3 text-[#071D3B]" strokeWidth={4} />
+                      </span>
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[340px] lg:min-h-0 p-4 pt-0 lg:p-5 lg:pl-0">
+                <img
+                  src="/img/cta-conversacion.webp"
+                  alt="Dos personas conversan sonrientes frente a una computadora y un cuaderno de notas"
+                  width={1376}
+                  height={768}
+                  loading="lazy"
+                  className="absolute inset-4 top-0 lg:inset-5 lg:left-0 w-[calc(100%-2rem)] lg:w-[calc(100%-1.25rem)] h-[calc(100%-1rem)] lg:h-[calc(100%-2.5rem)] object-cover object-[45%_30%] rounded-[1.5rem] md:rounded-[2rem]"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
-
-      {/* ── 13. CIERRE INSTITUCIONAL (CTA SECTION) ───────────── */}
-      <CtaSection
-        title="Tu historia educativa puede continuar hoy."
-        subtitle="No importa si dejaste de estudiar hace algunos meses o varios años. Concluir tu bachillerato abre nuevas oportunidades personales, familiares y laborales. En el Centro de Asesoría de Instituto Ibérica queremos acompañarte paso a paso con respeto y calidez."
-        buttons={[
-          {
-            label: 'Registrarme para recibir asesoría',
-            href: '#registro',
-            variant: 'gold',
-          },
-          {
-            label: 'Contactar a un asesor',
-            href: '/contacto',
-            variant: 'secondary',
-          },
-        ]}
-        backgroundImage="/img/cta-conversacion.jpg"
-        backgroundOpacity={0.50}
-        variant="light"
-      />
     </div>
   );
 }
