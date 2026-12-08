@@ -21,9 +21,9 @@ interface Step {
 const TONES = [
   { bg: '#2F6BFF', on: '#FFFFFF' }, // azul vivo
   { bg: '#FFC83D', on: INK }, // amarillo sol
-  { bg: '#FF6B3D', on: INK }, // coral
-  { bg: '#19C39C', on: INK }, // menta
-  { bg: '#7C5CFF', on: '#FFFFFF' }, // violeta
+  { bg: '#2F6BFF', on: '#FFFFFF' },
+  { bg: '#FFC83D', on: INK },
+  { bg: '#2F6BFF', on: '#FFFFFF' },
   { bg: '#C9A33B', on: INK }, // ocre del manual: la meta
 ];
 
@@ -50,7 +50,7 @@ function Illustration({ index }: { index: number }) {
           <path d="M100 66 C124 48 154 50 176 60 V150 C154 140 124 138 100 156 Z" fill="#fff" />
           <path d="M100 66 V156" stroke={INK} strokeWidth="5" />
           <path d="M40 82 H82 M40 100 H82 M40 118 H70" stroke={INK} strokeWidth="6" strokeLinecap="round" />
-          <path d="M118 82 H160 M118 100 H160" stroke="#FF6B3D" strokeWidth="6" strokeLinecap="round" />
+          <path d="M118 82 H160 M118 100 H160" stroke="#2F6BFF" strokeWidth="6" strokeLinecap="round" />
           <circle cx="150" cy="46" r="30" fill={INK} />
           <path d="M150 28 V46 L164 54" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -80,7 +80,7 @@ function Illustration({ index }: { index: number }) {
           <g transform="rotate(38 150 110)">
             <rect x="140" y="50" width="22" height="100" rx="4" fill={INK} />
             <path d="M140 150 L151 174 L162 150 Z" fill="#fff" />
-            <rect x="140" y="50" width="22" height="16" rx="4" fill="#FF6B3D" />
+            <rect x="140" y="50" width="22" height="16" rx="4" fill="#2F6BFF" />
           </g>
         </svg>
       );
@@ -92,7 +92,7 @@ function Illustration({ index }: { index: number }) {
           <rect x="56" y="158" width="88" height="14" rx="7" fill={INK} />
           <path d="M40 56 H132" stroke={INK} strokeWidth="7" strokeLinecap="round" />
           {[52, 100, 148].map((x, i) => (
-            <circle key={x} cx={x} cy="100" r="17" fill={i === 1 ? '#19C39C' : 'none'} stroke={INK} strokeWidth="6" />
+            <circle key={x} cx={x} cy="100" r="17" fill={i === 1 ? '#FFC83D' : 'none'} stroke={INK} strokeWidth="6" />
           ))}
           <path d="M92 100 l6 7 l11 -13" fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -103,7 +103,7 @@ function Illustration({ index }: { index: number }) {
           <rect x="24" y="32" width="152" height="108" rx="14" fill="#fff" />
           <path d="M50 62 H150 M50 84 H128" stroke={INK} strokeWidth="7" strokeLinecap="round" />
           <path d="M118 128 L108 184 L132 168 L156 184 L146 128 Z" fill={INK} />
-          <circle cx="132" cy="116" r="28" fill="#FF6B3D" stroke={INK} strokeWidth="6" />
+          <circle cx="132" cy="116" r="28" fill="#2F6BFF" stroke={INK} strokeWidth="6" />
           <path d="M132 100 l5 11 l12 1 l-9 8 l3 12 l-11 -7 l-11 7 l3 -12 l-9 -8 l12 -1 Z" fill="#fff" />
           <path d="M28 20 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 Z M178 150 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 Z" fill={INK} />
         </svg>
@@ -210,7 +210,7 @@ export function StudyJourney({ steps }: { steps: Step[] }) {
         <span aria-hidden="true" className="absolute left-[27px] top-2 bottom-2 w-1.5 rounded-full bg-white/15" />
         <span
           aria-hidden="true"
-          className="absolute left-[27px] top-2 w-1.5 rounded-full bg-gradient-to-b from-[#2F6BFF] via-[#FF6B3D] to-[#C9A33B]"
+          className="absolute left-[27px] top-2 w-1.5 rounded-full bg-gradient-to-b from-[#2F6BFF] via-[#FFC83D] to-[#C9A33B]"
           style={{ height: `calc((100% - 16px) * ${progress})` }}
         />
 
@@ -286,7 +286,7 @@ export function ReadingProgress() {
   return (
     <div aria-hidden="true" className="fixed top-0 inset-x-0 h-1 z-[60] pointer-events-none">
       <div
-        className="h-full origin-left bg-gradient-to-r from-[#2F6BFF] via-[#FF6B3D] to-[#FFC83D]"
+        className="h-full origin-left bg-gradient-to-r from-[#2F6BFF] to-[#FFC83D]"
         style={{ transform: `scaleX(${p})` }}
       />
     </div>

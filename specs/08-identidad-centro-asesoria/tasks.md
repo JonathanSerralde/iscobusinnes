@@ -17,3 +17,13 @@
 - [ ] **TASK-12 [REVIEWER]:** Dirección debe aportar precio o rango de la asesoría, testimonios, asesores, direcciones y horarios de sedes, y confirmar el número de WhatsApp y si el Centro ya opera.
 - [x] **TASK-13 [CODER]:** Sección `#plataforma` con Google for Education (cuenta institucional del Centro durante la estancia, sin depender del correo personal) y herramientas incluidas; bloque `#seguro-imss` dentro de `#tramites` con los requisitos del seguro facultativo que publica la SEP para la Ciudad de México.
 - [ ] **TASK-14 [REVIEWER]:** Dirección debe aportar o autorizar los logotipos oficiales de Google Classroom y Google for Education, confirmar qué herramientas se usarán (Meet, Drive, Documentos, Calendar) y cómo se pide el seguro facultativo en Puebla y Veracruz.
+
+## TASK-15 — Mejoras de la auditoría de conversión y Lighthouse (2026-12-08)
+
+- [x] Banner: titular «Estudia tu Preparatoria Abierta…» y tres sellos de confianza (`trustItems`).
+- [x] Botones unificados en dos textos: «Quiero empezar mi prepa» y «Quiero orientación».
+- [x] Textos acotados: Classroom solo para quien estudia en línea, «Usamos Google for Education», horarios sin prometer fin de semana, acompañamiento sin prometer el certificado, «Un asesor».
+- [x] Requisitos y tarifas: nota de que pueden cambiar por estado y total SEP de 22 exámenes ($2,222.00, tarifa CDMX).
+- [x] Formulario: pregunta del tutor opcional y envío a WhatsApp con respaldo si el navegador bloquea la ventana nueva.
+- [x] Imágenes con `srcSet`/`sizes` (variantes de 480 y 640 px) y contraste AA en la tarjeta azul de «¿Para quién es?».
+- [ ] Pendiente de decisión: mover el primer paso del formulario más arriba, plegar el mapa de módulos en celular, analítica, texto de los libros («te regalamos»), `fetchpriority` del banner (componente compartido) y caché de imágenes en el servidor.

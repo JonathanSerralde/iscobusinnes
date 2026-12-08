@@ -19,8 +19,8 @@ export type FaqItem = {
 const CATEGORY_COLORS: Record<string, { bg: string; on: string }> = {
   'Para empezar': { bg: '#2F6BFF', on: '#FFFFFF' },
   Dinero: { bg: '#FFC83D', on: '#071D3B' },
-  'Cómo se estudia': { bg: '#19C39C', on: '#071D3B' },
-  'Trámites y certificado': { bg: '#FF6B3D', on: '#071D3B' },
+  'Cómo se estudia': { bg: '#071D3B', on: '#FFFFFF' },
+  'Trámites y certificado': { bg: '#DCE7FF', on: '#071D3B' },
 };
 const FALLBACK = { bg: '#071D3B', on: '#FFFFFF' };
 
@@ -42,7 +42,7 @@ export function FaqSection({ items, whatsappUrl }: { items: FaqItem[]; whatsappU
           Lo que más nos preguntan
         </h2>
         <p className="text-base md:text-lg text-[#526174] leading-relaxed mb-8">
-          Respuestas cortas, sin letras chiquitas. Elige un tema o revísalas todas.
+          Respuestas cortas y claras. Elige un tema o revísalas todas.
         </p>
 
         <div className="hidden lg:block rounded-3xl bg-[#071D3B] p-6">

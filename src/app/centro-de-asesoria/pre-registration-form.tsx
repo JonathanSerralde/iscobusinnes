@@ -25,7 +25,7 @@ const SEDES = ['Puebla', 'Córdoba', 'Ciudad de México', 'Otra ciudad'];
 const EDADES = ['Tengo 18 o más', 'Tengo menos de 18'];
 const TUTOR = ['Sí, ya sabe', 'Todavía no'];
 
-const STEP_COLORS = ['#2F6BFF', '#FF6B3D', '#19C39C'];
+const STEP_COLORS = ['#2F6BFF', '#2F6BFF', '#2F6BFF'];
 const STEP_TITLES = ['¿En qué punto estás?', '¿Cómo te queda mejor?', 'Ya casi. ¿Cómo te llamas?'];
 
 type Data = {
@@ -64,7 +64,6 @@ function validate(step: number, d: Data): Errors {
     if (!d.modalidad) e.modalidad = 'Elige cómo prefieres tu asesoría.';
     if (d.modalidad !== 'En línea' && !d.sede) e.sede = 'Elige la sede que te queda más cerca.';
     if (!d.edad) e.edad = 'Lo preguntamos porque el trámite cambia si eres menor de edad.';
-    if (d.edad === 'Tengo menos de 18' && !d.tutor) e.tutor = 'Elige una opción.';
   }
   if (step === 2) {
     if (!d.nombre.trim()) e.nombre = 'Escribe tu nombre.';
@@ -82,7 +81,7 @@ function buildMessage(d: Data) {
     `Asesoría: ${d.modalidad}`,
     d.sede ? `Sede: ${d.sede}` : '',
     d.edad === 'Tengo menos de 18'
-      ? `Soy menor de 18. ¿Mi mamá, papá o tutor sabe?: ${d.tutor}`
+      ? `Soy menor de 18.${d.tutor ? ` ¿Mi mamá, papá o tutor sabe?: ${d.tutor}` : ''}`
       : 'Tengo 18 años o más',
     d.mensaje.trim() ? `Mi duda: ${d.mensaje.trim()}` : '',
   ];
@@ -186,7 +185,11 @@ export function PreRegistrationForm() {
     const e = validate(2, data);
     setErrors(e);
     if (Object.keys(e).length > 0) return;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    // Algunos navegadores dentro de aplicaciones bloquean las ventanas nuevas:
+    // si no abre, se navega a WhatsApp en la misma pestaña.
+    const win = window.open(waUrl, '_blank');
+    if (win) win.opener = null;
+    else window.location.href = waUrl;
     setSent(true);
   };
 
@@ -200,7 +203,7 @@ export function PreRegistrationForm() {
           Listo, {data.nombre.trim().split(' ')[0]}. Solo falta que envíes el mensaje.
         </h3>
         <p className="text-base text-[#526174] leading-relaxed mb-6">
-          Abrimos WhatsApp con tu mensaje ya escrito. Presiona enviar y un asesor del Centro te responde por ahí mismo.
+          Tu mensaje ya está escrito en WhatsApp. Presiona enviar y un asesor del Centro te responde por ahí mismo. Si WhatsApp no se abrió, usa el botón de abajo.
         </p>
         <a
           href={waUrl}
@@ -209,7 +212,7 @@ export function PreRegistrationForm() {
           className="btn-primary inline-flex items-center gap-2"
         >
           <MessageCircle className="w-5 h-5" />
-          <span>Abrir WhatsApp otra vez</span>
+          <span>Abrir WhatsApp</span>
         </a>
         <p className="text-sm text-[#526174] leading-relaxed mt-6">
           Pedir orientación no te compromete a nada ni genera ningún pago.
@@ -332,7 +335,7 @@ export function PreRegistrationForm() {
             <div>
               <Choices
                 name="tutor"
-                legend="¿Tu mamá, papá o tutor ya sabe que quieres estudiar la prepa?"
+                legend="¿Tu mamá, papá o tutor ya sabe que quieres estudiar la prepa? (opcional)"
                 options={TUTOR.map((value) => ({ value }))}
                 value={data.tutor}
                 onChange={(v) => set('tutor', v)}

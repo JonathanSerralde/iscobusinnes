@@ -26,7 +26,6 @@ import {
   ClipboardCheck,
   Bell, Video, FolderOpen, HeartPulse, KeyRound,
 } from 'lucide-react';
-import { HeroSection } from '@/components/shared/hero-section';
 import { PreRegistrationForm } from './pre-registration-form';
 import { FaqSection, type FaqItem } from './faq-section';
 import { PlanModularMap } from './plan-modular-map';
@@ -65,12 +64,12 @@ export const metadata: Metadata = {
 // ── CINTA DE NAVEGACIÓN (RIBBON NAV) ──
 const ribbonTabs = [
   { href: '#flexibilidad', icon: Compass, title: 'Flexibilidad', sub: 'A tu propio ritmo', color: '#2F6BFF' },
-  { href: '#plan-modular', icon: BookOpen, title: 'Plan Modular', sub: '22 módulos SEP', color: '#FFC83D' },
-  { href: '#metodologia', icon: Layers, title: 'Metodología', sub: 'Acompañamiento', color: '#FF6B3D' },
-  { href: '#perfiles', icon: Users, title: 'Para quién es', sub: 'Jóvenes y adultos', color: '#19C39C' },
-  { href: '#tramites', icon: FileCheck, title: 'Trámites SEP', sub: 'Inscripción y exámenes', color: '#7C5CFF' },
+  { href: '#plan-modular', icon: BookOpen, title: 'Plan Modular', sub: '22 módulos SEP', color: '#2F6BFF' },
+  { href: '#metodologia', icon: Layers, title: 'Metodología', sub: 'Acompañamiento', color: '#2F6BFF' },
+  { href: '#perfiles', icon: Users, title: 'Para quién es', sub: 'Jóvenes y adultos', color: '#2F6BFF' },
+  { href: '#tramites', icon: FileCheck, title: 'Trámites SEP', sub: 'Inscripción y exámenes', color: '#2F6BFF' },
   { href: '#registro', icon: GraduationCap, title: 'Pre-registro', sub: 'Solicita orientación', color: '#2F6BFF' },
-  { href: '#preguntas', icon: HelpCircle, title: 'Preguntas', sub: 'Dudas frecuentes', color: '#FF6B3D' },
+  { href: '#preguntas', icon: HelpCircle, title: 'Preguntas', sub: 'Dudas frecuentes', color: '#2F6BFF' },
 ];
 
 // ── 6 ETAPAS METODOLÓGICAS (PROCESS STEPS) ──
@@ -91,7 +90,7 @@ const studySteps = [
     number: '03',
     title: 'Resolvemos tus dudas',
     description:
-      'Cuando algo no te queda claro, vienes o te conectas. Un docente te lo explica con calma y con ejemplos de todos los días.',
+      'Cuando algo no te queda claro, vienes o te conectas. Un asesor te lo explica con calma y con ejemplos de todos los días.',
   },
   {
     number: '04',
@@ -197,16 +196,68 @@ export default function CentroDeAsesoriaPage() {
       <ReadingProgress />
       <MobileCta />
       {/* ── 1. HERO CENTRO DE ASESORÍA ──────────────────────── */}
-      <HeroSection
-        variant="light"
-        backgroundImage="/img/fcs-educacion-prepa.webp"
-        backgroundOpacity={0.80}
-        title="Termina tu Preparatoria Abierta a tu ritmo. Te acompañamos módulo por módulo."
-        description="Asesoría para estudiar la Preparatoria Abierta de la SEP, en persona o en línea. Sin examen de admisión y sin horarios fijos."
-        primaryCta={{ label: 'Quiero empezar mi prepa', href: '#registro' }}
-        microcopy="Pides orientación por WhatsApp en menos de un minuto."
-        className="min-h-[calc(100vh-64px)] md:min-h-[calc(100vh-92px)] lg:min-h-[calc(100vh-176px)] flex flex-col justify-center"
-      />
+      <section className="relative overflow-hidden bg-[#071D3B] flex flex-col justify-center min-h-[calc(100vh-64px)] md:min-h-[calc(100vh-92px)] lg:min-h-[calc(100vh-176px)] py-12 md:py-14">
+        <div aria-hidden="true" className="absolute -top-24 -left-24 w-44 h-44 lg:-top-32 lg:-left-28 lg:w-80 lg:h-80 rounded-full bg-[#2F6BFF]" />
+        <div aria-hidden="true" className="hidden lg:block absolute -bottom-24 right-[38%] w-44 h-44 rounded-full bg-[#FFC83D]" />
+        <div className="shell relative">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-7">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold !text-white tracking-tight leading-[1.08] text-balance mb-5">
+                Estudia tu Preparatoria Abierta a tu ritmo. Te acompañamos módulo por módulo.
+              </h1>
+              <p className="text-base md:text-lg text-[#D7DEE8] leading-relaxed max-w-xl mb-7">
+                Asesoría para estudiar la Preparatoria Abierta de la SEP, en persona o en línea.
+              </p>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 mb-8">
+                <a
+                  href="#registro"
+                  className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFC83D] px-6 py-4 text-base font-extrabold text-[#071D3B] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
+                >
+                  <span>Quiero empezar mi prepa</span>
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </a>
+                <p className="text-sm text-[#D7DEE8] leading-snug">
+                  Pides orientación por WhatsApp
+                  <br className="hidden sm:block" /> en menos de un minuto.
+                </p>
+              </div>
+              <ul className="flex flex-wrap gap-2.5">
+                {['Sin examen de admisión', 'Sin horarios fijos','Certificado expedido por la SEP'].map((t) => (
+                  <li
+                    key={t}
+                    className="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/20 px-4 py-2 text-sm font-bold text-white"
+                  >
+                    <Check className="w-4 h-4 text-[#FFC83D]" strokeWidth={3.5} />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-5 relative">
+              <div aria-hidden="true" className="absolute -top-4 -right-4 w-2/3 h-2/3 rounded-[2rem] bg-[#FFC83D]" />
+              <div aria-hidden="true" className="absolute -bottom-4 -left-4 w-1/3 h-1/3 rounded-[2rem] bg-[#2F6BFF]" />
+              <img
+                src="/img/fcs-educacion-prepa.webp"
+                alt="Estudiantes y asesores conversan alrededor de una mesa con computadoras y cuadernos"
+                width={1376}
+                height={768}
+                fetchPriority="high"
+                className="relative w-full aspect-[16/11] lg:aspect-[4/5] xl:aspect-[5/5] object-cover object-[62%_40%] rounded-[2rem]"
+              />
+              <div className="absolute -bottom-5 right-4 sm:right-6 rounded-2xl bg-white px-4 py-3 shadow-xl flex items-center gap-3">
+                <span className="w-10 h-10 rounded-xl bg-[#2F6BFF] text-white flex items-center justify-center shrink-0">
+                  <BookOpen className="w-5 h-5" />
+                </span>
+                <p className="text-sm font-extrabold text-[#071D3B] leading-tight">
+                  22 módulos
+                  <span className="block text-xs font-semibold text-[#526174]">uno a la vez</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ── 2. CINTA DE NAVEGACIÓN DIRECTA EJECUTIVA E INSTITUCIONAL (RIBBON NAV) ── */}
       <section className="hidden lg:block bg-white/95 backdrop-blur-md border-y border-slate-200/90 shadow-xs sticky top-[68px] lg:top-[72px] z-30 overflow-x-auto no-scrollbar">
@@ -242,7 +293,7 @@ export default function CentroDeAsesoriaPage() {
 
       {/* ── 2B. SECCIÓN: DE LA SECUNDARIA A LA PREPA ─────────── */}
       <section id="secundaria" className="relative overflow-hidden bg-[#FFC83D] text-[#071D3B] py-14 md:py-20 scroll-mt-28">
-        <div aria-hidden="true" className="absolute -top-24 -right-20 w-80 h-80 rounded-full bg-[#FF6B3D]" />
+        <div aria-hidden="true" className="absolute -top-24 -right-20 w-80 h-80 rounded-full bg-white/40" />
         <div aria-hidden="true" className="absolute -bottom-28 -left-16 w-64 h-64 rounded-full bg-[#2F6BFF]" />
         <div className="shell relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -312,7 +363,7 @@ export default function CentroDeAsesoriaPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             {/* Fotografía */}
             <div className="lg:col-span-5 relative">
-              <div aria-hidden="true" className="absolute -bottom-4 -left-4 w-2/3 h-2/3 rounded-[2rem] bg-[#FF6B3D]" />
+              <div aria-hidden="true" className="absolute -bottom-4 -left-4 w-2/3 h-2/3 rounded-[2rem] bg-[#2F6BFF]" />
               <svg aria-hidden="true" viewBox="0 0 120 120" className="absolute -top-7 -right-3 w-24 h-24 z-10">
                 <circle cx="60" cy="60" r="52" fill="#FFC83D" />
                 <path d="M30 66 q10 -18 20 0 t20 0 t20 0" fill="none" stroke="#071D3B" strokeWidth="7" strokeLinecap="round" />
@@ -320,6 +371,8 @@ export default function CentroDeAsesoriaPage() {
               <div className="relative rounded-[2rem] overflow-hidden aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5] bg-[#EEF1F5]">
                 <img
                   src="/img/ruta-prepa-abierta.webp"
+                  srcSet="/img/ruta-prepa-abierta-480.webp 480w, /img/ruta-prepa-abierta.webp 896w"
+                  sizes="(min-width: 1024px) 420px, 92vw"
                   alt="Una joven estudia con cuaderno y libros en una mesa de biblioteca"
                   width={896}
                   height={1200}
@@ -351,13 +404,13 @@ export default function CentroDeAsesoriaPage() {
                   },
                   {
                     icon: Layers,
-                    tone: 'bg-[#FF6B3D] text-[#071D3B]',
+                    tone: 'bg-[#2F6BFF] text-white',
                     title: 'Un módulo a la vez',
                     text: 'Presentas el examen cuando te sientes listo. No pierdes un semestre por una materia.',
                   },
                   {
                     icon: ShieldCheck,
-                    tone: 'bg-[#19C39C] text-[#071D3B]',
+                    tone: 'bg-[#2F6BFF] text-white',
                     title: 'Certificado de la SEP',
                     text: 'Al acreditar los 22 módulos, la SEP te expide tu certificado, válido en todo el país.',
                   },
@@ -390,8 +443,8 @@ export default function CentroDeAsesoriaPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
             {[
               { n: '22', color: '#FFC83D', label: 'módulos en total', note: '21 básicos y 1 de Informática' },
-              { n: '1', color: '#FF6B3D', label: 'módulo a la vez', note: 'En el orden y al ritmo que elijas' },
-              { n: '0', color: '#19C39C', label: 'exámenes de admisión', note: 'Te inscribes cualquier día hábil del año' },
+              { n: '1', color: '#6F9BFF', label: 'módulo a la vez', note: 'En el orden y al ritmo que elijas' },
+              { n: '0', color: '#FFC83D', label: 'exámenes de admisión', note: 'Te inscribes cualquier día hábil del año' },
               { n: '2', color: '#6F9BFF', label: 'pagos, y te decimos cuáles', note: 'Tus exámenes a la SEP y tu asesoría al Centro' },
             ].map((s) => (
               <div key={s.label}>
@@ -411,11 +464,11 @@ export default function CentroDeAsesoriaPage() {
 
 
           {/* Libros digitales de regalo */}
-          <div id="libros" className="relative overflow-hidden mt-12 rounded-3xl bg-[#19C39C] text-[#071D3B] p-6 md:p-8 lg:p-10 scroll-mt-28">
-            <div aria-hidden="true" className="absolute -bottom-16 -right-10 w-56 h-56 rounded-full bg-[#FFC83D]" />
+          <div id="libros" className="relative overflow-hidden mt-12 rounded-3xl bg-[#FFC83D] text-[#071D3B] p-6 md:p-8 lg:p-10 scroll-mt-28">
+            <div aria-hidden="true" className="absolute -bottom-16 -right-10 w-56 h-56 rounded-full bg-white/40" />
             <div className="relative flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
               <svg aria-hidden="true" viewBox="0 0 160 130" className="w-32 md:w-40 shrink-0">
-                <rect x="14" y="26" width="92" height="92" rx="12" fill="#FF6B3D" transform="rotate(-8 60 72)" />
+                <rect x="14" y="26" width="92" height="92" rx="12" fill="#2F6BFF" transform="rotate(-8 60 72)" />
                 <rect x="34" y="18" width="92" height="96" rx="12" fill="#071D3B" />
                 <rect x="46" y="32" width="68" height="52" rx="6" fill="#FFFFFF" />
                 <path d="M56 46h48M56 58h48M56 70h30" stroke="#071D3B" strokeWidth="5" strokeLinecap="round" />
@@ -435,7 +488,7 @@ export default function CentroDeAsesoriaPage() {
                 href="#registro"
                 className="relative inline-flex items-center justify-center gap-2 rounded-xl bg-[#071D3B] px-6 py-4 text-base font-extrabold text-white shrink-0 transition-transform duration-200 hover:-translate-y-0.5 group"
               >
-                <span>Quiero mis libros</span>
+                <span>Quiero empezar mi prepa</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
@@ -463,7 +516,7 @@ export default function CentroDeAsesoriaPage() {
           <div className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200/90 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <span className="text-xs font-bold text-[#071D3B] uppercase tracking-wider block mb-1">
-                Orientación sin costo
+                Plan de estudios
               </span>
               <h3 className="text-base md:text-lg font-extrabold text-slate-900 mb-1">
                 ¿Quieres saber qué temas se ven en cada módulo?
@@ -473,7 +526,7 @@ export default function CentroDeAsesoriaPage() {
               </p>
             </div>
             <a href="#registro" className="btn-primary shrink-0 text-sm">
-              Pedir orientación
+              Quiero orientación
             </a>
           </div>
         </div>
@@ -515,13 +568,13 @@ export default function CentroDeAsesoriaPage() {
                 Tu salón de clases cabe en tu celular
               </h2>
               <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-xl mb-0">
-                Tomas tu asesoría en Google Classroom, la aplicación de clases de Google que quizá ya usaste en la secundaria. Trabajamos con Google for Education y entras desde tu celular o tu computadora. Ahí está todo lo de tu módulo.
+                Si estudias en línea, tomas tu asesoría en Google Classroom, la aplicación de clases de Google que quizá ya usaste en la secundaria. Usamos Google for Education y entras desde tu celular o tu computadora. Ahí está todo lo de tu módulo.
               </p>
 
               <div className="relative flex justify-center mt-10 mb-10">
               <div aria-hidden="true" className="absolute top-6 left-1/2 -translate-x-1/2 w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-[#FFC83D]" />
-              <div aria-hidden="true" className="absolute bottom-2 left-[12%] w-24 h-24 rounded-3xl bg-[#FF6B3D] rotate-12" />
-              <div aria-hidden="true" className="absolute top-2 right-[10%] w-16 h-16 rounded-full bg-[#19C39C]" />
+              <div aria-hidden="true" className="absolute bottom-2 left-[12%] w-24 h-24 rounded-3xl bg-[#2F6BFF] rotate-12" />
+              <div aria-hidden="true" className="absolute top-2 right-[10%] w-16 h-16 rounded-full bg-[#071D3B]" />
 
               <div
                 role="img"
@@ -536,13 +589,13 @@ export default function CentroDeAsesoriaPage() {
                   </div>
                   <div className="p-3 space-y-2.5">
                     <div className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
-                      <span className="w-9 h-9 rounded-xl bg-[#19C39C] flex items-center justify-center shrink-0">
-                        <BookOpen className="w-4 h-4 text-[#071D3B]" />
+                      <span className="w-9 h-9 rounded-xl bg-[#2F6BFF] flex items-center justify-center shrink-0">
+                        <BookOpen className="w-4 h-4 text-white" />
                       </span>
                       <span className="text-xs font-extrabold text-[#071D3B] leading-tight">Libro digital del módulo</span>
                     </div>
                     <div className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
-                      <span className="w-9 h-9 rounded-xl bg-[#7C5CFF] flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-xl bg-[#2F6BFF] flex items-center justify-center shrink-0">
                         <ClipboardCheck className="w-4 h-4 text-white" />
                       </span>
                       <span className="text-xs font-extrabold text-[#071D3B] leading-tight">Examen de práctica</span>
@@ -552,7 +605,7 @@ export default function CentroDeAsesoriaPage() {
                       <p className="text-xs font-semibold text-white leading-snug">Ya revisé tu ejercicio. ¡Vas muy bien!</p>
                     </div>
                     <div className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
-                      <span className="w-9 h-9 rounded-xl bg-[#FF6B3D] flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-xl bg-[#FFC83D] flex items-center justify-center shrink-0">
                         <Bell className="w-4 h-4 text-[#071D3B]" />
                       </span>
                       <span className="text-xs font-extrabold text-[#071D3B] leading-tight">Aviso: fechas de examen</span>
@@ -581,7 +634,7 @@ export default function CentroDeAsesoriaPage() {
                 {[
                   {
                     icon: BookOpen,
-                    tone: 'bg-[#19C39C] text-[#071D3B]',
+                    tone: 'bg-[#2F6BFF] text-white',
                     title: 'Tus libros digitales',
                     text: 'Los abres ahí mismo. No compras ninguno.',
                   },
@@ -593,13 +646,13 @@ export default function CentroDeAsesoriaPage() {
                   },
                   {
                     icon: ClipboardCheck,
-                    tone: 'bg-[#7C5CFF] text-white',
+                    tone: 'bg-[#2F6BFF] text-white',
                     title: 'Ejercicios y exámenes de práctica',
                     text: 'Los resuelves cuando tengas un rato libre.',
                   },
                   {
                     icon: Bell,
-                    tone: 'bg-[#FF6B3D] text-[#071D3B]',
+                    tone: 'bg-[#2F6BFF] text-white',
                     title: 'Avisos y fechas',
                     text: 'Te enteras a tiempo de lo que sigue.',
                   },
@@ -661,7 +714,7 @@ export default function CentroDeAsesoriaPage() {
               </p>
 
               <a href="#registro" className="btn-primary inline-flex items-center justify-center gap-2 group">
-                <span>Quiero entrar a mi clase</span>
+                <span>Quiero orientación</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
 
@@ -679,15 +732,17 @@ export default function CentroDeAsesoriaPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             <div className="lg:col-span-5 flex flex-col">
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.1] text-balance mb-5">
-                Aquí siempre hay alguien a quien preguntarle
+                Aquí tienes a quien preguntarle
               </h2>
               <p className="text-base md:text-lg text-slate-600 leading-relaxed mb-8">
                 Estudiar por tu cuenta se pone difícil cuando te atoras en una duda y no tienes a quién preguntarle. Para eso está el Centro de Asesoría: te escuchamos, te explicamos con paciencia y celebramos contigo cada módulo que acreditas.
               </p>
               <div className="relative lg:flex-1 lg:min-h-[280px]">
-                <div aria-hidden="true" className="absolute -top-3 -right-3 w-1/2 h-1/2 rounded-[2rem] bg-[#19C39C]" />
+                <div aria-hidden="true" className="absolute -top-3 -right-3 w-1/2 h-1/2 rounded-[2rem] bg-[#FFC83D]" />
                 <img
                   src="/img/cta-conversacion.webp"
+                  srcSet="/img/cta-conversacion-640.webp 640w, /img/cta-conversacion.webp 1376w"
+                  sizes="(min-width: 1024px) 520px, 92vw"
                   alt="Dos personas conversan frente a una computadora y un cuaderno de notas"
                   width={1376}
                   height={768}
@@ -696,7 +751,7 @@ export default function CentroDeAsesoriaPage() {
                 />
               </div>
               <a href="#registro" className="btn-primary w-full mt-6 inline-flex items-center justify-center gap-2 group">
-                <span>Quiero que me asesoren</span>
+                <span>Quiero orientación</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
@@ -712,28 +767,28 @@ export default function CentroDeAsesoriaPage() {
                 },
                 {
                   icon: CalendarDays,
-                  color: '#FFC83D',
-                  on: 'text-[#071D3B]',
+                  color: '#2F6BFF',
+                  on: 'text-white',
                   title: 'Plan de estudio a tu medida',
                   desc: 'Armamos contigo un calendario realista, que respete tus turnos de trabajo, tus descansos y el tiempo con tu familia.',
                 },
                 {
                   icon: Lightbulb,
-                  color: '#FF6B3D',
-                  on: 'text-[#071D3B]',
-                  title: 'Docentes que explican con calma',
+                  color: '#2F6BFF',
+                  on: 'text-white',
+                  title: 'Asesores que explican con calma',
                   desc: 'Los temas difíciles se explican las veces que haga falta, con ejemplos de la vida diaria.',
                 },
                 {
                   icon: TrendingUp,
-                  color: '#19C39C',
-                  on: 'text-[#071D3B]',
+                  color: '#2F6BFF',
+                  on: 'text-white',
                   title: 'Alguien pendiente de tu avance',
                   desc: 'Cada cierto tiempo revisamos contigo cómo vas, para que no pierdas el ritmo entre un módulo y otro.',
                 },
                 {
                   icon: ClipboardCheck,
-                  color: '#7C5CFF',
+                  color: '#2F6BFF',
                   on: 'text-white',
                   title: 'Exámenes de práctica',
                   desc: 'Practicas con preguntas en el formato del examen para llegar tranquilo el día que lo presentas.',
@@ -753,17 +808,12 @@ export default function CentroDeAsesoriaPage() {
                     className="group relative overflow-hidden bg-white rounded-3xl p-5 sm:p-6 shadow-[0_6px_0_0_rgba(7,29,59,0.08)] border border-slate-200/90 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_10px_0_0_rgba(7,29,59,0.10)]"
                   >
                     <span
-                      aria-hidden="true"
-                      className="absolute -top-10 -right-10 w-28 h-28 rounded-full opacity-90 transition-transform duration-300 group-hover:scale-125"
-                      style={{ backgroundColor: item.color }}
-                    />
-                    <span
                       className={`relative w-12 h-12 rounded-2xl flex items-center justify-center mb-4 transition-transform duration-200 group-hover:-rotate-6 ${item.on}`}
                       style={{ backgroundColor: item.color }}
                     >
                       <Icon className="w-6 h-6" strokeWidth={2} />
                     </span>
-                    <h3 className="relative text-lg font-extrabold text-[#071D3B] leading-snug mb-1.5 pr-10">
+                    <h3 className="relative text-lg font-extrabold text-[#071D3B] leading-snug mb-1.5">
                       {item.title}
                     </h3>
                     <p className="relative text-sm text-[#526174] leading-relaxed">{item.desc}</p>
@@ -793,7 +843,7 @@ export default function CentroDeAsesoriaPage() {
                 icon: GraduationCap,
                 title: 'Acabo de salir de la secundaria',
                 desc: 'Puedes empezar la prepa de inmediato, sin examen de admisión y sin esperar una convocatoria.',
-                tone: 'bg-[#2F6BFF]',
+                tone: 'bg-[#2459E6]',
                 titleTone: 'text-white',
                 descTone: 'text-white',
                 plate: 'bg-white text-[#2F6BFF]',
@@ -801,7 +851,7 @@ export default function CentroDeAsesoriaPage() {
               {
                 icon: Briefcase,
                 title: 'Trabajo y mi horario cambia',
-                desc: 'Estudias en tus ratos libres y agendas tu asesoría cuando sí puedes, entre semana o en fin de semana.',
+                desc: 'Estudias en tus ratos libres y agendas tu asesoría en el horario que acuerdes con tu asesor.',
                 tone: 'bg-[#FFC83D]',
                 titleTone: 'text-[#071D3B]',
                 descTone: 'text-[#071D3B]',
@@ -811,16 +861,16 @@ export default function CentroDeAsesoriaPage() {
                 icon: Layers,
                 title: 'Dejé la prepa a medias',
                 desc: 'Lo que ya cursaste puede contar. Te orientamos para solicitar la Equivalencia de Estudios.',
-                tone: 'bg-[#19C39C]',
-                titleTone: 'text-[#071D3B]',
-                descTone: 'text-[#071D3B]',
-                plate: 'bg-[#071D3B] text-white',
+                tone: 'bg-[#071D3B]',
+                titleTone: 'text-white',
+                descTone: 'text-white',
+                plate: 'bg-[#FFC83D] text-[#071D3B]',
               },
               {
                 icon: UserCheck,
                 title: 'Tengo hijos o cuido a alguien',
                 desc: 'Avanzas sin horarios fijos: un módulo a la vez, al paso que tu casa te permita.',
-                tone: 'bg-[#FF6B3D]',
+                tone: 'bg-white border border-[#d5dbe0]',
                 titleTone: 'text-[#071D3B]',
                 descTone: 'text-[#071D3B]',
                 plate: 'bg-[#071D3B] text-white',
@@ -843,7 +893,7 @@ export default function CentroDeAsesoriaPage() {
 
           <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
             <a href="#registro" className="btn-primary inline-flex items-center justify-center gap-2 group">
-              <span>Ese soy yo, quiero orientación</span>
+              <span>Quiero orientación</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
             <span className="text-sm font-semibold text-slate-600">¿Tu caso es otro? También te orientamos.</span>
@@ -877,8 +927,8 @@ export default function CentroDeAsesoriaPage() {
                 noteTone: 'text-slate-200',
                 items: [
                   { icon: FileCheck, tile: 'bg-[#FFC83D] text-[#071D3B]', title: 'Te inscribe', note: 'Gratis, cualquier día hábil del año y sin examen de admisión.' },
-                  { icon: BookOpen, tile: 'bg-[#FF6B3D] text-[#071D3B]', title: 'Aplica tus exámenes', note: 'Impresos o por computadora, en sus Centros de Servicios de Preparatoria Abierta.' },
-                  { icon: Layers, tile: 'bg-[#19C39C] text-[#071D3B]', title: 'Registra tus calificaciones', note: 'Y lleva tu historial académico.' },
+                  { icon: BookOpen, tile: 'bg-[#2F6BFF] text-white', title: 'Aplica tus exámenes', note: 'Impresos o por computadora, en sus Centros de Servicios de Preparatoria Abierta.' },
+                  { icon: Layers, tile: 'bg-[#2F6BFF] text-white', title: 'Registra tus calificaciones', note: 'Y lleva tu historial académico.' },
                   { icon: ShieldCheck, tile: 'bg-[#6F9BFF] text-[#071D3B]', title: 'Expide tu certificado', note: 'El de Terminación de Estudios, con validez oficial en todo el país.' },
                 ],
               },
@@ -894,9 +944,9 @@ export default function CentroDeAsesoriaPage() {
                 noteTone: 'text-[#526174]',
                 items: [
                   { icon: HeartHandshake, tile: 'bg-[#2F6BFF] text-white', title: 'Te asesoramos en cada módulo', note: 'En persona o en línea, por Google Classroom.' },
-                  { icon: BookOpen, tile: 'bg-[#FF6B3D] text-[#071D3B]', title: 'Te regalamos tus libros digitales', note: 'No compras ninguno, y te enseñamos a aprovecharlos.' },
-                  { icon: Compass, tile: 'bg-[#19C39C] text-[#071D3B]', title: 'Armamos tu plan de estudio', note: 'Y revisamos contigo cómo vas.' },
-                  { icon: FileCheck, tile: 'bg-[#7C5CFF] text-white', title: 'Te orientamos en tus trámites', note: 'Tus documentos originales siempre se quedan contigo.' },
+                  { icon: BookOpen, tile: 'bg-[#2F6BFF] text-white', title: 'Te regalamos tus libros digitales', note: 'No compras ninguno, y te enseñamos a aprovecharlos.' },
+                  { icon: Compass, tile: 'bg-[#2F6BFF] text-white', title: 'Armamos tu plan de estudio', note: 'Y revisamos contigo cómo vas.' },
+                  { icon: FileCheck, tile: 'bg-[#2F6BFF] text-white', title: 'Te orientamos en tus trámites', note: 'Tus documentos originales siempre se quedan contigo.' },
                 ],
               },
             ].map((c) => (
@@ -935,7 +985,7 @@ export default function CentroDeAsesoriaPage() {
                 </span>
               </div>
               <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                Es lo que pide la SEP para inscribirte en la Ciudad de México. Si te falta alguno, te decimos cómo conseguirlo.
+                Es lo que pide la SEP para inscribirte en la Ciudad de México. En otros estados puede cambiar algún requisito y te confirmamos los de tu sede. Si te falta alguno, te decimos cómo conseguirlo.
               </p>
 
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -949,19 +999,19 @@ export default function CentroDeAsesoriaPage() {
                   },
                   {
                     icon: FileText,
-                    tone: 'bg-[#FF6B3D] text-[#071D3B]',
+                    tone: 'bg-[#2F6BFF] text-white',
                     title: 'Acta de nacimiento',
                     note: '',
                   },
                   {
                     icon: Fingerprint,
-                    tone: 'bg-[#19C39C] text-[#071D3B]',
+                    tone: 'bg-[#2F6BFF] text-white',
                     title: 'CURP',
                     note: 'Que esté vigente.',
                   },
                   {
                     icon: UserCheck,
-                    tone: 'bg-[#7C5CFF] text-white',
+                    tone: 'bg-[#2F6BFF] text-white',
                     title: 'Identificación oficial vigente',
                     note: '¿Aún no cumples 18? Sirve la de tu mamá, papá o tutor.',
                   },
@@ -1026,7 +1076,7 @@ export default function CentroDeAsesoriaPage() {
                   </div>
                 </dl>
                 <p className="text-xs text-slate-500 leading-relaxed mt-3">
-                  Son 22 módulos y cada examen se paga por separado.
+                  Son 22 módulos y cada examen se paga por separado. Con la tarifa de la Ciudad de México, los 22 exámenes suman $2,222.00. En otros estados la tarifa puede cambiar y te confirmamos la de tu sede.
                 </p>
               </div>
 
@@ -1067,7 +1117,7 @@ export default function CentroDeAsesoriaPage() {
           </div>
 
           {/* Un extra: seguro facultativo del IMSS */}
-          <div id="seguro-imss" className="relative mt-8 rounded-3xl bg-[#19C39C] p-6 sm:p-8 overflow-hidden scroll-mt-28">
+          <div id="seguro-imss" className="relative mt-8 rounded-3xl bg-[#DCE7FF] p-6 sm:p-8 overflow-hidden scroll-mt-28">
             <div aria-hidden="true" className="absolute -top-16 -right-12 w-44 h-44 rounded-full bg-[#071D3B]/10" />
             <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               <div className="lg:col-span-5">
@@ -1154,12 +1204,12 @@ export default function CentroDeAsesoriaPage() {
                     note: 'Tu certificado parcial o tus boletas oficiales.',
                   },
                   {
-                    tone: 'bg-[#FF6B3D] text-[#071D3B]',
+                    tone: 'bg-[#2F6BFF] text-white',
                     title: 'Pides la equivalencia',
                     note: 'Ante la Dirección General del Bachillerato.',
                   },
                   {
-                    tone: 'bg-[#19C39C] text-[#071D3B]',
+                    tone: 'bg-[#2F6BFF] text-white',
                     title: 'Te inscribes',
                     note: 'A la Preparatoria Abierta, ya con tu resolución.',
                   },
@@ -1176,7 +1226,7 @@ export default function CentroDeAsesoriaPage() {
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <a href="#registro" className="btn-primary inline-flex items-center justify-center gap-2 group">
-                  <span>Preguntar por mis documentos</span>
+                  <span>Quiero orientación</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </a>
                 <span className="text-sm font-semibold text-slate-600">Te ayudamos a preparar la solicitud.</span>
@@ -1196,7 +1246,7 @@ export default function CentroDeAsesoriaPage() {
               <ul className="space-y-2.5 mb-6">
                 {[
                   'Te ayudamos a armar bien tu expediente, para que presentes completo todo lo que ya acreditaste.',
-                  'Te acompañamos hasta el día en que la SEP te expide tu Certificado de Terminación de Estudios.',
+                  'Te acompañamos durante todo tu avance, módulo por módulo.',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3 rounded-2xl bg-white/10 p-3.5">
                     <span className="w-7 h-7 rounded-lg bg-[#19C39C] flex items-center justify-center shrink-0">
@@ -1241,8 +1291,8 @@ export default function CentroDeAsesoriaPage() {
               <ol className="hidden lg:block space-y-4">
                 {[
                   { color: '#2F6BFF', on: 'text-white', text: 'Nos dices en qué punto estás y cómo te queda mejor la asesoría.' },
-                  { color: '#FF6B3D', on: 'text-[#071D3B]', text: 'Se abre WhatsApp con tu mensaje ya escrito y tú lo envías.' },
-                  { color: '#19C39C', on: 'text-[#071D3B]', text: 'Un asesor del Centro te responde y revisan tu caso juntos.' },
+                  { color: '#FFC83D', on: 'text-[#071D3B]', text: 'Se abre WhatsApp con tu mensaje ya escrito y tú lo envías.' },
+                  { color: '#2F6BFF', on: 'text-white', text: 'Un asesor del Centro te responde y revisan tu caso juntos.' },
                 ].map((item, idx) => (
                   <li key={item.text} className="flex items-start gap-4">
                     <span
@@ -1283,7 +1333,7 @@ export default function CentroDeAsesoriaPage() {
         <div className="shell">
           <div className="relative overflow-hidden rounded-[2rem] md:rounded-[2.5rem] bg-[#071D3B]">
             <div aria-hidden="true" className="absolute -top-28 -left-24 w-56 h-56 rounded-full bg-[#2F6BFF]" />
-            <div aria-hidden="true" className="hidden lg:block absolute -bottom-28 left-[52%] w-48 h-48 rounded-full bg-[#FF6B3D]" />
+            <div aria-hidden="true" className="hidden lg:block absolute -bottom-28 left-[52%] w-48 h-48 rounded-full bg-[#FFC83D]" />
 
             <div className="relative grid grid-cols-1 lg:grid-cols-12 items-stretch">
               <div className="lg:col-span-7 p-7 sm:p-10 lg:p-14 xl:p-16">
@@ -1328,6 +1378,8 @@ export default function CentroDeAsesoriaPage() {
               <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[340px] lg:min-h-0 p-4 pt-0 lg:p-5 lg:pl-0">
                 <img
                   src="/img/cta-conversacion.webp"
+                  srcSet="/img/cta-conversacion-640.webp 640w, /img/cta-conversacion.webp 1376w"
+                  sizes="(min-width: 1024px) 520px, 92vw"
                   alt="Dos personas conversan sonrientes frente a una computadora y un cuaderno de notas"
                   width={1376}
                   height={768}
