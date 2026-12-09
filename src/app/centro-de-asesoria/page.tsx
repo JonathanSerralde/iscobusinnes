@@ -29,6 +29,7 @@ import {
 import { PreRegistrationForm } from './pre-registration-form';
 import { FaqSection, type FaqItem } from './faq-section';
 import { PlanModularMap } from './plan-modular-map';
+import { MobileMore, MobileReveal } from './mobile-more';
 import { StudyJourney, ReadingProgress, MobileCta } from './study-journey';
 import { Nunito } from 'next/font/google';
 
@@ -292,7 +293,7 @@ export default function CentroDeAsesoriaPage() {
       <ReadingProgress />
       <MobileCta />
       {/* ── 1. HERO CENTRO DE ASESORÍA ──────────────────────── */}
-      <section className="relative overflow-hidden bg-[#071D3B] flex flex-col justify-center min-h-[calc(100vh-64px)] md:min-h-[calc(100vh-92px)] lg:min-h-[calc(100vh-176px)] py-12 md:py-14">
+      <section className="relative overflow-hidden bg-[#071D3B] flex flex-col justify-center min-h-[min(calc(100vh-64px),900px)] md:min-h-[min(calc(100vh-92px),900px)] lg:min-h-[min(calc(100vh-176px),900px)] py-8 sm:py-12 md:py-14">
         <style>{`
           @keyframes ca-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -12px, 0); } }
           @keyframes ca-float-alt { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(0, 10px, 0) rotate(2deg); } }
@@ -300,6 +301,33 @@ export default function CentroDeAsesoriaPage() {
           .ca-float-slow { animation: ca-float 9s ease-in-out infinite; will-change: transform; }
           .ca-float-alt { animation: ca-float-alt 7s ease-in-out infinite; will-change: transform; }
           .ca-float-card { animation: ca-float 4.5s ease-in-out -1.5s infinite; will-change: transform; }
+          /* ── Celular: menos aire, letra un poco menor y tarjetas que se deslizan de lado ── */
+          @media (max-width: 639px) {
+            .ca-theme .section-padding { padding-block: 44px; }
+            .ca-theme h2:not(.sr-only) { font-size: 1.625rem; line-height: 1.15; }
+            .ca-theme p.text-base { font-size: 0.9375rem; }
+            .ca-swipe {
+              display: flex !important;
+              overflow-x: auto;
+              scroll-snap-type: x mandatory;
+              scroll-padding-inline: 24px;
+              margin-inline: -24px;
+              padding-inline: 24px;
+              padding-bottom: 10px;
+              scrollbar-width: none;
+              -webkit-overflow-scrolling: touch;
+            }
+            .ca-swipe::-webkit-scrollbar { display: none; }
+            .ca-swipe > * { flex: 0 0 84%; scroll-snap-align: start; }
+            .ca-clamp .ca-swipe, .ca-theme .rounded-3xl .ca-swipe { margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
+            .ca-theme h3.text-2xl { font-size: 1.3125rem; }
+            .ca-clamp {
+              max-height: var(--ca-clamp);
+              overflow: hidden;
+              -webkit-mask-image: linear-gradient(#000 72%, transparent);
+              mask-image: linear-gradient(#000 72%, transparent);
+            }
+          }
           @media (prefers-reduced-motion: reduce) {
             .ca-float, .ca-float-slow, .ca-float-alt, .ca-float-card { animation: none; }
           }
@@ -307,18 +335,18 @@ export default function CentroDeAsesoriaPage() {
         <div aria-hidden="true" className="ca-float-slow absolute -top-24 -left-24 w-44 h-44 lg:-top-32 lg:-left-28 lg:w-80 lg:h-80 rounded-full bg-[#2F6BFF]" />
         <div aria-hidden="true" className="ca-float-alt hidden lg:block absolute -bottom-24 right-[38%] w-44 h-44 rounded-full bg-[#FFC83D]" />
         <div className="shell relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7">
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold !text-white tracking-tight leading-[1.08] text-balance mb-5">
+              <h1 className="text-[2rem] sm:text-5xl lg:text-[3.5rem] font-extrabold !text-white tracking-tight leading-[1.08] text-balance mb-3 sm:mb-5">
                 Estudia tu Preparatoria Abierta a tu ritmo. Te acompañamos módulo por módulo.
               </h1>
-              <p id="ca-resumen" className="text-base md:text-lg text-[#D7DEE8] leading-relaxed max-w-xl mb-7">
+              <p id="ca-resumen" className="text-base md:text-lg text-[#D7DEE8] leading-relaxed max-w-xl mb-5 sm:mb-7">
                 Asesoría para estudiar la Preparatoria Abierta de la SEP, en persona o en línea.
               </p>
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 mb-8">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-5 mb-5 sm:mb-8">
                 <a
                   href="#registro"
-                  className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFC83D] px-6 py-4 text-base font-extrabold text-[#071D3B] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
+                  className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFC83D] px-6 py-3.5 sm:py-4 text-base font-extrabold text-[#071D3B] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
                 >
                   <span>Quiero empezar mi prepa</span>
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -328,11 +356,11 @@ export default function CentroDeAsesoriaPage() {
                   <br className="hidden sm:block" /> en menos de un minuto.
                 </p>
               </div>
-              <ul className="flex flex-wrap gap-2.5">
+              <ul className="flex flex-wrap gap-2 sm:gap-2.5">
                 {['Sin examen de admisión', 'Sin horarios fijos','Certificado expedido por la SEP'].map((t) => (
                   <li
                     key={t}
-                    className="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/20 px-4 py-2 text-sm font-bold text-white"
+                    className="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/20 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-bold text-white"
                   >
                     <Check className="w-4 h-4 text-[#FFC83D]" strokeWidth={3.5} />
                     {t}
@@ -352,9 +380,9 @@ export default function CentroDeAsesoriaPage() {
                 width={1376}
                 height={768}
                 fetchPriority="high"
-                className="ca-float relative w-full aspect-[16/11] lg:aspect-[4/5] xl:aspect-[5/5] object-cover object-[62%_40%] rounded-[2rem]"
+                className="ca-float relative w-full aspect-[16/9] sm:aspect-[16/11] lg:aspect-[4/5] xl:aspect-[5/5] object-cover object-[62%_40%] rounded-[2rem]"
               />
-              <div className="ca-float-card absolute -bottom-5 right-4 sm:right-6 rounded-2xl bg-white px-4 py-3 shadow-xl flex items-center gap-3">
+              <div className="ca-float-card absolute -bottom-5 right-4 sm:right-6 rounded-2xl bg-white px-4 py-3 shadow-xl hidden sm:flex items-center gap-3">
                 <span className="w-10 h-10 rounded-xl bg-[#2F6BFF] text-white flex items-center justify-center shrink-0">
                   <BookOpen className="w-5 h-5" />
                 </span>
@@ -401,23 +429,23 @@ export default function CentroDeAsesoriaPage() {
       </section>
 
       {/* ── 2B. SECCIÓN: DE LA SECUNDARIA A LA PREPA ─────────── */}
-      <section id="secundaria" className="relative overflow-hidden bg-[#FFC83D] text-[#071D3B] py-14 md:py-20 scroll-mt-28">
+      <section id="secundaria" className="relative overflow-hidden bg-[#FFC83D] text-[#071D3B] py-10 sm:py-14 md:py-20 scroll-mt-28">
         <div aria-hidden="true" className="absolute -top-24 -right-20 w-80 h-80 rounded-full bg-white/40" />
         <div aria-hidden="true" className="absolute -bottom-28 -left-16 w-64 h-64 rounded-full bg-[#2F6BFF]" />
         <div className="shell relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7">
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#071D3B] tracking-tight leading-[1.02] text-balance mb-5">
                 ¿Ya saliste de la secundaria? Sigue directo con tu prepa.
               </h2>
-              <p className="text-base md:text-xl font-semibold text-[#071D3B] leading-relaxed max-w-xl mb-7">
+              <p className="text-base md:text-xl font-semibold text-[#071D3B] leading-relaxed max-w-xl mb-5 sm:mb-7">
                 Con tu certificado de secundaria en la mano ya puedes inscribirte a la Preparatoria Abierta de la SEP. No haces examen de admisión ni esperas a que abra una convocatoria.
               </p>
-              <ul className="flex flex-wrap gap-2.5 mb-8">
-                {['Sin examen de admisión', 'Te inscribes cualquier día hábil', 'Sin edad mínima'].map((t) => (
+              <ul className="flex flex-wrap gap-2 sm:gap-2.5 mb-6 sm:mb-8">
+                {['Sin examen de admisión', 'Te inscribes cualquier día hábil', 'Sin edad mínima'].map((t, i) => (
                   <li
                     key={t}
-                    className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-[#071D3B]"
+                    className={`${i === 0 ? 'hidden sm:inline-flex' : 'inline-flex'} items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-extrabold text-[#071D3B]`}
                   >
                     <Check className="w-4 h-4 text-[#19C39C]" strokeWidth={3.5} />
                     {t}
@@ -435,30 +463,30 @@ export default function CentroDeAsesoriaPage() {
 
             {/* Ilustración: del certificado de secundaria a la prepa */}
             <div className="lg:col-span-5">
-              <div className="relative max-w-sm mx-auto lg:ml-auto lg:mr-0 pb-4">
-                <div className="bg-white rounded-3xl p-6 shadow-xl -rotate-3 transition-transform duration-300 hover:rotate-0">
-                  <div className="flex items-center justify-between mb-4">
+              <div className="relative max-w-[290px] sm:max-w-sm mx-auto lg:ml-auto lg:mr-0 pb-2 sm:pb-4">
+                <div className="bg-white rounded-3xl p-4 sm:p-6 shadow-xl -rotate-3 transition-transform duration-300 hover:rotate-0">
+                  <div className="flex items-center justify-between mb-2 sm:mb-4">
                     <span className="text-xs font-extrabold text-[#526174]">Paso cumplido</span>
                     <span className="w-9 h-9 rounded-full bg-[#19C39C] flex items-center justify-center">
                       <Check className="w-5 h-5 text-[#071D3B]" strokeWidth={3.5} />
                     </span>
                   </div>
-                  <p className="text-2xl font-extrabold text-[#071D3B] leading-tight">Certificado de secundaria</p>
-                  <div aria-hidden="true" className="mt-4 space-y-2">
+                  <p className="text-lg sm:text-2xl font-extrabold text-[#071D3B] leading-tight">Certificado de secundaria</p>
+                  <div aria-hidden="true" className="hidden sm:block mt-4 space-y-2">
                     <div className="h-2 rounded-full bg-[#EEF1F5]" />
                     <div className="h-2 w-2/3 rounded-full bg-[#EEF1F5]" />
                   </div>
                 </div>
 
-                <svg aria-hidden="true" viewBox="0 0 60 70" className="w-12 h-14 mx-auto -my-1 relative z-10">
+                <svg aria-hidden="true" viewBox="0 0 60 70" className="w-9 h-10 sm:w-12 sm:h-14 mx-auto -my-1 relative z-10">
                   <path d="M30 4 C 8 22, 52 34, 30 56" fill="none" stroke="#071D3B" strokeWidth="6" strokeLinecap="round" strokeDasharray="1 12" />
                   <path d="M18 50 L30 64 L44 52" fill="none" stroke="#071D3B" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
 
-                <div className="bg-[#071D3B] rounded-3xl p-6 shadow-xl rotate-2 transition-transform duration-300 hover:rotate-0">
+                <div className="bg-[#071D3B] rounded-3xl p-4 sm:p-6 shadow-xl rotate-2 transition-transform duration-300 hover:rotate-0">
                   <span className="text-xs font-extrabold text-[#FFC83D]">Lo que sigue</span>
-                  <p className="text-2xl font-extrabold text-white leading-tight mt-2">Tu Preparatoria Abierta</p>
-                  <p className="text-sm font-semibold text-slate-200 mt-2">22 módulos, uno a la vez y a tu ritmo.</p>
+                  <p className="text-lg sm:text-2xl font-extrabold text-white leading-tight mt-1 sm:mt-2">Tu Preparatoria Abierta</p>
+                  <p className="hidden sm:block text-sm font-semibold text-slate-200 mt-2">22 módulos, uno a la vez y a tu ritmo.</p>
                 </div>
               </div>
             </div>
@@ -473,11 +501,11 @@ export default function CentroDeAsesoriaPage() {
             {/* Fotografía */}
             <div className="lg:col-span-5 relative">
               <div aria-hidden="true" className="absolute -bottom-4 -left-4 w-2/3 h-2/3 rounded-[2rem] bg-[#2F6BFF]" />
-              <svg aria-hidden="true" viewBox="0 0 120 120" className="absolute -top-7 -right-3 w-24 h-24 z-10">
+              <svg aria-hidden="true" viewBox="0 0 120 120" className="absolute -top-5 -right-2 w-16 h-16 sm:-top-7 sm:-right-3 sm:w-24 sm:h-24 z-10">
                 <circle cx="60" cy="60" r="52" fill="#FFC83D" />
                 <path d="M30 66 q10 -18 20 0 t20 0 t20 0" fill="none" stroke="#071D3B" strokeWidth="7" strokeLinecap="round" />
               </svg>
-              <div className="relative rounded-[2rem] overflow-hidden aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5] bg-[#EEF1F5]">
+              <div className="relative rounded-[2rem] overflow-hidden aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/5] bg-[#EEF1F5]">
                 <img
                   src="/img/ruta-prepa-abierta.webp"
                   srcSet="/img/ruta-prepa-abierta-480.webp 480w, /img/ruta-prepa-abierta.webp 896w"
@@ -489,7 +517,7 @@ export default function CentroDeAsesoriaPage() {
                   className="absolute inset-0 w-full h-full object-cover object-[60%_35%]"
                 />
               </div>
-              <p className="absolute bottom-5 right-5 left-5 sm:left-auto sm:max-w-[260px] bg-white rounded-2xl px-4 py-3 text-sm font-bold text-[#071D3B] shadow-lg leading-snug">
+              <p className="absolute bottom-3 right-3 left-3 sm:bottom-5 sm:right-5 sm:left-auto sm:max-w-[260px] bg-white rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-[13px] sm:text-sm font-bold text-[#071D3B] shadow-lg leading-snug">
                 Estudias donde puedas: en casa, en el camión o en tu descanso.
               </p>
             </div>
@@ -502,11 +530,11 @@ export default function CentroDeAsesoriaPage() {
               <p id="ca-definicion" className="text-base md:text-lg font-bold text-[#071D3B] leading-relaxed max-w-xl mb-4">
                 La Preparatoria Abierta es un servicio de la SEP para estudiar la preparatoria sin clases diarias ni horarios fijos. Son 22 módulos y presentas un examen por módulo, uno a la vez.
               </p>
-              <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-xl mb-8">
+              <p className="hidden sm:block text-base md:text-lg text-slate-600 leading-relaxed max-w-xl mb-8">
                 Si trabajas, cuidas a alguien o simplemente aprendes mejor a tu paso, la Preparatoria Abierta está hecha para ti. En el Centro de Asesoría Ibérica te explicamos lo que no entiendas y te ayudamos a no soltar el ritmo.
               </p>
 
-              <ul className="space-y-3">
+              <ul className="space-y-2.5 sm:space-y-3">
                 {[
                   {
                     icon: Clock,
@@ -531,13 +559,13 @@ export default function CentroDeAsesoriaPage() {
                   return (
                     <li
                       key={r.title}
-                      className="flex items-start gap-4 rounded-2xl bg-[#F8F7F4] p-4 sm:p-5"
+                      className={`${r.title === 'Un módulo a la vez' ? 'hidden sm:flex' : 'flex'} items-start gap-3 sm:gap-4 rounded-2xl bg-[#F8F7F4] p-3.5 sm:p-5`}
                     >
-                      <span className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${r.tone}`}>
-                        <Icon className="w-6 h-6" strokeWidth={2} />
+                      <span className={`w-10 h-10 rounded-xl sm:w-12 sm:h-12 sm:rounded-2xl flex items-center justify-center shrink-0 ${r.tone}`}>
+                        <Icon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2} />
                       </span>
                       <span>
-                        <strong className="block text-lg font-extrabold text-slate-900 leading-snug">{r.title}</strong>
+                        <strong className="block text-base sm:text-lg font-extrabold text-slate-900 leading-snug">{r.title}</strong>
                         <span className="block text-sm text-slate-600 leading-relaxed mt-0.5">{r.text}</span>
                       </span>
                     </li>
@@ -550,10 +578,10 @@ export default function CentroDeAsesoriaPage() {
       </section>
 
       {/* ── 4. SECCIÓN: INDICADORES CLAVE (PATRÓN 4 DATA STRIP) ── */}
-      <section id="indicadores" className="py-14 md:py-20 bg-[#071D3B] text-white scroll-mt-28">
+      <section id="indicadores" className="py-10 sm:py-14 md:py-20 bg-[#071D3B] text-white scroll-mt-28">
         <div className="shell">
           <h2 className="sr-only">La Preparatoria Abierta en cifras</h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+          <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
             {[
               { n: '22', color: '#FFC83D', label: 'módulos en total', note: '21 básicos y 1 de Informática' },
               { n: '1', color: '#6F9BFF', label: 'módulo a la vez', note: 'En el orden y al ritmo que elijas' },
@@ -562,7 +590,7 @@ export default function CentroDeAsesoriaPage() {
             ].map((s) => (
               <div key={s.label}>
                 <div
-                  className="text-6xl md:text-8xl font-extrabold tracking-tight leading-none mb-3 tabular-nums"
+                  className="text-5xl sm:text-6xl md:text-8xl font-extrabold tracking-tight leading-none mb-2 sm:mb-3 tabular-nums"
                   style={{ color: s.color }}
                 >
                   {s.n}
@@ -570,17 +598,17 @@ export default function CentroDeAsesoriaPage() {
                 <strong className="text-base md:text-lg font-extrabold text-white block leading-snug">
                   {s.label}
                 </strong>
-                <div className="text-sm text-slate-300 mt-1">{s.note}</div>
+                <div className="text-[13px] sm:text-sm text-slate-300 mt-1 leading-snug">{s.note}</div>
               </div>
             ))}
           </div>
 
 
           {/* Libros digitales de regalo */}
-          <div id="libros" className="relative overflow-hidden mt-12 rounded-3xl bg-[#FFC83D] text-[#071D3B] p-6 md:p-8 lg:p-10 scroll-mt-28">
+          <div id="libros" className="relative overflow-hidden sm:mt-12 rounded-3xl bg-[#FFC83D] text-[#071D3B] p-5 sm:p-6 md:p-8 lg:p-10 scroll-mt-28">
             <div aria-hidden="true" className="absolute -bottom-16 -right-10 w-56 h-56 rounded-full bg-white/40" />
-            <div className="relative flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
-              <svg aria-hidden="true" viewBox="0 0 160 130" className="w-32 md:w-40 shrink-0">
+            <div className="relative flex flex-col md:flex-row md:items-center gap-3 sm:gap-6 md:gap-10">
+              <svg aria-hidden="true" viewBox="0 0 160 130" className="w-20 sm:w-32 md:w-40 shrink-0">
                 <rect x="14" y="26" width="92" height="92" rx="12" fill="#2F6BFF" transform="rotate(-8 60 72)" />
                 <rect x="34" y="18" width="92" height="96" rx="12" fill="#071D3B" />
                 <rect x="46" y="32" width="68" height="52" rx="6" fill="#FFFFFF" />
@@ -616,13 +644,15 @@ export default function CentroDeAsesoriaPage() {
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
               Los 22 módulos, de un vistazo
             </h2>
-            <p className="text-sm md:text-base text-slate-600 leading-relaxed">
+            <p className="hidden sm:block text-sm md:text-base text-slate-600 leading-relaxed">
               El plan se recorre en cinco niveles. Cada módulo combina uno o varios campos disciplinares, y el último, Informática, te prepara para el trabajo. Presentas uno a la vez. Toca un campo para ver en qué módulos aparece.
             </p>
           </div>
 
           <div className="mb-10">
-            <PlanModularMap />
+            <MobileMore height={560} label="Ver los 22 módulos">
+              <PlanModularMap />
+            </MobileMore>
           </div>
 
           {/* Banner de Consulta Curricular */}
@@ -674,7 +704,7 @@ export default function CentroDeAsesoriaPage() {
       {/* ── 6B. SECCIÓN: PLATAFORMA (GOOGLE CLASSROOM) ───────── */}
       <section id="plataforma" className="section-padding bg-white border-b border-slate-200/80 scroll-mt-28 overflow-hidden">
         <div className="shell">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-12 lg:gap-14 items-start">
             {/* Ilustración: la clase en el celular */}
             <div className="lg:col-span-5">
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.1] text-balance mb-5">
@@ -684,15 +714,15 @@ export default function CentroDeAsesoriaPage() {
                 Si estudias en línea, tomas tu asesoría en Google Classroom, la aplicación de clases de Google que quizá ya usaste en la secundaria. Usamos Google for Education y entras desde tu celular o tu computadora. Ahí está todo lo de tu módulo.
               </p>
 
-              <div className="relative flex justify-center mt-10 mb-10">
-              <div aria-hidden="true" className="absolute top-6 left-1/2 -translate-x-1/2 w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-[#FFC83D]" />
+              <div className="relative flex justify-center mt-0 mb-0 sm:mt-10 sm:mb-10">
+              <div aria-hidden="true" className="absolute top-6 left-1/2 -translate-x-1/2 w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-[#FFC83D]" />
               <div aria-hidden="true" className="absolute bottom-2 left-[12%] w-24 h-24 rounded-3xl bg-[#2F6BFF] rotate-12" />
               <div aria-hidden="true" className="absolute top-2 right-[10%] w-16 h-16 rounded-full bg-[#071D3B]" />
 
               <div
                 role="img"
                 aria-label="Ilustración de un celular con la clase del Centro: libros, ejercicios y mensajes del asesor"
-                className="relative w-[250px] sm:w-[270px] rounded-[2.5rem] bg-[#071D3B] p-3 shadow-2xl rotate-[-4deg] transition-transform duration-500 hover:rotate-0"
+                className="relative w-[250px] sm:w-[270px] scale-[0.78] -my-10 sm:my-0 sm:scale-100 rounded-[2.5rem] bg-[#071D3B] p-3 shadow-2xl rotate-[-4deg] transition-transform duration-500 hover:rotate-0"
               >
                 <div aria-hidden="true" className="rounded-[2rem] bg-[#F8F7F4] overflow-hidden">
                   <div className="bg-[#2F6BFF] px-4 pt-6 pb-5">
@@ -729,13 +759,13 @@ export default function CentroDeAsesoriaPage() {
               </div>
 
               <ul aria-label="Plataformas que usamos" className="flex flex-wrap justify-center lg:justify-start gap-3">
-                <li className="inline-flex items-center gap-3 rounded-2xl bg-white border border-[#d5dbe0] px-4 py-3 shadow-[0_3px_0_0_rgba(7,29,59,0.08)]">
-                  <img src="/img/logos/google-classroom.svg" alt="" width={32} height={32} className="w-8 h-8" loading="lazy" />
-                  <span className="text-base font-bold text-[#3c4043] leading-none">Google Classroom</span>
+                <li className="inline-flex items-center gap-3 rounded-2xl bg-white border border-[#d5dbe0] px-3 py-2 sm:px-4 sm:py-3 shadow-[0_3px_0_0_rgba(7,29,59,0.08)]">
+                  <img src="/img/logos/google-classroom.svg" alt="" width={32} height={32} className="w-6 h-6 sm:w-8 sm:h-8" loading="lazy" />
+                  <span className="text-sm sm:text-base font-bold text-[#3c4043] leading-none">Google Classroom</span>
                 </li>
-                <li className="inline-flex items-center gap-2 rounded-2xl bg-white border border-[#d5dbe0] px-4 py-3 shadow-[0_3px_0_0_rgba(7,29,59,0.08)]">
-                  <img src="/img/logos/google.svg" alt="Google" width={74} height={24} className="h-6 w-auto" loading="lazy" />
-                  <span className="text-base font-semibold text-[#5f6368] leading-none translate-y-[1px]">for Education</span>
+                <li className="inline-flex items-center gap-2 rounded-2xl bg-white border border-[#d5dbe0] px-3 py-2 sm:px-4 sm:py-3 shadow-[0_3px_0_0_rgba(7,29,59,0.08)]">
+                  <img src="/img/logos/google.svg" alt="Google" width={74} height={24} className="h-5 sm:h-6 w-auto" loading="lazy" />
+                  <span className="text-sm sm:text-base font-semibold text-[#5f6368] leading-none translate-y-[1px]">for Education</span>
                 </li>
               </ul>
             </div>
@@ -743,7 +773,7 @@ export default function CentroDeAsesoriaPage() {
             {/* Mensaje */}
             <div className="lg:col-span-7">
 
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+              <ul className="ca-swipe grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 {[
                   {
                     icon: BookOpen,
@@ -799,7 +829,7 @@ export default function CentroDeAsesoriaPage() {
                 </div>
 
                 <p className="text-sm font-extrabold text-[#FFC83D] mt-5 mb-3">Con esa misma cuenta también tienes</p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <ul className="ca-swipe grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {[
                     { icon: Video, name: 'Google Meet', use: 'Asesorías por videollamada.' },
                     { icon: FolderOpen, name: 'Google Drive', use: 'Tus archivos guardados en un solo lugar.' },
@@ -869,7 +899,7 @@ export default function CentroDeAsesoriaPage() {
               </a>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="ca-swipe lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 {
                   icon: MessageCircle,
@@ -950,7 +980,7 @@ export default function CentroDeAsesoriaPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="ca-swipe grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               {
                 icon: GraduationCap,
@@ -1017,7 +1047,7 @@ export default function CentroDeAsesoriaPage() {
       {/* ── 9. SECCIÓN: QUÉ HACE LA SEP Y QUÉ HACE EL CENTRO ──── */}
       <section id="tramites" className="section-padding bg-[#F8F7F4] border-b border-slate-200/80 scroll-mt-28">
         <div className="shell">
-          <div className="max-w-3xl mb-12">
+          <div className="max-w-3xl mb-7 sm:mb-12">
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
               Qué hace la SEP y qué hacemos nosotros
             </h2>
@@ -1026,7 +1056,7 @@ export default function CentroDeAsesoriaPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <div className="ca-swipe grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
             {[
               {
                 key: 'sep',
@@ -1063,7 +1093,7 @@ export default function CentroDeAsesoriaPage() {
                 ],
               },
             ].map((c) => (
-              <div key={c.key} className={`rounded-3xl p-6 md:p-8 shadow-xs ${c.card}`}>
+              <div key={c.key} className={`rounded-3xl p-5 sm:p-6 md:p-8 shadow-xs ${c.card}`}>
                 <span className={`inline-block rounded-full px-3 py-1 text-xs font-extrabold mb-3 ${c.tagTone}`}>{c.tag}</span>
                 <h3 className={`text-2xl md:text-3xl font-extrabold tracking-tight leading-tight mb-5 ${c.titleTone}`}>{c.title}</h3>
                 <ul className="space-y-2.5">
@@ -1088,7 +1118,7 @@ export default function CentroDeAsesoriaPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Documentos de inscripción */}
-            <div className="lg:col-span-7 bg-white rounded-3xl p-6 md:p-8 border border-slate-200/90 shadow-2xs">
+            <div id="ca-documentos" className="ca-clamp [--ca-clamp:300px] lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 md:p-8 border border-slate-200/90 shadow-2xs">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
                 <h3 className="text-xl md:text-2xl font-extrabold text-slate-900 leading-tight">
                   ¿Qué documentos necesito para inscribirme?
@@ -1101,7 +1131,7 @@ export default function CentroDeAsesoriaPage() {
                 Es lo que pide la SEP para inscribirte en la Ciudad de México. En otros estados puede cambiar algún requisito y te confirmamos los de tu sede. Si te falta alguno, te decimos cómo conseguirlo.
               </p>
 
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <ul className="ca-swipe grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
                   {
                     icon: GraduationCap,
@@ -1160,9 +1190,10 @@ export default function CentroDeAsesoriaPage() {
                 </p>
               </div>
             </div>
+            <MobileReveal target="ca-documentos" label="Ver los documentos" className="-mt-3" />
 
             {/* Costos: separados por a quién se le paga */}
-            <div className="lg:col-span-5 bg-[#EEF1F5] rounded-3xl p-6 md:p-8 border border-[#d5dbe0]">
+            <div id="ca-costos" className="ca-clamp [--ca-clamp:300px] lg:col-span-5 bg-[#EEF1F5] rounded-3xl p-5 sm:p-6 md:p-8 border border-[#d5dbe0]">
               <h3 className="text-xl md:text-2xl font-extrabold text-slate-900 leading-tight mb-2">¿Cuánto cuesta la Preparatoria Abierta?</h3>
               <p className="text-sm text-slate-600 leading-relaxed mb-5">
                 Son dos pagos distintos y no se mezclan: uno es de la SEP y el otro es del Centro.
@@ -1227,10 +1258,11 @@ export default function CentroDeAsesoriaPage() {
                 .
               </p>
             </div>
+            <MobileReveal target="ca-costos" label="Ver cuánto cuesta" className="-mt-3" />
           </div>
 
           {/* Un extra: seguro facultativo del IMSS */}
-          <div id="seguro-imss" className="relative mt-8 rounded-3xl bg-[#DCE7FF] p-6 sm:p-8 overflow-hidden scroll-mt-28">
+          <div id="seguro-imss" className="ca-clamp [--ca-clamp:250px] relative mt-8 rounded-3xl bg-[#DCE7FF] p-5 sm:p-8 overflow-hidden scroll-mt-28">
             <div aria-hidden="true" className="absolute -top-16 -right-12 w-44 h-44 rounded-full bg-[#071D3B]/10" />
             <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               <div className="lg:col-span-5">
@@ -1251,7 +1283,7 @@ export default function CentroDeAsesoriaPage() {
               </div>
 
               <div className="lg:col-span-7">
-                <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <ol className="ca-swipe grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[
                     { n: '1', title: 'Saca tu Número de Seguridad Social', text: 'Se tramita en la página del IMSS con tu CURP.' },
                     { n: '2', title: 'Ten tu matrícula a la mano', text: 'Y tu credencial de Preparatoria Abierta o una identificación oficial vigente.' },
@@ -1279,8 +1311,9 @@ export default function CentroDeAsesoriaPage() {
               </div>
             </div>
           </div>
+          <MobileReveal target="seguro-imss" label="Ver cómo pedir el seguro" className="mt-3" />
 
-          <p className="mt-8 text-sm font-bold text-[#071D3B] bg-white border border-slate-200/90 border-l-4 border-l-[#C9A33B] rounded-xl px-5 py-4">
+          <p className="mt-6 sm:mt-8 text-sm font-bold text-[#071D3B] bg-white border border-slate-200/90 border-l-4 border-l-[#C9A33B] rounded-xl px-5 py-4">
             La inscripción, la acreditación y la certificación son responsabilidad exclusiva de la Secretaría de Educación Pública (SEP).
           </p>
           <p className="mt-3 text-xs text-[#526174] leading-relaxed">
@@ -1305,18 +1338,18 @@ export default function CentroDeAsesoriaPage() {
                 Si cursaste semestres en alguna de estas escuelas, quizá no tengas que empezar desde cero.
               </p>
 
-              <ul className="flex flex-wrap gap-2 mb-8">
+              <ul className="flex flex-wrap gap-2 mb-6 sm:mb-8">
                 {['CCH', 'ENP', 'CECyT', 'CETIS', 'CBTIS', 'Colegio de Bachilleres', 'Otra pública o incorporada'].map((escuela) => (
                   <li
                     key={escuela}
-                    className="rounded-full bg-[#EEF1F5] px-4 py-2 text-sm font-extrabold text-[#071D3B]"
+                    className="rounded-full bg-[#EEF1F5] px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-extrabold text-[#071D3B]"
                   >
                     {escuela}
                   </li>
                 ))}
               </ul>
 
-              <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+              <ol className="ca-swipe grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
                 {[
                   {
                     tone: 'bg-[#2F6BFF] text-white',
@@ -1354,7 +1387,7 @@ export default function CentroDeAsesoriaPage() {
             </div>
 
             {/* Te hablamos claro */}
-            <div className="lg:col-span-5 bg-[#071D3B] rounded-3xl p-6 md:p-8 shadow-md">
+            <div id="ca-claro" className="ca-clamp [--ca-clamp:330px] lg:col-span-5 bg-[#071D3B] rounded-3xl p-5 sm:p-6 md:p-8 shadow-md">
               <span className="inline-block rounded-full bg-[#FFC83D] px-3 py-1 text-xs font-extrabold text-[#071D3B] mb-3">
                 Te hablamos claro
               </span>
@@ -1393,6 +1426,7 @@ export default function CentroDeAsesoriaPage() {
                 ))}
               </ul>
             </div>
+            <MobileReveal target="ca-claro" label="Ver lo que nadie puede prometerte" className="-mt-6" />
           </div>
         </div>
       </section>
@@ -1467,7 +1501,7 @@ export default function CentroDeAsesoriaPage() {
                 <div className="flex flex-col sm:flex-row gap-3 mb-8">
                   <a
                     href="#registro"
-                    className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFC83D] px-6 py-4 text-base font-extrabold text-[#071D3B] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
+                    className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFC83D] px-6 py-3.5 sm:py-4 text-base font-extrabold text-[#071D3B] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
                   >
                     <span>Quiero orientación</span>
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -1483,7 +1517,7 @@ export default function CentroDeAsesoriaPage() {
                   </a>
                 </div>
 
-                <ul className="flex flex-wrap gap-x-6 gap-y-2.5">
+                <ul className="hidden sm:flex flex-wrap gap-x-6 gap-y-2.5">
                   {['Sin examen de admisión', 'Sin horarios fijos', 'Certificado de la SEP'].map((t) => (
                     <li key={t} className="inline-flex items-center gap-2 text-sm font-bold text-white">
                       <span className="w-5 h-5 rounded-full bg-[#19C39C] flex items-center justify-center shrink-0">

@@ -207,22 +207,22 @@ export function StudyJourney({ steps }: { steps: Step[] }) {
 
       {/* Lista de pasos con línea de avance */}
       <div className="lg:col-span-7 relative">
-        <span aria-hidden="true" className="absolute left-[27px] top-2 bottom-2 w-1.5 rounded-full bg-white/15" />
+        <span aria-hidden="true" className="absolute left-[17px] sm:left-[27px] top-2 bottom-2 w-1.5 rounded-full bg-white/15" />
         <span
           aria-hidden="true"
-          className="absolute left-[27px] top-2 w-1.5 rounded-full bg-gradient-to-b from-[#2F6BFF] via-[#FFC83D] to-[#C9A33B]"
+          className="absolute left-[17px] sm:left-[27px] top-2 w-1.5 rounded-full bg-gradient-to-b from-[#2F6BFF] via-[#FFC83D] to-[#C9A33B]"
           style={{ height: `calc((100% - 16px) * ${progress})` }}
         />
 
-        <ol ref={listRef} className="relative space-y-6 lg:space-y-0">
+        <ol ref={listRef} className="relative space-y-3 sm:space-y-6 lg:space-y-0">
           {steps.map((step, i) => {
             const t = TONES[i % TONES.length];
             const reached = i <= active;
             const current = i === active;
             return (
-              <li key={step.number} className="relative flex gap-5 lg:gap-7 lg:min-h-[42vh] lg:items-center">
+              <li key={step.number} className="relative flex gap-3 sm:gap-5 lg:gap-7 lg:min-h-[min(42vh,380px)] lg:items-center">
                 <span
-                  className="relative z-10 w-[58px] h-[58px] rounded-full flex items-center justify-center text-xl font-extrabold shrink-0 ring-4 ring-[#071D3B] transition-[background-color,color,transform] duration-300"
+                  className="relative z-10 w-10 h-10 sm:w-[58px] sm:h-[58px] rounded-full flex items-center justify-center text-base sm:text-xl font-extrabold shrink-0 ring-4 ring-[#071D3B] transition-[background-color,color,transform] duration-300"
                   style={{
                     backgroundColor: reached ? t.bg : '#1b3358',
                     color: reached ? t.on : 'rgba(255,255,255,0.6)',
@@ -233,7 +233,7 @@ export function StudyJourney({ steps }: { steps: Step[] }) {
                 </span>
 
                 <div
-                  className="flex-1 rounded-3xl p-5 sm:p-6 lg:p-8 transition-[background-color,opacity,transform] duration-300"
+                  className="flex-1 flex items-start gap-3 sm:block rounded-3xl p-4 sm:p-6 lg:p-8 transition-[background-color,opacity,transform] duration-300"
                   style={{
                     backgroundColor: current ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.04)',
                     opacity: current ? 1 : 0.82,
@@ -242,15 +242,17 @@ export function StudyJourney({ steps }: { steps: Step[] }) {
                 >
                   {/* Ilustración en línea (móvil y tablet) */}
                   <div
-                    className="lg:hidden w-24 h-24 rounded-3xl p-3 mb-4"
+                    className="lg:hidden shrink-0 w-14 h-14 rounded-2xl p-2 sm:w-24 sm:h-24 sm:rounded-3xl sm:p-3 sm:mb-4"
                     style={{ backgroundColor: t.bg }}
                   >
                     <Illustration index={i} />
                   </div>
-                  <h3 className="text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-tight mb-2">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">{step.description}</p>
+                  <div>
+                    <h3 className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-tight mb-1 sm:mb-2">
+                      {step.title}
+                    </h3>
+                    <p className="text-[13px] sm:text-base text-slate-200 leading-relaxed max-w-xl">{step.description}</p>
+                  </div>
                 </div>
               </li>
             );
