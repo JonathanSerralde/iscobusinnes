@@ -1,20 +1,20 @@
 'use client';
 
 import { MessageCircle } from 'lucide-react';
+import { whatsappInstitucional } from '@/lib/contacto';
 
 /**
  * Floating WhatsApp button (Plan Maestro §106)
  * Positioned bottom-right, 48×48px, avoids covering CTAs on mobile.
  */
 export function FloatingWhatsApp() {
-  const phone = '522221050550';
-  const message = encodeURIComponent(
+  const href = whatsappInstitucional(
     'Hola, me gustaría recibir información sobre los servicios de ISCOBusiness.'
   );
 
   return (
     <a
-      href={`https://wa.me/${phone}?text=${message}`}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"

@@ -24,6 +24,7 @@ import { HeroSection } from '@/components/shared/hero-section';
 import { FaqAccordion } from '@/components/shared/faq-accordion';
 import { CtaSection } from '@/components/shared/cta-section';
 import { ContactForm } from '@/frontend/components/contacto/contact-form';
+import { ENLACE_TELEFONO, TELEFONO_INSTITUCIONAL, whatsappInstitucional } from '@/lib/contacto';
 
 export const metadata: Metadata = {
   title: 'Contacto y Sedes de Atención | ISCOBusiness A.C.',
@@ -126,7 +127,7 @@ const faqContacto = [
   {
     question: '¿Puedo solicitar información y orientación directamente por WhatsApp?',
     answer:
-      'Sí. Contamos con atención digital directa en el número 222 999 9497, donde nuestro equipo te responderá con calidez, resolverá tus dudas sobre calendarios y te canalizará con el área académica o de certificación correspondiente.',
+      `Sí. Escríbenos por WhatsApp al ${TELEFONO_INSTITUCIONAL}. Te ayudamos a consultar fechas y a resolver tus dudas sobre nuestros programas y certificaciones.`,
   },
   {
     question: '¿Todos los cursos y programas se imparten en las tres sedes físicas?',
@@ -230,7 +231,7 @@ export default function ContactoPage() {
                 <span>Medios</span>
               </div>
               <span className="text-[11px] font-semibold text-slate-500 group-hover:text-slate-800 transition-colors">
-                Teléfonos y Correos
+                Teléfono y correos
               </span>
             </a>
 
@@ -425,51 +426,40 @@ export default function ContactoPage() {
 
             {/* Canales directos a la derecha */}
             <div id="medios" className="lg:col-span-5 space-y-6 scroll-mt-28">
-              {/* Card Teléfonos y WhatsApp */}
+              {/* Teléfono y WhatsApp */}
               <div className="bg-white p-6 md:p-7 rounded-3xl border border-slate-200/90 shadow-2xs border-t-4 border-t-[#083665]">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-800 shadow-2xs">
+                  <div className="w-10 h-10 shrink-0 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center text-slate-800 shadow-2xs">
                     <Phone className="w-5 h-5 text-slate-800" />
                   </div>
                   <div>
                     <h3 className="text-base font-extrabold text-slate-900">
-                      Atención Telefónica y WhatsApp
+                      Teléfono y WhatsApp
                     </h3>
-                    <p className="text-[11px] text-slate-500">Comunicación directa e inmediata</p>
+                    <p className="text-xs text-slate-500">Ciudad de México</p>
                   </div>
                 </div>
 
-                <div className="space-y-3 text-xs">
-                  <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center justify-between shadow-2xs">
-                    <div>
-                      <span className="text-xs text-slate-500 block uppercase font-bold">
-                        Línea Telefónica Principal
-                      </span>
-                      <strong className="text-slate-900 text-sm font-semibold">222 105 0550</strong>
-                    </div>
+                <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 text-center shadow-2xs">
+                  <strong className="text-lg sm:text-xl font-extrabold text-slate-900">
+                    {TELEFONO_INSTITUCIONAL}
+                  </strong>
+                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs sm:text-sm font-bold">
                     <a
-                      href="tel:+522221050550"
-                      className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs transition border border-slate-200/80 shadow-2xs"
+                      href={ENLACE_TELEFONO}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-lg min-h-11 bg-white hover:bg-slate-100 text-[#083665] transition hover:-translate-y-0.5 border border-slate-200/80 shadow-2xs"
                     >
+                      <Phone className="w-4 h-4" aria-hidden="true" />
                       Llamar
                     </a>
-                  </div>
-
-                  <div className="p-3.5 bg-emerald-50/90 rounded-xl border border-emerald-200/80 flex items-center justify-between shadow-2xs">
-                    <div>
-                      <span className="text-xs text-emerald-800 block uppercase font-bold">
-                        WhatsApp Institucional
-                      </span>
-                      <strong className="text-emerald-950 text-sm font-semibold">222 999 9497</strong>
-                    </div>
                     <a
-                      href="https://wa.me/522229999497?text=Hola,%20solicito%20orientaci%C3%B3n%20sobre%20los%20programas%20de%20ISCOBusiness"
+                      href={whatsappInstitucional('Hola, solicito orientación sobre los programas de ISCOBusiness')}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition shadow-2xs inline-flex items-center gap-1.5"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-lg min-h-11 bg-emerald-700 hover:bg-emerald-800 text-white transition hover:-translate-y-0.5 shadow-2xs"
                     >
-                      <span>Mensaje</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <MessageSquare className="w-4 h-4" aria-hidden="true" />
+                      WhatsApp
                     </a>
                   </div>
                 </div>
@@ -730,7 +720,7 @@ export default function ContactoPage() {
           },
           {
             label: 'Escribir por WhatsApp',
-            href: 'https://wa.me/522229999497?text=Hola,%20solicito%20orientaci%C3%B3n%20sobre%20ISCOBusiness',
+            href: whatsappInstitucional('Hola, solicito orientación sobre ISCOBusiness'),
             variant: 'secondary',
             external: true,
           },

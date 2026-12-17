@@ -91,6 +91,42 @@
 
 ---
 
+### ADR-011 · Retiro de la unidad en planeación
+
+El 17 de diciembre de 2026, Dirección General indicó retirar Ibérica Universidad del portal, incluidos los menús y el pie. Esta decisión sustituye las propuestas anteriores de mostrar la unidad en desarrollo. El ecosistema de Nosotros conserva cuatro fichas y el portal mantiene las cinco categorías cromáticas. Consultar la [especificación 09](specs/09-retiro-unidad/requirements.md).
+
+---
+
+### ADR-012 · Nombre y presentación de Prepa Abierta
+
+El 17 de diciembre de 2026 se adoptó «Centro de Asesoría Prepa Abierta Ibérica» en el acceso de Educación, el banner y los metadatos del Centro. El H1 es «Estudia tu Preparatoria Abierta». La [especificación 10](specs/10-nombre-centro/requirements.md) precisa el alcance de ADR-010 para esta página. La tarjeta social usa la foto institucional y la identidad de la propia sección. La fecha de revisión de la información de la SEP se conserva por separado.
+
+---
+
+### ADR-013 · Plantilla de orientación de Prepa Abierta
+
+El 17 de diciembre de 2026 se indicó que las solicitudes se dirigirán a `asesoria@iscobusiness.edu.mx`. La [especificación 11](specs/11-ficha-candidato/design.md) separa la preparación del correo de su envío. Para la ficha se usa el escudo de león plateado entregado por el usuario, optimizado en `public/img/escudo-iberica.webp`. Se incluye en el mensaje como PNG en línea. La selección del medio de respuesta se presenta en una demostración local. El registro público mantiene WhatsApp hasta conectar el servicio de envío.
+
+---
+
+### ADR-014 · Registro de orientación en el VPS institucional
+
+El 17 de diciembre de 2026 se implementó la [especificación 12](specs/12-registro-asesoria/design.md). El Centro conserva los tres pasos. Pide teléfono, permite correo opcional y ofrece contacto por WhatsApp o llamada. La ficha llega al buzón de Asesoría por SMTP tras configurar el secreto en Node.js. Ante fallos se conserva el formulario y se ofrece WhatsApp como alternativa. Se preparó la [activación en el VPS de Hostinger con HestiaCP](specs/12-registro-asesoria/activacion-vps.md) sin realizar un despliegue.
+
+---
+
+### ADR-015 · Identidad y titular de Prepa Abierta
+
+El 17 de diciembre de 2026 se actualizó la [portada del Centro](specs/13-portada-centro/design.md). El escudo transparente acompaña el nombre oficial. El titular «Avanza a tu ritmo, módulo por módulo» aparece también en la tarjeta social y en los datos estructurados. Se mantiene el nombre completo del menú.
+
+---
+
+### ADR-016 · Línea de atención institucional
+
+El 17 de diciembre de 2026 se unificaron llamadas y WhatsApp en **+52 55 9768 2758** por indicación del usuario. El [módulo de contacto](src/frontend/lib/contacto.ts) genera los enlaces y el valor para buscadores. El aviso oficial ya contenía esa línea en formato nacional. La [especificación 14](specs/14-contacto-institucional/design.md) distingue el destino institucional del número personal que el equipo recibe en cada ficha.
+
+---
+
 ## 2. LECCIONES APRENDIDAS Y ANTIPATRONES DETECTADOS
 
 1. **Evitar comandos interactivos en tareas de agentes:**

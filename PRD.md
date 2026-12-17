@@ -47,7 +47,7 @@ Por instrucción expresa de Dirección General, el portal debe proyectar una pre
 ```
 iscobusiness.edu.mx/
 ├── / (Inicio Matriz)                      # Hero 100vh, TrustBar, 4 bloques protagónicos, indicadores monumentales
-├── /nosotros/                             # Identidad, misión, 6 ejes de acción, ecosistema de 5 unidades, 10 principios
+├── /nosotros/                             # Identidad, misión, 6 ejes de acción, ecosistema de 4 unidades, 10 principios
 ├── /centro-de-asesoria/                   # Bachillerato Modular SEP (Instituto Ibérica), 22 módulos, pre-registro
 ├── /certificacion-de-competencias/        # ECE760-26, estándares CONOCER, proceso de evaluación, enlace a iberica
 ├── /educacion-continua/                   # Diplomados SECTEI, cursos especializados, modalidades presencial/virtual

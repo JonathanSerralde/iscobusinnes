@@ -24,7 +24,6 @@ const educacionCol = [
     href: 'https://iberica.iscobusiness.edu.mx/',
     external: true,
   },
-  { label: 'Ibérica Universidad (En desarrollo)', href: '/nosotros#universidad' },
 ];
 
 const conocimientoCol = [

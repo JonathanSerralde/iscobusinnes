@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ENLACE_TELEFONO, TELEFONO_INSTITUCIONAL } from '@/lib/contacto';
 import {
   BookOpen,
   Calendar,
@@ -275,7 +276,7 @@ const FAQ_CONOCIMIENTO = [
   {
     question: '¿Dónde se gestionan las solicitudes formales de prensa o entrevistas con portavoces?',
     answer:
-      'Las solicitudes de prensa, cobertura periodística, entrevistas con directores de área y solicitud del manual de identidad gráfica oficial se atienden directamente en prensa@iscobusiness.edu.mx o vía telefónica en el número institucional (222) 105 0550.',
+      `Para solicitar una entrevista, cobertura de prensa o el manual de identidad gráfica, escríbenos a prensa@iscobusiness.edu.mx o llama al ${TELEFONO_INSTITUCIONAL}.`,
   },
   {
     question: '¿Cómo se garantiza la veracidad y el respeto a la dignidad en las historias de impacto?',
@@ -876,13 +877,19 @@ export default function ConocimientoPage() {
                 </div>
                 <div className="p-4 bg-white rounded-xl border border-slate-200/80 shadow-2xs">
                   <span className="text-xs uppercase font-bold tracking-wider text-slate-500 block mb-1">
-                    Atención Telefónica Institucional
+                    Contacto institucional
                   </span>
                   <a
-                    href="tel:+522221050550"
+                    href={ENLACE_TELEFONO}
                     className="text-[#075fba] font-semibold hover:underline block text-xs"
                   >
-                    (222) 105 0550 / contacto@iscobusiness.edu.mx
+                    {TELEFONO_INSTITUCIONAL}
+                  </a>
+                  <a
+                    href="mailto:contacto@iscobusiness.edu.mx"
+                    className="text-[#075fba] font-semibold hover:underline block text-xs mt-1 break-words"
+                  >
+                    contacto@iscobusiness.edu.mx
                   </a>
                 </div>
               </div>

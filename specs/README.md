@@ -26,6 +26,12 @@ En este proyecto, **ningún agente ni desarrollador escribe código sin una espe
 | `06` | **Aviso de Privacidad Integral** | Transparencia / Navy (`#083665`) | `DONE` | 6 | 6 | [`specs/06-aviso-de-privacidad/`](./06-aviso-de-privacidad/) |
 | `07` | **Mapa Curricular del Plan Modular (22 módulos)** | Prepa Modular / Cian (`#0284c7`) | `REVIEW` | 6 | 4 | [`specs/07-mapa-curricular-modular/`](./07-mapa-curricular-modular/) |
 | `08` | **Identidad interna del Centro de Asesoría Ibérica y contraste con la SEP** | Prepa Abierta / Manual Ibérica v1.1 | `REVIEW` | 7 | 5 | [`specs/08-identidad-centro-asesoria/`](./08-identidad-centro-asesoria/) |
+| `09` | **Retiro de la unidad en planeación** | Nosotros y navegación global | `DONE` | 3 | 3 | [`specs/09-retiro-unidad/`](./09-retiro-unidad/) |
+| `10` | **Nombre, banner y SEO del Centro** | Prepa Abierta Ibérica | `DONE` | 4 | 4 | [`specs/10-nombre-centro/`](./10-nombre-centro/) |
+| `11` | **Ficha de candidato por correo** | Prepa Abierta Ibérica | `DONE` | 4 | 4 | [`specs/11-ficha-candidato/`](./11-ficha-candidato/) |
+| `12` | **Registro con preferencia de contacto y envío SMTP** | Prepa Abierta Ibérica | `DONE` | 5 | 5 | [`specs/12-registro-asesoria/`](./12-registro-asesoria/) |
+| `13` | **Escudo y mensaje de portada del Centro** | Prepa Abierta Ibérica | `DONE` | 3 | 3 | [`specs/13-portada-centro/`](./13-portada-centro/) |
+| `14` | **Teléfono institucional de Ciudad de México** | Todo el portal | `DONE` | 3 | 3 | [`specs/14-contacto-institucional/`](./14-contacto-institucional/) |
 
 ---
 

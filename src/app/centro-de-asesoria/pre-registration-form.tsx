@@ -1,29 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, MessageCircle } from 'lucide-react';
-
-/* ═══════════════════════════════════════════════════════════════
-   PRE-REGISTRO DEL CENTRO DE ASESORÍA IBÉRICA
-   Tres pasos cortos con opciones de un toque. Al terminar se abre
-   WhatsApp con el mensaje ya redactado: la persona lo envía desde
-   su propio teléfono. El sitio no guarda los datos.
-   ═══════════════════════════════════════════════════════════════ */
-
-// Mismo número que el botón flotante de WhatsApp del portal.
-const WHATSAPP = '522221050550';
-
-const SITUACIONES = [
-  { value: 'Acabo de terminar la secundaria', hint: 'Ya tengo o estoy por recibir mi certificado' },
-  { value: 'Terminé la secundaria hace tiempo', hint: 'Y quiero empezar la prepa' },
-  { value: 'Dejé la prepa a medias', hint: 'Cursé materias o semestres en otra escuela' },
-  { value: 'Sigo en la secundaria', hint: 'Quiero saber qué sigue' },
-];
-const DOCUMENTOS = ['Sí, tengo boletas o certificado parcial', 'No tengo documentos', 'No estoy seguro'];
-const MODALIDADES = ['En persona', 'En línea', 'Cualquiera de las dos'];
-const SEDES = ['Puebla', 'Córdoba', 'Ciudad de México', 'Otra ciudad'];
-const EDADES = ['Tengo 18 o más', 'Tengo menos de 18'];
-const TUTOR = ['Sí, ya sabe', 'Todavía no'];
+import { ArrowLeft, ArrowRight, Check, Send } from 'lucide-react';
+import { whatsappInstitucional } from '@/lib/contacto';
+import {
+  correoSchema, telefonoSchema, DOCUMENTOS, EDADES, MODALIDADES, SEDES, SITUACIONES, TUTOR,
+} from '@/lib/pre-registro';
+import styles from './pre-registration-form.module.css';
 
 const STEP_COLORS = ['#2F6BFF', '#2F6BFF', '#2F6BFF'];
 const STEP_TITLES = ['¿En qué punto estás?', '¿Cómo te queda mejor?', 'Ya casi. ¿Cómo te llamas?'];
@@ -36,6 +19,9 @@ type Data = {
   edad: string;
   tutor: string;
   nombre: string;
+  telefono: string;
+  correo: string;
+  canal: 'whatsapp' | 'llamada';
   mensaje: string;
   privacidad: boolean;
 };
@@ -48,6 +34,9 @@ const EMPTY: Data = {
   edad: '',
   tutor: '',
   nombre: '',
+  telefono: '',
+  correo: '',
+  canal: 'whatsapp',
   mensaje: '',
   privacidad: false,
 };
@@ -67,25 +56,11 @@ function validate(step: number, d: Data): Errors {
   }
   if (step === 2) {
     if (!d.nombre.trim()) e.nombre = 'Escribe tu nombre.';
+    if (!telefonoSchema.safeParse(d.telefono).success) e.telefono = 'Escribe tu teléfono a 10 dígitos.';
+    if (!correoSchema.safeParse(d.correo).success) e.correo = 'Revisa el correo o deja este campo vacío.';
     if (!d.privacidad) e.privacidad = 'Necesitamos tu aceptación para continuar.';
   }
   return e;
-}
-
-function buildMessage(d: Data) {
-  const lines = [
-    'Hola, quiero orientación para estudiar la Preparatoria Abierta.',
-    `Nombre: ${d.nombre.trim()}`,
-    `Mi situación: ${d.situacion}`,
-    d.documentos ? `Documentos de prepa: ${d.documentos}` : '',
-    `Asesoría: ${d.modalidad}`,
-    d.sede ? `Sede: ${d.sede}` : '',
-    d.edad === 'Tengo menos de 18'
-      ? `Soy menor de 18.${d.tutor ? ` ¿Mi mamá, papá o tutor sabe?: ${d.tutor}` : ''}`
-      : 'Tengo 18 años o más',
-    d.mensaje.trim() ? `Mi duda: ${d.mensaje.trim()}` : '',
-  ];
-  return lines.filter(Boolean).join('\n');
 }
 
 const inputClass =
@@ -150,70 +125,88 @@ export function PreRegistrationForm() {
   const [step, setStep] = useState(0);
   const [data, setData] = useState<Data>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
+  const [folio, setFolio] = useState('');
+  const [sending, setSending] = useState(false);
+  const [failure, setFailure] = useState('');
+  const requestId = useRef('');
+  const inFlight = useRef(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const firstRender = useRef(true);
+  const previousStep = useRef({ step, folio });
 
   const set = <K extends keyof Data>(key: K, value: Data[K]) => {
+    requestId.current = '';
+    setFailure('');
     setData((d) => ({ ...d, [key]: value }));
     setErrors((e) => ({ ...e, [key]: undefined }));
   };
 
   // Al cambiar de paso, el foco pasa al título para lectores de pantalla y teclado.
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
+    if (previousStep.current.step === step && previousStep.current.folio === folio) return;
+    previousStep.current = { step, folio };
     headingRef.current?.focus();
-  }, [step, sent]);
+  }, [step, folio]);
 
-  const waUrl = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(buildMessage(data))}`;
-
-  const next = () => {
+  const handleSubmit = async (ev: React.FormEvent<HTMLFormElement>) => {
+    ev.preventDefault();
+    if (inFlight.current) return;
     const e = validate(step, data);
     setErrors(e);
-    if (Object.keys(e).length === 0) setStep((s) => s + 1);
-  };
-
-  const handleSubmit = (ev: React.FormEvent) => {
-    ev.preventDefault();
-    if (step < 2) {
-      next();
+    const first = Object.keys(e)[0];
+    if (first) {
+      ev.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    const e = validate(2, data);
-    setErrors(e);
-    if (Object.keys(e).length > 0) return;
-    // Algunos navegadores dentro de aplicaciones bloquean las ventanas nuevas:
-    // si no abre, se navega a WhatsApp en la misma pestaña.
-    const win = window.open(waUrl, '_blank');
-    if (win) win.opener = null;
-    else window.location.href = waUrl;
-    setSent(true);
+    if (step < 2) {
+      setStep(step + 1);
+      return;
+    }
+
+    inFlight.current = true;
+    setSending(true);
+    setFailure('');
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 30000);
+    try {
+      // Conservar la clave al reintentar si no cambió ninguna respuesta.
+      requestId.current ||= crypto.randomUUID();
+      const response = await fetch('/api/centro-de-asesoria', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': requestId.current },
+        body: JSON.stringify(data),
+        signal: controller.signal,
+      });
+      if (response.status === 429) {
+        setFailure('Has hecho varios intentos. Espera unos minutos antes de volver a enviar la solicitud.');
+        return;
+      }
+      const result = response.ok ? await response.json() : null;
+      if (typeof result?.folio !== 'string' || !/^PA-[A-F0-9]{10}$/.test(result.folio)) {
+        throw new Error('Sin confirmación');
+      }
+      setFolio(result.folio);
+    } catch {
+      setFailure('No pudimos confirmar el envío. Tus respuestas siguen aquí. Puedes volver a intentarlo.');
+    } finally {
+      window.clearTimeout(timeout);
+      inFlight.current = false;
+      setSending(false);
+    }
   };
 
-  if (sent) {
+  if (folio) {
     return (
       <div className="bg-white rounded-3xl p-7 md:p-10 border border-[#d5dbe0] shadow-xl">
         <div className="w-14 h-14 rounded-2xl bg-[#19C39C] flex items-center justify-center mb-5">
           <Check className="w-8 h-8 text-[#071D3B]" strokeWidth={3} />
         </div>
         <h3 ref={headingRef} tabIndex={-1} className="text-2xl md:text-3xl font-extrabold text-[#071D3B] leading-tight mb-3 focus:outline-none">
-          Listo, {data.nombre.trim().split(' ')[0]}. Solo falta que envíes el mensaje.
+          Gracias, {data.nombre.trim().split(/\s+/)[0]}. Tu solicitud fue enviada.
         </h3>
         <p className="text-base text-[#526174] leading-relaxed mb-6">
-          Tu mensaje ya está escrito en WhatsApp. Presiona enviar y un asesor del Centro te responde por ahí mismo. Si WhatsApp no se abrió, usa el botón de abajo.
+          Un asesor del Centro {data.canal === 'whatsapp' ? 'te escribirá por WhatsApp' : 'te llamará'} al número que nos compartiste.
         </p>
-        <a
-          href={waUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-primary inline-flex items-center gap-2"
-        >
-          <MessageCircle className="w-5 h-5" />
-          <span>Abrir WhatsApp</span>
-        </a>
+        <p className="text-base text-[#071D3B]">Tu folio es <strong>{folio}</strong>.</p>
         <p className="text-sm text-[#526174] leading-relaxed mt-6">
           Pedir orientación no te compromete a nada ni genera ningún pago.
         </p>
@@ -223,7 +216,8 @@ export function PreRegistrationForm() {
             setData(EMPTY);
             setErrors({});
             setStep(0);
-            setSent(false);
+            requestId.current = '';
+            setFolio('');
           }}
           className="mt-4 text-sm font-extrabold text-[#071D3B] underline underline-offset-4"
         >
@@ -235,9 +229,11 @@ export function PreRegistrationForm() {
 
   return (
     <form
+      method="post"
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white rounded-3xl p-6 md:p-9 border border-[#d5dbe0] shadow-xl"
+      aria-busy={sending}
+      className={`bg-white rounded-3xl p-6 md:p-9 border border-[#d5dbe0] shadow-xl ${step === 2 ? styles.final : ''}`}
     >
       {/* Progreso */}
       <div className="flex items-center gap-2 mb-6">
@@ -351,24 +347,67 @@ export function PreRegistrationForm() {
 
       {/* ── Paso 3 ── */}
       {step === 2 && (
-        <div className="space-y-5">
-          <div>
-            <label htmlFor="nombre" className="block text-base font-extrabold text-[#071D3B] mb-2">
-              Tu nombre
-            </label>
-            <input
-              id="nombre"
-              name="nombre"
-              type="text"
-              autoComplete="given-name"
-              autoCapitalize="words"
-              value={data.nombre}
-              onChange={(e) => set('nombre', e.target.value)}
-              aria-describedby={errors.nombre ? 'nombre-error' : undefined}
-              aria-invalid={!!errors.nombre}
-              className={inputClass}
-            />
-            <FieldError id="nombre-error" message={errors.nombre} />
+        <fieldset disabled={sending} className={styles.fields} aria-label="Datos de contacto">
+          <div className={styles.contact}>
+            <div>
+              <label htmlFor="nombre">Tu nombre</label>
+              <input
+                id="nombre" name="nombre" type="text" required maxLength={100}
+                autoComplete="given-name" autoCapitalize="words"
+                value={data.nombre}
+                onChange={(e) => set('nombre', e.target.value)}
+                aria-describedby={errors.nombre ? 'nombre-error' : undefined}
+                aria-invalid={!!errors.nombre}
+                className={inputClass}
+              />
+              <FieldError id="nombre-error" message={errors.nombre} />
+            </div>
+            <div>
+              <label htmlFor="telefono">
+                Tu teléfono <span className={styles.digits}>(10 dígitos)</span>
+              </label>
+              <input
+                id="telefono" name="telefono" type="tel" required maxLength={28}
+                autoComplete="tel" inputMode="tel"
+                value={data.telefono}
+                onChange={(e) => set('telefono', e.target.value)}
+                aria-describedby={errors.telefono ? 'telefono-error' : undefined}
+                aria-invalid={!!errors.telefono}
+                className={inputClass}
+              />
+              <FieldError id="telefono-error" message={errors.telefono} />
+            </div>
+            <div>
+              <label htmlFor="correo">
+                Correo<span className={styles.fullLabel}> electrónico</span> <span className="font-semibold text-[#526174]">(opcional)</span>
+              </label>
+              <input
+                id="correo" name="correo" type="email" maxLength={254} autoComplete="email"
+                autoCapitalize="none" spellCheck={false} placeholder="nombre@ejemplo.com"
+                value={data.correo}
+                onChange={(e) => set('correo', e.target.value)}
+                aria-describedby={errors.correo ? 'correo-error' : undefined}
+                aria-invalid={!!errors.correo}
+                className={inputClass}
+              />
+              <FieldError id="correo-error" message={errors.correo} />
+            </div>
+          </div>
+
+          <div role="radiogroup" aria-labelledby="preferencia" className={styles.preference}>
+            <span id="preferencia" className="font-extrabold text-[#071D3B]">¿Cómo prefieres que te contactemos?</span>
+            <div className={styles.options}>
+              {(['whatsapp', 'llamada'] as const).map((canal) => (
+                <label key={canal} className="relative flex-1 cursor-pointer">
+                  <input
+                    type="radio" name="canal" value={canal}
+                    checked={data.canal === canal} onChange={() => set('canal', canal)}
+                    className="sr-only"
+                  />
+                  <span>{canal === 'whatsapp' ? 'WhatsApp' : 'Llamada'}</span>
+                </label>
+              ))}
+            </div>
           </div>
 
           <div>
@@ -391,6 +430,7 @@ export function PreRegistrationForm() {
               <input
                 type="checkbox"
                 name="privacidad"
+                required
                 checked={data.privacidad}
                 onChange={(e) => set('privacidad', e.target.checked)}
                 aria-describedby={errors.privacidad ? 'privacidad-error' : undefined}
@@ -411,16 +451,18 @@ export function PreRegistrationForm() {
             </label>
             <FieldError id="privacidad-error" message={errors.privacidad} />
           </div>
-        </div>
+        </fieldset>
       )}
 
       {/* Navegación */}
-      <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 mt-8">
+      <div className={`flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 mt-8 ${styles.navigation}`}>
         {step > 0 ? (
           <button
             type="button"
+            disabled={sending}
             onClick={() => {
               setErrors({});
+              setFailure('');
               setStep((s) => s - 1);
             }}
             className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-extrabold text-[#071D3B] rounded-xl hover:bg-[#EEF1F5] transition-colors"
@@ -431,7 +473,7 @@ export function PreRegistrationForm() {
         ) : (
           <span />
         )}
-        <button type="submit" className="btn-primary inline-flex items-center justify-center gap-2 group">
+        <button type="submit" disabled={sending} className="btn-primary inline-flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-wait">
           {step < 2 ? (
             <>
               <span>Continuar</span>
@@ -439,16 +481,24 @@ export function PreRegistrationForm() {
             </>
           ) : (
             <>
-              <MessageCircle className="w-5 h-5" />
-              <span>Enviar por WhatsApp</span>
+              <Send aria-hidden="true" className="w-5 h-5" />
+              <span>{sending ? 'Enviando…' : 'Enviar mi solicitud'}</span>
             </>
           )}
         </button>
       </div>
 
-      {step === 2 && (
-        <p className="text-xs text-[#526174] leading-relaxed mt-4">
-          Al presionar el botón se abre WhatsApp con tu mensaje ya escrito, para que tú lo envíes al Centro.
+      {failure ? (
+        <p role="alert" className="mt-4 text-sm leading-relaxed text-[#071D3B]">
+          {failure}{' '}
+          <a href={whatsappInstitucional()} target="_blank" rel="noopener noreferrer"
+            className="font-extrabold underline underline-offset-2">
+            Escribir al Centro por WhatsApp
+          </a>
+        </p>
+      ) : step === 2 && (
+        <p className={`text-xs text-[#526174] leading-relaxed mt-2 ${styles.help}`}>
+          Un asesor {data.canal === 'whatsapp' ? 'te escribirá por WhatsApp' : 'te llamará'} al número que nos compartas.
         </p>
       )}
     </form>

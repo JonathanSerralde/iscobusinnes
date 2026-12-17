@@ -124,7 +124,7 @@ const seisEjes = [
   },
 ];
 
-// ── 5 UNIDADES DEL ECOSISTEMA INSTITUCIONAL (PATRÓN 1: FEATURE BLOCKS) ──
+// ── UNIDADES DEL ECOSISTEMA INSTITUCIONAL (PATRÓN 1: FEATURE BLOCKS) ──
 interface UnidadEcosistema {
   id: string;
   image: string;
@@ -210,23 +210,6 @@ const unidadesEcosistema: UnidadEcosistema[] = [
     href: '/vinculacion',
     secondaryCta: 'Proponer una alianza',
     secondaryHref: '/vinculacion#formulario',
-  },
-  {
-    id: 'universidad',
-    image: '/img/hero-reunion-personas.jpg',
-    badge: 'UNIDAD 05 · PROYECTO ACADÉMICO EN DESARROLLO',
-    title: 'Educación superior con sentido humano, accesible y pertinente',
-    subtitle: 'Ibérica Universidad (En planeación normativa)',
-    description:
-      'Proyecto institucional orientado a la educación universitaria flexible, con reconocimiento a saberes previos y pertinencia productiva, actualmente en fase de planeación normativa, académica y curricular institucional para brindar opciones reales de licenciatura a la comunidad.',
-    points: [
-      { title: 'Modelo Centrado en la Persona', desc: 'Enfoque humanista y flexible orientado al trabajo digno' },
-      { title: 'Desarrollo Normativo Activo', desc: 'Próximas convocatorias informativas abiertas a la comunidad' },
-    ],
-    cta: 'Consultar información institucional',
-    href: '/contacto',
-    secondaryCta: 'Conocer nuestras sedes',
-    secondaryHref: '/contacto#sedes',
   },
 ];
 

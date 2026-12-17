@@ -5,6 +5,7 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { FloatingWhatsApp } from '@/components/layout/floating-whatsapp';
 import { Toaster } from '@/components/ui/toaster';
+import { TELEFONO_E164 } from '@/lib/contacto';
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -101,7 +102,7 @@ export default function RootLayout({
                 postalCode: '72825',
                 addressCountry: 'MX',
               },
-              telephone: '+52-222-105-0550',
+              telephone: TELEFONO_E164,
               email: 'contacto@iscobusiness.edu.mx',
               sameAs: ['https://iberica.iscobusiness.edu.mx'],
             }),

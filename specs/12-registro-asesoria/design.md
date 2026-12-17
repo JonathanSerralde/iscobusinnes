@@ -1,0 +1,6 @@
+# Integración
+
+- Esta decisión sustituye la propuesta inicial de canales de la especificación 11. La ficha HTML y de texto conserva su diseño. El campo `canal` admite `whatsapp` o `llamada`. Se usa `telefono` para el enlace principal y `correo` opcional como dato adicional y dirección de respuesta válida.
+- En React se conserva el estado completo de los tres pasos. La última tarjeta usa el espacio disponible para agrupar los datos de contacto. Los errores se asocian con sus campos. La solicitud en curso deshabilita cambios y nuevos envíos.
+- `POST /api/centro-de-asesoria` recibe JSON con las respuestas, valida origen, tamaño, campos y consentimiento, limita intentos y evita duplicados a corto plazo en la instancia. La respuesta de éxito incluye únicamente el folio. Los datos personales quedan fuera de las URL, respuestas de error y bitácoras.
+- La entrega SMTP ocurre en el VPS de Hostinger con Node.js y HestiaCP. Nodemailer incluye los tipos de TypeScript. Se utiliza el puerto 465 con TLS, el buzón institucional y el escudo incrustado. Ante falta de configuración o fallo, el contacto directo por WhatsApp se ofrece sin abrirlo de forma automática. Consultar la [guía de activación](activacion-vps.md). No se modifica Firebase ni el archivo de entorno.

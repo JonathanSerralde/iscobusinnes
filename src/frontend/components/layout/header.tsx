@@ -28,6 +28,7 @@ import {
   SheetClose,
   SheetTitle,
 } from '@/components/ui/sheet';
+import { CENTRO_ASESORIA } from '@/lib/centro-de-asesoria';
 import { cn } from '@/lib/utils';
 import { UtilityBar } from './utility-bar';
 
@@ -53,11 +54,11 @@ const navGroups = [
     type: 'dropdown',
     label: 'Educación',
     href: '/centro-de-asesoria',
+    menuWidth: 'w-72',
     items: [
-      { label: 'Centro de Asesoría (Instituto Ibérica)', href: '/centro-de-asesoria', desc: 'Acompañamiento y asesoría para bachillerato modular' },
+      { label: CENTRO_ASESORIA, href: '/centro-de-asesoria', desc: 'Asesoría presencial y en línea' },
       { label: 'Educación Continua', href: '/educacion-continua', desc: 'Diplomados, talleres y actualización' },
       { label: 'Certificación Laboral (ECE)', href: 'https://iberica.iscobusiness.edu.mx/', desc: 'Portal oficial Entidad CONOCER ECE760-26' },
-      { label: 'Ibérica Universidad', href: '/nosotros#universidad', desc: 'Proyecto en desarrollo normativo' },
     ],
   },
   {
@@ -113,21 +114,21 @@ export function Header() {
 
       {/* ── Main Header ──────────────────────────────────────── */}
       <header className="sticky top-0 z-50 w-full border-b border-[var(--isco-line)] bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
-        <div className="shell flex h-16 items-center justify-between">
+        <div className="shell flex h-16 items-center justify-between gap-3">
           {/* ── Brand ─────────────────────────────────────────── */}
-          <Link prefetch={false} href="/" className="flex items-center gap-3 shrink-0">
+          <Link prefetch={false} href="/" className="min-w-0">
             <Image
               src="/img/logo-iscobusiness.png"
               alt="ISCOBusiness — Educación, Certificación y Vinculación"
               width={200}
               height={40}
               priority
-              className="h-9 w-auto"
+              className="h-9 w-auto object-contain object-left"
             />
           </Link>
 
           {/* ── Desktop Navigation ────────────────────────────── */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
+          <nav className="hidden shrink-0 lg:flex items-center gap-1" aria-label="Navegación principal">
             {navGroups.map((group) => {
               if (group.type === 'link') {
                 const isActive =
@@ -180,7 +181,8 @@ export function Header() {
                   {/* Dropdown Menu */}
                   <div
                     className={cn(
-                      'absolute left-0 top-full pt-1.5 w-64 transition-all duration-150',
+                      'absolute left-0 top-full pt-1.5 transition-all duration-150',
+                      group.menuWidth ?? 'w-64',
                       openDropdown === group.label
                         ? 'opacity-100 visible translate-y-0'
                         : 'opacity-0 invisible -translate-y-1 pointer-events-none'
@@ -238,7 +240,7 @@ export function Header() {
           </nav>
 
           {/* ── Desktop CTA ───────────────────────────────────── */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden shrink-0 lg:flex items-center gap-3">
             {isExternal ? (
               <a
                 href={cta.href}

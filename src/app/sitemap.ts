@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { CENTRO_ACTUALIZADO } from '@/lib/centro-de-asesoria';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://iscobusiness.edu.mx';
@@ -19,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/centro-de-asesoria`,
-      lastModified: new Date('2026-12-08'),
+      lastModified: new Date(CENTRO_ACTUALIZADO),
       changeFrequency: 'weekly',
       priority: 0.9,
     },

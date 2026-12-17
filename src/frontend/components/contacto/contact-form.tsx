@@ -113,7 +113,7 @@ export function ContactForm() {
             type="tel"
             required
             maxLength={10}
-            placeholder="Ej. 222 123 4567"
+            placeholder="Tu número a 10 dígitos"
             value={formData.telefono}
             onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
             className="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200/90 focus:outline-none focus:ring-2 focus:ring-[#075fba] focus:border-transparent text-slate-900 placeholder:text-slate-400 bg-white"

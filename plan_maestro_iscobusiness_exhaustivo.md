@@ -2834,12 +2834,12 @@ Microcopy:
 
 ---
 
-# 79. CANALES DE CONTACTO HEREDADOS DE IBÉRICA
+# 79. CANALES DE CONTACTO DE IBÉRICA
 
-A validar antes de publicación:
+Línea única de Ciudad de México para llamadas y WhatsApp desde el 17 de diciembre de 2026, `+52 55 9768 2758`.
 
-- `222 105 0550`
-- `222 999 9497`
+Correo heredado por validar antes de la publicación
+
 - `contacto@iberica.mx`
 
 Correo nuevo recomendado:

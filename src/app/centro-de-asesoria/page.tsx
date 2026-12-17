@@ -32,28 +32,31 @@ import { PlanModularMap } from './plan-modular-map';
 import { MobileMore, MobileReveal } from './mobile-more';
 import { StudyJourney, ReadingProgress, MobileCta } from './study-journey';
 import { Nunito } from 'next/font/google';
+import { CENTRO_ACTUALIZADO, CENTRO_ASESORIA, CENTRO_NOMBRE, CENTRO_TIPO } from '@/lib/centro-de-asesoria';
+import { whatsappInstitucional } from '@/lib/contacto';
 
 const nunito = Nunito({
   subsets: ['latin'],
   variable: '--font-nunito',
   display: 'swap',
-  weight: ['400', '600', '700', '800'],
+  weight: 'variable',
 });
-
-const OG_IMAGE = {
-  url: 'https://iscobusiness.edu.mx/img/og-centro-de-asesoria.jpg',
-  width: 1200,
-  height: 630,
-  alt: 'Preparatoria Abierta SEP con asesoría, a tu ritmo y módulo por módulo. Centro de Asesoría Ibérica.',
-  type: 'image/jpeg',
-};
 
 const SITE_URL = 'https://iscobusiness.edu.mx';
 const PAGE_URL = `${SITE_URL}/centro-de-asesoria`;
-const PAGE_TITLE = 'Preparatoria Abierta SEP con asesoría | Centro de Asesoría Ibérica';
+const PAGE_TITLE = `${CENTRO_ASESORIA} | Plan de la SEP`;
+const HERO_TITLE = 'Avanza a tu ritmo, módulo por módulo';
 const PAGE_DESCRIPTION =
-  'Estudia la Preparatoria Abierta de la SEP con asesoría, en persona o en línea. Sin examen de admisión: resolvemos tus dudas y armamos tu plan de estudio.';
-// Fecha real de la última revisión de contenido. Se actualiza a mano.
+  'Estudia a tu ritmo los 22 módulos de la Preparatoria Abierta de la SEP. En Ibérica te ayudamos a resolver dudas y a preparar cada examen, en persona o en línea.';
+const OG_IMAGE = {
+  url: `${SITE_URL}/img/prepa-abierta-iberica-og.jpg`,
+  width: 1200,
+  height: 630,
+  alt: `${CENTRO_ASESORIA}. ${HERO_TITLE}. Asesoría presencial o en línea para los 22 módulos del plan de la SEP.`,
+  type: 'image/jpeg',
+};
+
+// La revisión de los trámites de la SEP tiene su propia fecha.
 const LAST_REVIEWED = '2026-12-08';
 const LAST_REVIEWED_LABEL = '8 de diciembre de 2026';
 const SEP_SOURCE = 'https://prepaabierta.sep.gob.mx/preparatoria-abierta-cdmx';
@@ -62,25 +65,22 @@ const JOURNEY_TITLE = 'Así se ve tu camino, del primer día al certificado';
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
+  keywords: [CENTRO_ASESORIA, 'Preparatoria Abierta SEP', 'bachillerato modular', 'asesoría presencial y en línea'],
+  alternates: { canonical: PAGE_URL },
   openGraph: {
     type: 'website',
     locale: 'es_MX',
     siteName: 'ISCOBusiness',
-    title: 'Preparatoria Abierta SEP con asesoría, a tu ritmo',
-    description:
-      'Estudia tu prepa un módulo a la vez, sin examen de admisión y sin horarios fijos. Te asesoramos en persona o en línea.',
-    url: 'https://iscobusiness.edu.mx/centro-de-asesoria',
+    title: CENTRO_ASESORIA,
+    description: PAGE_DESCRIPTION,
+    url: PAGE_URL,
     images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Preparatoria Abierta SEP con asesoría, a tu ritmo',
-    description:
-      'Estudia tu prepa un módulo a la vez, sin examen de admisión y sin horarios fijos. Te asesoramos en persona o en línea.',
+    title: CENTRO_ASESORIA,
+    description: PAGE_DESCRIPTION,
     images: [OG_IMAGE],
-  },
-  alternates: {
-    canonical: 'https://iscobusiness.edu.mx/centro-de-asesoria',
   },
 };
 
@@ -143,6 +143,9 @@ const studySteps = [
 
 // ── PREGUNTAS FRECUENTES ──
 // Ordenadas por lo que más pregunta quien acaba de salir de la secundaria.
+const centroAnswer =
+  'Es un lugar donde te ayudamos a estudiar la Preparatoria Abierta de la SEP, en persona o en línea. Organizamos contigo tu estudio, te explicamos lo que no entiendas de los 22 módulos del plan modular y te orientamos en tus trámites. La inscripción, la acreditación y la certificación son responsabilidad exclusiva de la SEP.';
+
 const faqItems: FaqItem[] = [
   {
     category: 'Para empezar',
@@ -152,9 +155,8 @@ const faqItems: FaqItem[] = [
   },
   {
     category: 'Para empezar',
-    question: '¿Qué es el Centro de Asesoría Ibérica?',
-    answer:
-      'Es un lugar donde te ayudamos a estudiar la Preparatoria Abierta de la SEP, en persona o en línea. Organizamos contigo tu estudio, te explicamos lo que no entiendas de los 22 módulos del plan modular y te orientamos en tus trámites. La inscripción, la acreditación y la certificación son responsabilidad exclusiva de la SEP.',
+    question: `¿Qué es el ${CENTRO_ASESORIA}?`,
+    answer: centroAnswer,
   },
   {
     category: 'Para empezar',
@@ -212,13 +214,10 @@ const faqItems: FaqItem[] = [
   },
 ];
 
-const faqWhatsapp = 'https://wa.me/522221050550?text=Hola%2C%20tengo%20una%20duda%20sobre%20la%20Preparatoria%20Abierta.';
+const faqWhatsapp = whatsappInstitucional('Hola, tengo una duda sobre la Preparatoria Abierta.');
 
 // Datos estructurados para buscadores y asistentes (schema.org).
 // Solo usa datos que ya están en la página: sin precios, domicilios ni reseñas.
-const centroAnswer =
-  faqItems.find((i) => i.question === '¿Qué es el Centro de Asesoría Ibérica?')?.answer ?? PAGE_DESCRIPTION;
-
 const pageJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -227,13 +226,15 @@ const pageJsonLd = {
       '@id': `${PAGE_URL}#webpage`,
       url: PAGE_URL,
       name: PAGE_TITLE,
+      headline: HERO_TITLE,
       description: PAGE_DESCRIPTION,
       inLanguage: 'es-MX',
-      dateModified: LAST_REVIEWED,
+      dateModified: CENTRO_ACTUALIZADO,
       isPartOf: { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: 'ISCOBusiness' },
       publisher: { '@type': 'EducationalOrganization', '@id': `${SITE_URL}/#organization`, name: 'ISCOBusiness', url: SITE_URL },
       primaryImageOfPage: {
         '@type': 'ImageObject',
+        '@id': `${PAGE_URL}#imagen`,
         url: OG_IMAGE.url,
         width: OG_IMAGE.width,
         height: OG_IMAGE.height,
@@ -249,15 +250,16 @@ const pageJsonLd = {
       '@id': `${PAGE_URL}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE_URL },
-        { '@type': 'ListItem', position: 2, name: 'Centro de Asesoría Ibérica', item: PAGE_URL },
+        { '@type': 'ListItem', position: 2, name: CENTRO_ASESORIA, item: PAGE_URL },
       ],
     },
     {
       '@type': 'Service',
       '@id': `${PAGE_URL}#servicio`,
-      name: 'Centro de Asesoría Ibérica',
+      name: CENTRO_ASESORIA,
       serviceType: 'Asesoría para estudiar la Preparatoria Abierta de la SEP, en persona o en línea',
       description: centroAnswer,
+      image: { '@id': `${PAGE_URL}#imagen` },
       url: PAGE_URL,
       provider: { '@type': 'EducationalOrganization', '@id': `${SITE_URL}/#organization`, name: 'ISCOBusiness', url: SITE_URL },
     },
@@ -332,16 +334,29 @@ export default function CentroDeAsesoriaPage() {
             .ca-float, .ca-float-slow, .ca-float-alt, .ca-float-card { animation: none; }
           }
         `}</style>
-        <div aria-hidden="true" className="ca-float-slow absolute -top-24 -left-24 w-44 h-44 lg:-top-32 lg:-left-28 lg:w-80 lg:h-80 rounded-full bg-[#2F6BFF]" />
+        <div aria-hidden="true" className="ca-float-slow absolute -top-36 -left-28 w-44 h-44 lg:-top-60 lg:-left-40 lg:w-72 lg:h-72 rounded-full bg-[#2F6BFF]" />
         <div aria-hidden="true" className="ca-float-alt hidden lg:block absolute -bottom-24 right-[38%] w-44 h-44 rounded-full bg-[#FFC83D]" />
         <div className="shell relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7">
+              <div className="mb-5 sm:mb-6 flex items-center gap-3 sm:gap-4">
+                <img
+                  src="/img/escudo-iberica.webp"
+                  width={853}
+                  height={1111}
+                  alt="Escudo de Ibérica"
+                  className="h-auto w-11 shrink-0 sm:w-14"
+                />
+                <p className="font-extrabold leading-tight">
+                  <span className="block text-sm sm:text-lg text-[#FFC83D]">{CENTRO_TIPO}</span>{' '}
+                  <span className="block text-xl sm:text-2xl text-white">{CENTRO_NOMBRE}</span>
+                </p>
+              </div>
               <h1 className="text-[2rem] sm:text-5xl lg:text-[3.5rem] font-extrabold !text-white tracking-tight leading-[1.08] text-balance mb-3 sm:mb-5">
-                Estudia tu Preparatoria Abierta a tu ritmo. Te acompañamos módulo por módulo.
+                {HERO_TITLE}
               </h1>
               <p id="ca-resumen" className="text-base md:text-lg text-[#D7DEE8] leading-relaxed max-w-xl mb-5 sm:mb-7">
-                Asesoría para estudiar la Preparatoria Abierta de la SEP, en persona o en línea.
+                Te ayudamos a resolver dudas y a preparar cada examen, en persona o en línea.
               </p>
               <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-5 mb-5 sm:mb-8">
                 <a
@@ -352,8 +367,8 @@ export default function CentroDeAsesoriaPage() {
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </a>
                 <p className="text-sm text-[#D7DEE8] leading-snug">
-                  Pides orientación por WhatsApp
-                  <br className="hidden sm:block" /> en menos de un minuto.
+                  Pide orientación por WhatsApp
+                  <br className="hidden sm:block" /> o por llamada.
                 </p>
               </div>
               <ul className="flex flex-wrap gap-2 sm:gap-2.5">
@@ -1445,8 +1460,8 @@ export default function CentroDeAsesoriaPage() {
               <ol className="hidden lg:block space-y-4">
                 {[
                   { color: '#2F6BFF', on: 'text-white', text: 'Nos dices en qué punto estás y cómo te queda mejor la asesoría.' },
-                  { color: '#FFC83D', on: 'text-[#071D3B]', text: 'Se abre WhatsApp con tu mensaje ya escrito y tú lo envías.' },
-                  { color: '#2F6BFF', on: 'text-white', text: 'Un asesor del Centro te responde y revisan tu caso juntos.' },
+                  { color: '#FFC83D', on: 'text-[#071D3B]', text: 'Eliges si prefieres que te escribamos por WhatsApp o te llamemos.' },
+                  { color: '#2F6BFF', on: 'text-white', text: 'Un asesor del Centro se comunica contigo y revisan tu caso juntos.' },
                 ].map((item, idx) => (
                   <li key={item.text} className="flex items-start gap-4">
                     <span
@@ -1507,7 +1522,7 @@ export default function CentroDeAsesoriaPage() {
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </a>
                   <a
-                    href="https://wa.me/522221050550?text=Hola%2C%20quiero%20orientaci%C3%B3n%20para%20estudiar%20la%20Preparatoria%20Abierta."
+                    href={whatsappInstitucional('Hola, quiero orientación para estudiar la Preparatoria Abierta.')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/40 px-6 py-4 text-base font-extrabold text-white transition-colors duration-200 hover:bg-white hover:text-[#071D3B] hover:border-white focus:outline-none focus-visible:ring-4 focus-visible:ring-white/60"

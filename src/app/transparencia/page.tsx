@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ENLACE_TELEFONO, TELEFONO_INSTITUCIONAL } from '@/lib/contacto';
 import {
   ShieldCheck,
   FileText,
@@ -437,7 +438,9 @@ export default function TransparenciaPage() {
                 </div>
 
                 <div className="pt-2 border-t border-slate-200/70 text-slate-600 leading-relaxed">
-                  <strong>Atención Jurídica:</strong> 55 9768 2758 (Lun a Vie 10:00 - 18:00 hrs)
+                  <strong>Atención Jurídica:</strong>{' '}
+                  <a href={ENLACE_TELEFONO} className="whitespace-nowrap hover:underline">{TELEFONO_INSTITUCIONAL}</a>{' '}
+                  (Lun a Vie 10:00 - 18:00 hrs)
                 </div>
 
                 <div className="text-slate-600 pt-2 border-t border-slate-200/70 leading-relaxed">
