@@ -29,7 +29,7 @@ Mientras se habilita la recepción, ofrecer únicamente canales cuya atención e
 - [ ] **P1-01 · [Conservar el motivo](../src/app/contacto/page.tsx#L423).** Revisar los 31 enlaces inventariados. Hacer que `tema`, `servicio`, `motivo`, `doc` y `evento` preparen la consulta correcta. Comprobar el asunto en pantalla y en el mensaje recibido. Tratar el buzón según P0-03.
 - [ ] **P1-02 · Validar teléfonos.** En Contacto y Vinculación, aceptar diez dígitos, normalizar los espacios del formato sugerido y rechazar letras o longitudes incorrectas tanto en la interfaz como en la recepción.
 - [ ] **P1-03 · [Atención empresarial](../specs/02-vinculacion-corporativa-b2b/requirements.md).** Contrastar la especificación 02 con la mesa actual. Conservar el sector de origen, precisar qué organizaciones requieren campos de plantilla, estándar y sede, y comprobar el acceso al canal prioritario.
-- [ ] **P1-04 · [Teléfono y WhatsApp](../src/frontend/lib/contacto.ts).** Comprobar la recepción de llamadas y mensajes en la línea única de Ciudad de México tras la publicación. En el Centro, activar el [envío SMTP en el VPS](../specs/12-registro-asesoria/activacion-vps.md) y comprobar la recepción de una ficha de prueba en Webmail.
+- [ ] **P1-04 · [Teléfono y WhatsApp](../src/frontend/lib/contacto.ts).** Comprobar la recepción de llamadas y mensajes en la línea única de Ciudad de México tras la publicación.
 
 ### Navegación y accesibilidad
 
@@ -130,7 +130,7 @@ En [Contacto](http://127.0.0.1:9002/contacto#formulario) y [Vinculación](http:/
 |---|---|---|---|
 | Contacto | Consulta registrada y promesa de respuesta en 24 horas hábiles. | Espera 1 segundo y cambia el estado a éxito. | `src/frontend/components/contacto/contact-form.tsx`, líneas 9–48 y 108–118. |
 | Vinculación | Propuesta recibida. Las preguntas frecuentes prometen respuesta en 48 horas hábiles. | Espera 1.2 segundos y cambia el estado a éxito. | `src/app/vinculacion/vinculacion-form.tsx`, líneas 8–48 y 155–165. Plazo en `page.tsx`, línea 259. |
-| Centro de Asesoría | Tres pasos, teléfono, correo opcional y preferencia de WhatsApp o llamada. | Envía la ficha al buzón de Asesoría y solo muestra folio tras la aceptación SMTP. Si falla, mantiene las respuestas y ofrece WhatsApp. Pendiente de activación en el VPS. | [Formulario](../src/app/centro-de-asesoria/pre-registration-form.tsx) y [servidor](../src/backend/asesoria/registro.ts). |
+| Centro de Asesoría | Tres pasos, teléfono, correo opcional y preferencia de WhatsApp o llamada. | Envía la ficha al buzón de Asesoría y solo muestra folio tras la aceptación SMTP. Si falla, mantiene las respuestas y ofrece WhatsApp. Entrega verificada en el VPS. | [Formulario](../src/app/centro-de-asesoria/pre-registration-form.tsx) y [servidor](../src/backend/asesoria/registro.ts). |
 
 Para Contacto y Vinculación, la primera medida es que el botón describa lo que realmente permite hacer. Si el equipo aún carece de un servicio receptor, puede ofrecer un canal atendido y explicar qué paso debe completar la persona. Para habilitar la recepción dentro del sitio, se requiere validación en servidor, destino por área, confirmación de recepción y manejo de errores con reintento. El buzón confidencial requiere una ruta de atención diferenciada.
 
@@ -178,7 +178,7 @@ Conviene conservar el motivo mediante identificadores conocidos de servicio y re
 
 **Implementación.** ADR-010 autoriza la identidad interna Ibérica. `.ca-theme` y Nunito se limitan a la ruta. La apertura usa composición propia, una fotografía lateral WebP con tamaños alternativos y un límite de 900 px para la altura mínima. `plan-modular-map.tsx` diferencia 21 módulos básicos y el componente profesional. `study-journey.tsx` maneja seis etapas, avance de lectura y acción móvil. `mobile-more.tsx` despliega textos. `faq-section.tsx` filtra por tema.
 
-**Comprobación.** Al seleccionar Comunicación, el mapa indicó 8 de 21 módulos básicos mediante una región de lectura asistida. El prerregistro pidió la situación escolar, solicitó información documental al indicar estudios interrumpidos y ocultó la sede para la opción en línea. El 17 de diciembre se verificaron ambos medios de contacto, con y sin correo, y el rechazo y reintento en local. La entrega real en Webmail sigue pendiente.
+**Comprobación.** Al seleccionar Comunicación, el mapa indicó 8 de 21 módulos básicos mediante una región de lectura asistida. El prerregistro pidió la situación escolar, solicitó información documental al indicar estudios interrumpidos y ocultó la sede para la opción en línea. El 17 de diciembre se verificaron ambos medios de contacto, con y sin correo, y el rechazo y reintento en local. Se confirmó la [entrega de una ficha de prueba](../specs/15-correo-local/tests.md) en la bandeja de entrada de Asesoría.
 
 **Mejora.** Mantener la acción directa al registro. Corregir el desborde de 10 px observado a 390 px y validar con Dirección los acentos adicionales, la operación, los precios, las sedes, los canales y las herramientas educativas que `specs/08-identidad-centro-asesoria/tasks.md` mantiene en revisión. El cambio de identidad tiene sustento documental. Los acentos adicionales y la composición especial requieren distinguirse de la excepción de marca ya aprobada.
 

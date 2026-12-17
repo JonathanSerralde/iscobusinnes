@@ -2,6 +2,14 @@
 
 La aplicación de Node.js envía las fichas directamente al servidor SMTP del buzón del Centro. Webmail permite consultar los mensajes recibidos. Esta integración no requiere Firebase.
 
+## Publicación del 17 de diciembre de 2026
+
+El sitio educativo usa el servicio independiente `iscobusiness-edu-mx.service` con la aplicación en `portal-edu` dentro del directorio del dominio. Hestia usa la plantilla exclusiva `iscobusinessedu`. La instalación anterior en `public_html` y el servicio `iscobusiness.service` siguen atendiendo a `iscobusiness.org`. Para futuras actualizaciones de `.edu.mx`, preparar la compilación aparte y conservar intacta la instalación de `.org`.
+
+En caso de reversión, comprobar que la instalación anterior siga siendo la versión deseada. Restablecer la plantilla previa `iscobusiness` únicamente en el dominio educativo, conservando sus extensiones. Validar con `nginx -t` antes de recargar la configuración y comprobar ambos dominios por HTTPS. La versión anterior carece del nuevo envío del formulario.
+
+En esta publicación, npm 10.9.8 detectó entradas faltantes de `@emnapi` al ejecutar `npm ci`. Se usó `npm install --no-save --include=dev --include=optional` en la copia aislada. La comparación con el archivo de bloqueo confirmó que se conservaron las versiones fijadas. Queda pendiente regularizar el archivo de bloqueo para las futuras instalaciones limpias.
+
 ## Entrega local en el VPS de ISCOBusiness
 
 Cuando el portal y el buzón de Asesoría están en el mismo servidor, definir `ASESORIA_SMTP_MODE=local` únicamente para este portal. En esta instalación Exim recibe en `127.0.0.1:25` por STARTTLS y entrega al buzón local. La aplicación exige el certificado de `mail.iscobusiness.edu.mx` y fija el remitente y el destino en `asesoria@iscobusiness.edu.mx`. La contraseña del buzón no interviene. Mantener la validación TLS y los controles de Exim.

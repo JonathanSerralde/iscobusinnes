@@ -127,6 +127,12 @@ El 17 de diciembre de 2026 se unificaron llamadas y WhatsApp en **+52 55 9768 27
 
 ---
 
+### ADR-017 · Separación del portal educativo y entrega local
+
+El 17 de diciembre de 2026 se separó el dominio educativo de `iscobusiness.org` por instrucción expresa del responsable. La aplicación educativa usa su propio servicio y su propia plantilla de Hestia. El buzón de Asesoría recibe la ficha mediante Exim en el mismo VPS con STARTTLS y validación del certificado. El modo autenticado sigue disponible para instalaciones externas. Se documentaron la [publicación y reversión](specs/12-registro-asesoria/activacion-vps.md) y las [verificaciones](specs/15-correo-local/tests.md).
+
+---
+
 ## 2. LECCIONES APRENDIDAS Y ANTIPATRONES DETECTADOS
 
 1. **Evitar comandos interactivos en tareas de agentes:**

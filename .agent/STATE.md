@@ -4,11 +4,11 @@
 
 ---
 
-- **Feature Activa:** 15 · Entrega local de fichas en Hostinger
-- **Tarea Actual:** Verificar la versión en un directorio independiente del VPS.
-- **Rol Asignado:** qa
-- **Iteración:** 1 / 3
-- **Estatus:** EN_PROCESO
-- **Último Resultado:** Pasaron 16 pruebas, TypeScript y ESLint. Verificados el certificado y la ruta local de Exim.
+- **Feature Activa:** Ninguna
+- **Tarea Actual:** Ninguna
+- **Rol Asignado:** Ninguno
+- **Iteración:** 0 / 3
+- **Estatus:** EN_ESPERA
+- **Último Resultado:** Portal educativo publicado por separado. Entrega de ficha verificada en la bandeja de entrada. Pasaron 16 pruebas, TypeScript, ESLint y compilación.
 - **Bloqueos Activos:** Ninguno
-- **Marca Temporal:** 2026-12-17T17:43:00-06:00
+- **Marca Temporal:** 2026-12-17T17:58:00-06:00
