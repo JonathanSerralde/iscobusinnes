@@ -32,6 +32,7 @@ En este proyecto, **ningún agente ni desarrollador escribe código sin una espe
 | `12` | **Registro con preferencia de contacto y envío SMTP** | Prepa Abierta Ibérica | `DONE` | 5 | 5 | [`specs/12-registro-asesoria/`](./12-registro-asesoria/) |
 | `13` | **Escudo y mensaje de portada del Centro** | Prepa Abierta Ibérica | `DONE` | 3 | 3 | [`specs/13-portada-centro/`](./13-portada-centro/) |
 | `14` | **Teléfono institucional de Ciudad de México** | Todo el portal | `DONE` | 3 | 3 | [`specs/14-contacto-institucional/`](./14-contacto-institucional/) |
+| `15` | **Entrega local de fichas en Hostinger** | Prepa Abierta Ibérica | `REVIEW` | 3 | 2 | [`specs/15-correo-local/`](./15-correo-local/) |
 
 ---
 

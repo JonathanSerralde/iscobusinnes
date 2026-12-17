@@ -40,7 +40,35 @@ test('Nodemailer genera un mensaje completo con escudo y folio sin conectar a la
   assert.ok(!contenido.includes(entorno.ASESORIA_SMTP_PASS));
 });
 
-test('solo la clave activa la configuración de HestiaCP con TLS implícito y destino fijo', async () => {
+test('Exim local requiere STARTTLS y mantiene fijos el servidor, remitente y destinatario', async () => {
+  const local = { ASESORIA_SMTP_MODE: 'local' };
+  for (const config of [local, {
+    ...local, ...entorno, ASESORIA_SMTP_HOST: 'example.org', ASESORIA_SMTP_PORT: '465',
+    ASESORIA_SMTP_FROM: 'otro@example.org',
+  }]) {
+    await entregarFichaSMTP(ficha, config, async (opciones, mensaje) => {
+      assert.equal(opciones.host, '127.0.0.1');
+      assert.equal(opciones.port, 25);
+      assert.equal(opciones.servername, 'mail.iscobusiness.edu.mx');
+      assert.equal(opciones.secure, false);
+      assert.equal(opciones.requireTLS, true);
+      assert.equal(opciones.tls?.rejectUnauthorized, true);
+      assert.equal(opciones.auth, undefined);
+      assert.deepEqual(mensaje.from, { name: CENTRO_ASESORIA, address: destino });
+      assert.equal(mensaje.to, destino);
+      assert.equal(mensaje.replyTo, ficha.replyTo);
+      return { accepted: [destino] };
+    });
+  }
+  let intentos = 0;
+  await assert.rejects(entregarFichaSMTP({ ...ficha, to: 'otro@example.org' }, local, async () => {
+    intentos++;
+    return { accepted: [destino] };
+  }));
+  assert.equal(intentos, 0);
+});
+
+test('el transporte predeterminado usa autenticación, TLS implícito y destino fijo', async () => {
   const entrada = { ...ficha, bcc: 'otro@example.org' };
   await entregarFichaSMTP(entrada, entorno, async (opciones, mensaje) => {
     assert.equal(opciones.host, 'mail.iscobusiness.edu.mx');
@@ -81,6 +109,7 @@ test('una clave ausente, datos inválidos o un destinatario alterado impiden la 
   const entregar = async () => { intentos++; return { accepted: [destino] }; };
   for (const config of [
     {}, { ASESORIA_SMTP_PASS: ' ' }, { ...entorno, ASESORIA_SMTP_PORT: '25' },
+    { ...entorno, ASESORIA_SMTP_MODE: 'otro' },
     { ...entorno, ASESORIA_SMTP_HOST: 'https://example.org' },
     { ...entorno, ASESORIA_SMTP_USER: 'sin-correo' },
     { ...entorno, ASESORIA_SMTP_FROM: 'ana@example.org\r\nBcc: otro@example.org' },

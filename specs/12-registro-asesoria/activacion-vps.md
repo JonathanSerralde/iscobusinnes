@@ -2,7 +2,13 @@
 
 La aplicación de Node.js envía las fichas directamente al servidor SMTP del buzón del Centro. Webmail permite consultar los mensajes recibidos. Esta integración no requiere Firebase.
 
-## Configuración que ya incluye la aplicación
+## Entrega local en el VPS de ISCOBusiness
+
+Cuando el portal y el buzón de Asesoría están en el mismo servidor, definir `ASESORIA_SMTP_MODE=local` únicamente para este portal. En esta instalación Exim recibe en `127.0.0.1:25` por STARTTLS y entrega al buzón local. La aplicación exige el certificado de `mail.iscobusiness.edu.mx` y fija el remitente y el destino en `asesoria@iscobusiness.edu.mx`. La contraseña del buzón no interviene. Mantener la validación TLS y los controles de Exim.
+
+## Alternativa con autenticación
+
+Cuando se hospeda el portal en otra máquina, omitir `ASESORIA_SMTP_MODE` o establecerlo en `auth` y configurar las credenciales del buzón. Un fallo no activa el otro modo.
 
 | Dato | Valor predeterminado |
 | --- | --- |
@@ -18,7 +24,7 @@ Los valores proceden de los ajustes de cuenta que compartió el responsable del 
 
 1. Comprobar `node --version` en el proceso de la aplicación. La versión de Nodemailer instalada requiere Node.js 20 o superior. Usar una versión de Node.js con soporte vigente.
 2. Publicar el proyecto Next.js con las dependencias de `package-lock.json`, la compilación de producción y `public/img/escudo-iberica.webp`. El directorio de trabajo debe ser la raíz de la aplicación. La ruta `POST /api/centro-de-asesoria` necesita el servidor Node.js.
-3. En el gestor que inicia ese proceso, definir el secreto `ASESORIA_SMTP_PASS` con la contraseña del buzón. Conservarlo fuera del repositorio y de la carpeta pública. No anteponer `NEXT_PUBLIC_`. No escribir la contraseña en comandos, capturas o bitácoras. Se puede configurar después de publicar el código.
+3. Activar el modo local si corresponde. Únicamente para el modo autenticado, definir el secreto `ASESORIA_SMTP_PASS` fuera del repositorio y de la carpeta pública. No anteponer `NEXT_PUBLIC_` ni escribir la contraseña en comandos, capturas o bitácoras.
 4. Reiniciar el proceso de Next.js con su entorno actualizado. La contraseña se lee al enviar. Cambiar solo ese secreto no exige recompilar.
 5. Confirmar que el sitio utiliza HTTPS y el proxy conserva el encabezado `Host` público, permite los POST a la API y sobrescribe `X-Real-IP` con la dirección del visitante. Evitar registrar cuerpos de solicitudes y mantener el puerto privado de Node accesible únicamente desde el proxy.
 
